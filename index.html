@@ -240,6 +240,9 @@ const CAT_OUT = ['อาหาร','เดินทาง','ที่พัก/�
 const ls = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
 function toast(m){ const t=$('#toast'); t.textContent=tr(m); t.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('on'),2800); }
 const run = p => Promise.resolve(p).then(()=>true).catch(e => { console.warn(e); toast('ไม่สำเร็จ: '+(e && (e.code||e.message) || e)); return false; });
+const stc = v => ST[v] ? v : 'pending';
+const IMGRX = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+const safeImg = d => typeof d==='string' && IMGRX.test(d) ? d : '';
 const radios = (name, opts, cur) => `<div class="seg">${opts.map(([v,l]) => `<label><input type="radio" name="${name}" value="${esc(v)}" ${String(v)===String(cur)?'checked':''}><span>${escR(l)}</span></label>`).join('')}</div>`;
 
 /* ---------- language: ไทย / English / 中文 ----------
@@ -740,18 +743,19 @@ const FB = {
       if(!u){ cb(null); return; }
       const ref=this.fs.collection('users').doc(u.uid);
       this.unMe=ref.onSnapshot(d=>{
-        if(!d.exists){ ref.set({name:u.displayName||(u.email||'').split('@')[0]||'ผู้ใช้ใหม่',email:u.email||'',role:'pending',team:'',createdAt:Date.now()}).catch(e=>toast('สร้างบัญชีไม่ได้: '+e.code)); return; }
+        if(!d.exists){ ref.set({name:(u.displayName||(u.email||'').split('@')[0]||'ผู้ใช้ใหม่').slice(0,40),email:u.email||'',role:'pending',team:'',createdAt:Date.now()}).catch(e=>console.warn('profile create',e.code)); return; }
         cb({uid:u.uid,id:u.uid,...d.data()});
       },e=>toast('อ่านข้อมูลผู้ใช้ไม่ได้: '+e.code));
     });
   },
-  google(){ const p=new firebase.auth.GoogleAuthProvider(); const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-    if(sa) return this.auth.signInWithRedirect(p);
-    return this.auth.signInWithPopup(p).catch(e=>{ if(/popup|environment/.test(e.code||'')) return this.auth.signInWithRedirect(p); throw e; }); },
+  google(){ const p=new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({prompt:'select_account'});
+    // Popup works inside the installed app; redirect loses the sign-in on github.io because Chrome blocks the cross-site storage it needs
+    return this.auth.signInWithPopup(p).catch(e=>{ if(e.code==='auth/popup-blocked') return this.auth.signInWithRedirect(p);
+      if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request') return; throw e; }); },
   email(em,pw){ return this.auth.signInWithEmailAndPassword(em,pw); },
   async register(name,em,pw){ const c=await this.auth.createUserWithEmailAndPassword(em,pw); await c.user.updateProfile({displayName:name});
     const ref=this.fs.collection('users').doc(c.user.uid);
-    await ref.set({name,email:em,role:'pending',team:'',createdAt:Date.now()}).catch(()=>ref.update({name})); },
+    await ref.set({name:name.slice(0,40),email:em,role:'pending',team:'',createdAt:Date.now()}).catch(()=>ref.update({name:name.slice(0,40)})); },
   reset(em){ return this.auth.sendPasswordResetEmail(em); },
   logout(){ return this.auth.signOut(); },
   watch(col,f,cb){ let q=this.fs.collection(col); f.forEach(x=>{ q=q.where(x[0],x[1],x[2]); });
@@ -894,7 +898,7 @@ function vHome(){
 
 /* tasks */
 function taskRow(t){
-  return `<button class="row" data-act="task" data-id="${esc(t.id)}"><span class="bub">${ic('clip')}</span><span class="t"><b>${esc(t.title)}</b><small>${esc(nm(t.assignee,t.assigneeName))}${t.due?' · กำหนด '+sd(t.due):''}${t.imgCount?' · รูป '+t.imgCount:''}</small></span><span style="display:grid;gap:4px;justify-items:end">${t.prio==='urgent'&&t.status!=='done'?'<span class="st urgent">ด่วน</span>':''}<span class="st ${t.status}">${ST[t.status]}</span></span></button>`;
+  return `<button class="row" data-act="task" data-id="${esc(t.id)}"><span class="bub">${ic('clip')}</span><span class="t"><b>${esc(t.title)}</b><small>${esc(nm(t.assignee,t.assigneeName))}${t.due?' · กำหนด '+sd(t.due):''}${num(t.imgCount)?' · รูป '+num(t.imgCount):''}</small></span><span style="display:grid;gap:4px;justify-items:end">${t.prio==='urgent'&&t.status!=='done'?'<span class="st urgent">ด่วน</span>':''}<span class="st ${stc(t.status)}">${ST[stc(t.status)]}</span></span></button>`;
 }
 function vTasks(){
   if(!taskF) taskF=isLead()?'team':'mine';
@@ -922,7 +926,7 @@ function compress(file){
 }
 function picker(el,arr){
   const box=el.querySelector('.pics.new'),inp=el.querySelector('.addpic input');
-  const draw=()=>{ box.innerHTML=arr.map((d,i)=>`<div class="pic"><img src="${d}" alt="รูปที่เลือก ${i+1}"><button type="button" class="rm" data-rm="${i}" aria-label="เอารูปออก">${ic('x')}</button></div>`).join(''); };
+  const draw=()=>{ box.innerHTML=arr.map((d,i)=>`<div class="pic"><img src="${safeImg(d)}" alt="รูปที่เลือก ${i+1}"><button type="button" class="rm" data-rm="${i}" aria-label="เอารูปออก">${ic('x')}</button></div>`).join(''); };
   box.addEventListener('click',e=>{ const b=e.target.closest('[data-rm]'); if(!b) return; e.stopPropagation(); arr.splice(+b.dataset.rm,1); draw(); });
   inp.onchange=async()=>{ const fs=[...inp.files]; inp.value='';
     for(const f of fs){ if(arr.length>=MAXPICS){ toast('แนบได้สูงสุด '+MAXPICS+' รูปต่อครั้ง'); break; } if(!/^image\//.test(f.type)) continue;
@@ -933,11 +937,11 @@ const pickerHtml = label => `<div class="pics new"></div><label class="btn ghost
 function uploadPics(taskId,team,kind,arr){
   return Promise.all(arr.map((data,i)=>api.add('taskImages',{taskId,team,kind,data,by:T.me.uid,byName:T.me.name,createdAt:Date.now()+i})));
 }
-function viewPic(i){ const im=curImgs[+i]; if(!im) return; $('#viewImg').src=im.data; $('#viewer').classList.add('on'); }
+function viewPic(i){ const im=curImgs[+i]; if(!im||!safeImg(im.data)) return; $('#viewImg').src=im.data; $('#viewer').classList.add('on'); }
 function drawImgs(el){
   const box=el.querySelector('#timgs'); if(!box) return;
   const sec=(kind,title)=>{ const L=curImgs.map((x,i)=>({x,i})).filter(o=>o.x.kind===kind);
-    return L.length?`<h3>${title} (${L.length})</h3><div class="pics">${L.map(o=>`<button type="button" class="pic" data-act="pic" data-src="${o.i}"><img src="${o.x.data}" alt="${title} ${o.i+1}" loading="lazy"></button>`).join('')}</div>`:''; };
+    return L.length?`<h3>${title} (${L.length})</h3><div class="pics">${L.map(o=>`<button type="button" class="pic" data-act="pic" data-src="${o.i}"><img src="${safeImg(o.x.data)}" alt="${title} ${o.i+1}" loading="lazy"></button>`).join('')}</div>`:''; };
   box.innerHTML=sec('order','รูปจากผู้สั่งงาน')+sec('submit','รูปส่งงาน')||'';
 }
 let pendPics=[];
@@ -946,7 +950,7 @@ function taskSheet(id){
   const mine=t.assignee===T.me.uid, canLead=isLead(), can=mine||canLead;
   const next={todo:['doing','รับงาน'],doing:['done','ส่งงาน (เสร็จแล้ว)'],done:['doing','เปิดงานใหม่']}[t.status];
   pendPics=[]; curImgs=[];
-  sheet(esc(t.title),`<p style="margin:4px 0 0">${t.prio==='urgent'?'<span class="st urgent">ด่วน</span> ':''}<span class="st ${t.status}">${ST[t.status]}</span></p>
+  sheet(esc(t.title),`<p style="margin:4px 0 0">${t.prio==='urgent'?'<span class="st urgent">ด่วน</span> ':''}<span class="st ${stc(t.status)}">${ST[stc(t.status)]}</span></p>
   <table class="slip" style="margin-top:8px"><tr><td>ผู้รับงาน</td><td>${esc(nm(t.assignee,t.assigneeName))}</td></tr><tr><td>สั่งโดย</td><td>${esc(nm(t.by,t.byName))}</td></tr><tr><td>กำหนดส่ง</td><td>${t.due?sd(t.due):'-'}</td></tr><tr><td>อัปเดต</td><td>${ago(t.updatedAt||t.createdAt)}</td></tr></table>
   ${t.detail?`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(t.detail)}</p>`:''}
   <div class="imgsec" id="timgs">${t.imgCount?'<p class="note">กำลังโหลดรูป…</p>':''}</div>
@@ -1020,13 +1024,13 @@ function taskNew(){
 /* leave & OT */
 function reqRow(x,col,approve){
   const isL=col==='leaves';
-  const what=isL?`${escR(x.type)} · ${sd(x.from)}${x.to&&x.to!==x.from?' – '+sd(x.to):''} (${x.days} วัน)`:`${sd(x.date)} · ${x.hours} ชม. · ${OTR[x.rate]||''}`;
+  const what=isL?`${escR(x.type)} · ${sd(x.from)}${x.to&&x.to!==x.from?' – '+sd(x.to):''} (${num(x.days)} วัน)`:`${sd(x.date)} · ${num(x.hours)} ชม. · ${OTR[x.rate]||''}`;
   const imp=!isL&&!approve&&x.status==='approved'&&x.uid===T.me.uid;
   return `<div class="row"><span class="bub">${ic(isL?'plane':'clock')}</span><span class="t"><b>${approve||x.uid!==T.me.uid?esc(nm(x.uid,x.name))+' · ':''}${what}</b><small>${esc(isL?x.reason:x.job)||'-'}${x.approverName?' · โดย '+esc(nm(x.approver,x.approverName)):''}</small>
   ${approve?`<span class="acts" style="margin-top:8px"><button class="btn green sm" data-act="appr" data-col="${col}" data-id="${esc(x.id)}" data-st="approved">อนุมัติ</button><button class="btn ghost sm" data-act="appr" data-col="${col}" data-id="${esc(x.id)}" data-st="rejected">ไม่อนุมัติ</button></span>`:''}
   ${imp?(M.imp.includes(x.id)?'<small>ลงสมุดเงินแล้ว</small>':`<span class="acts" style="margin-top:8px"><button class="btn ghost sm" data-act="otImp" data-id="${esc(x.id)}">ลงสมุดเงิน&OT ของฉัน</button></span>`):''}
   ${!approve&&x.status==='pending'&&x.uid===T.me.uid?`<span class="acts" style="margin-top:8px"><button class="btn ghost sm" data-act="arm" data-go="reqDel" data-col="${col}" data-id="${esc(x.id)}">ยกเลิกคำขอ</button></span>`:''}</span>
-  <span class="st ${x.status}">${ST[x.status]}</span></div>`;
+  <span class="st ${stc(x.status)}">${ST[stc(x.status)]}</span></div>`;
 }
 function reqView(col,title,btn,newAct){
   const all=(col==='leaves'?T.leaves:T.ots).slice().sort(byNew);
