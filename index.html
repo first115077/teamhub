@@ -73,10 +73,11 @@ a{color:var(--blue)}
 .st.pending{color:var(--amber)}.st.approved,.st.done{color:var(--green)}.st.rejected{color:var(--red)}.st.todo{color:var(--blue)}.st.doing{color:var(--violet)}.st.urgent{color:var(--red)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .stats b{font:700 20px Prompt;display:block;white-space:nowrap}.stats span{font-size:12px;color:var(--mute)}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);background:linear-gradient(160deg,#0a2470,#1d4ed8);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(10,36,112,.25)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);background:linear-gradient(160deg,#0a2470,#1d4ed8);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(10,36,112,.25)}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:rgba(255,255,255,.68);padding:6px 0;position:relative;min-height:52px}
 .nav button.on{color:#fff;font-weight:600}
 .nav button.on .i{transform:translateY(-1px)}
+.nav button{font-size:11px;white-space:nowrap}
 .nav .dot{top:0;right:calc(50% - 26px);border-color:#1d4ed8}
 .sheet{position:fixed;inset:0;background:rgba(5,12,35,.5);z-index:40;display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
@@ -187,6 +188,9 @@ textarea{min-height:88px;resize:vertical}
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></symbol>
 <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
@@ -564,6 +568,11 @@ const D = {
 'ลบ':['Delete','删除'],
 'ชม':['hr','小时'],
 'ภาษา':['Language','语言'],
+'ยามว่าง':['Leisure','休闲'],
+'ดูหนังสั้น AI':['AI short films','AI短片'],
+'ซีรีส์และหนังสั้นออนไลน์ สมัครสมาชิกและเลือกแพ็กเกจเองที่เว็บ':['Online series and short films. Sign up and pick a plan on their site.','在线剧集和短片，请在该网站自行注册并选择套餐。'],
+'ลิงก์ไปเว็บภายนอก ไม่ได้เป็นส่วนหนึ่งของ Team XD':['Links go to outside sites, not part of Team XD','链接指向外部网站，不属于 Team XD'],
+'เกมและของเล่นอื่น ๆ กำลังตามมา':['more games and fun stuff coming soon','更多游戏和好玩的内容即将推出'],
 'ใส่ OT รวมของรอบนี้':['Add total OT for this cycle','填写本周期加班合计'],
 'ที่ใส่รวมเอง':['Added manually','手动填写'],
 'เริ่มใช้กลางเดือนหรือไม่ได้ลงทีละวัน กดใส่ยอดรวมได้เลย ไม่ต้องย้อนลงในปฏิทิน':['Started mid-month or skipped daily logs? Enter totals here, no need to backfill the calendar.','月中开始使用或没有每天记录？直接填合计，无需补录日历。'],
@@ -824,13 +833,13 @@ function render(){
   if(!T.booted){ main.innerHTML=`<div class="login"><header class="hero"><img class="logo" src="icon-192.png" alt=""><h1>Team XD</h1><p>กำลังโหลด…</p></header></div>`; nav.hidden=true; comp.classList.remove('on'); return; }
   if(!T.me){ main.innerHTML=vLogin(); nav.hidden=true; comp.classList.remove('on'); bindLogin(); return; }
   if(T.me.role==='pending'){ main.innerHTML=vPending(); nav.hidden=true; comp.classList.remove('on'); return; }
-  const V={home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
+  const V={free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
   main.innerHTML=(V[view]||vHome)();
   nav.hidden=false;
   const u=unread(),o=myOpen();
-  nav.innerHTML=[['home','home','หน้าแรก',0],['tasks','clip','รายการงาน',o],['chat','chat','แชท',u],['money','wallet','เงิน&OT',0],['more','more','เพิ่มเติม',isLead()?pendingAppr().length:0]]
+  nav.innerHTML=[['home','home','หน้าแรก',0],['tasks','clip','รายการงาน',o],['chat','chat','แชท',u],['money','wallet','เงิน&OT',0],['free','spark','ยามว่าง',0],['more','more','เพิ่มเติม',isLead()?pendingAppr().length:0]]
     .map(([v,i,l,b])=>`<button data-act="go" data-v="${v}" class="${view===v?'on':''}" aria-label="${l}">${ic(i)}${l}${b?`<span class="dot">${b>99?'99+':b}</span>`:''}</button>`).join('');
   comp.classList.toggle('on',view==='chat');
   if(view==='chat'){ ls.set('seen-'+room,String(Date.now())); if(keepBottom) scrollTo(0,document.body.scrollHeight); }
@@ -1100,6 +1109,16 @@ function vChat(){
 function sendMsg(){
   const i=$('#msgIn'),t=i.value.trim(); if(!t||!room) return;
   i.value=''; run(api.add('chat',{team:room,uid:T.me.uid,name:T.me.name,text:t.slice(0,1000),createdAt:Date.now()})).then(()=>scrollTo(0,document.body.scrollHeight));
+}
+
+/* leisure: links to outside sites people sign up for themselves; add new items to this list */
+const LEISURE=[
+  {icon:'play',color:'c-red',title:'ดูหนังสั้น AI',desc:'ซีรีส์และหนังสั้นออนไลน์ สมัครสมาชิกและเลือกแพ็กเกจเองที่เว็บ',url:'https://ahmuayseries.com/login',host:'ahmuayseries.com'}
+];
+function vFree(){
+  return `<header class="hero sm"><div class="toprow"><h1>ยามว่าง</h1></div></header>
+  <section class="card">${LEISURE.map(x=>`<a class="row" href="${escR(x.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic ${x.color}">${ic(x.icon)}</span></span><span class="t"><b>${x.title}</b><small>${x.desc}</small><small>${escR(x.host)}</small></span>${ic('ext')}</a>`).join('')}</section>
+  <p class="note" style="margin:0 18px">ลิงก์ไปเว็บภายนอก ไม่ได้เป็นส่วนหนึ่งของ Team XD · เกมและของเล่นอื่น ๆ กำลังตามมา</p>`;
 }
 
 /* members */
