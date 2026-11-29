@@ -184,8 +184,10 @@ textarea{min-height:88px;resize:vertical}
 .post p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .post small{color:var(--mute);font-size:12px}
 .prev{font:700 22px Prompt;color:var(--green)}
-.kb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px}
-.kb button{min-height:48px;border-radius:12px;background:var(--soft);font:600 18px Prompt;color:var(--blue);text-transform:uppercase}
+.kb{display:flex;flex-direction:column;gap:9px;margin:16px -8px 0}.kb .r{display:flex;gap:5px;justify-content:center}
+.kb button{flex:0 0 calc((100% - 45px)/10);min-width:0;min-height:54px;padding:0;border-radius:9px;background:light-dark(#fff,#2b3553);color:var(--ink);font:600 21px Prompt,sans-serif;text-transform:uppercase;box-shadow:0 2px 0 light-dark(#b8c3d9,#0b1124),0 1px 3px rgba(0,0,0,.12);border:1px solid light-dark(#dbe3f0,#36425f)}
+.kb button:active{transform:translateY(2px);box-shadow:0 0 0 light-dark(#b8c3d9,#0b1124)}
+.kb button.hit{background:color-mix(in srgb,var(--green) 25%,var(--card));color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,transparent)}
 .kb button.hit{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)}.kb button.miss{opacity:.3}
 .slots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0 10px}
 .slots span{width:32px;height:44px;border-bottom:3px solid var(--blue);display:grid;place-items:center;font:700 24px Prompt;text-transform:uppercase}
@@ -746,7 +748,7 @@ const D = {
 'เฉลย':['Answer','答案'],
 'ฟังเสียง':['Listen','听发音'],
 'คำถัดไป':['Next word','下一个'],
-'ใบ้ 1 ตัว (−1 ชีวิต)':['Hint (−1 life)','提示（−1 生命）'],
+'ใบ้ (−1 ชีวิต)':['Hint (−1 life)','提示（−1 生命）'],
 'ข้ามคำนี้':['Skip','跳过'],
 'คำอ่าน':['Reading','读音'],
 'ฟังทั้งเรื่อง':['Read aloud','朗读全文'],
@@ -1348,8 +1350,8 @@ function vGame(){
   <div class="lives" aria-label="${G.lives}/6">${[0,1,2,3,4,5].map(i=>`<i class="${i<G.lives?'on':''}"></i>`).join('')}</div>
   ${G.done?`<div class="won" style="margin-top:14px"><b class="num" style="font-size:20px;color:${G.won?'var(--green)':'var(--red)'}">${G.won?'ถูกต้อง!':'เฉลย'}</b><div class="big num" style="color:var(--ink);margin:4px 0">${esc(w)}</div>
   <div class="acts"><button class="btn ghost" data-act="say" data-t="${esc(w)}">ฟังเสียง</button><button class="btn" data-act="gnext">คำถัดไป</button></div></div>`
-  :`<div class="kb" style="margin-top:16px">${'abcdefghijklmnopqrstuvwxyz'.split('').map(l=>`<button data-act="gk" data-l="${l}" class="${G.got.has(l)?(w.includes(l)?'hit':'miss'):''}" ${G.got.has(l)?'disabled':''} aria-label="${l}">${l}</button>`).join('')}</div>
-  <div class="acts"><button class="btn ghost" data-act="ghint" ${G.lives<=1?'disabled':''}>ใบ้ 1 ตัว (−1 ชีวิต)</button><button class="btn ghost" data-act="gskip">ข้ามคำนี้</button></div>`}</section>`;
+  :`<div class="kb" style="margin-top:16px">${['qwertyuiop','asdfghjkl','zxcvbnm'].map(r=>`<div class="r">${r.split('').map(l=>`<button data-act="gk" data-l="${l}" class="${G.got.has(l)?(w.includes(l)?'hit':'miss'):''}" ${G.got.has(l)?'disabled':''} aria-label="${l}">${l}</button>`).join('')}</div>`).join('')}</div>
+  <div class="acts"><button class="btn ghost" data-act="ghint" ${G.lives<=1?'disabled':''}>ใบ้ (−1 ชีวิต)</button><button class="btn ghost" data-act="gskip">ข้ามคำนี้</button></div>`}</section>`;
 }
 
 /* English fables reader */
