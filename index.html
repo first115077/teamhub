@@ -133,8 +133,44 @@ textarea{min-height:88px;resize:vertical}
 .composer.on{display:flex}
 .composer input{flex:1;border-radius:99px}
 .composer button{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
-.toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#0f1b3d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
-.toast.on{opacity:1;transform:translateX(-50%)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,24px);display:flex;align-items:center;gap:12px;background:var(--card);color:var(--ink);padding:12px 16px 12px 12px;border-radius:16px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.3,1.2);z-index:60;width:max-content;max-width:min(92vw,520px);box-shadow:0 12px 32px rgba(5,20,60,.25);border:1px solid var(--line);border-left:5px solid var(--blue)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.ok{border-left-color:#16a34a}.toast.err{border-left-color:var(--red)}
+.toast .ti{width:30px;height:30px;flex:none}
+.toast .ti circle{fill:none;stroke-width:3}.toast .ti path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.toast.ok .ti circle{stroke:#16a34a}.toast.ok .ti path{stroke:#16a34a;stroke-dasharray:24;stroke-dashoffset:24;animation:draw .45s .15s ease forwards}
+.toast.err .ti circle{stroke:var(--red)}.toast.err .ti path{stroke:var(--red)}
+.toast.info .ti circle,.toast.info .ti path{stroke:var(--blue)}
+.toast.prog .ti circle.bg{stroke:var(--line)}.toast.prog .ti circle.fg{stroke:var(--blue);transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sk{display:block;border-radius:8px;background:linear-gradient(90deg,var(--soft) 25%,color-mix(in srgb,var(--line) 70%,var(--card)) 45%,var(--soft) 65%);background-size:300% 100%;animation:sk 1.3s ease-in-out infinite}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:0 0}}
+.skrow{display:flex;gap:12px;align-items:center;padding:12px 0}.skrow .sk.b{width:40px;height:40px;border-radius:12px;flex:none}.skrow .t{flex:1;display:grid;gap:8px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+[data-act=arm]{position:relative;overflow:hidden;isolation:isolate;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+[data-act=arm]::after{content:"";position:absolute;inset:0;background:currentColor;opacity:.22;transform:scaleX(0);transform-origin:left;z-index:-1}
+[data-act=arm].holding::after{transform:scaleX(1);transition:transform .9s linear}
+.btn,.tile,.chip,.kb button,.row,.nav button,.day{transition:transform .12s ease}
+.btn:active,.chip:active,.kb button:active{transform:scale(.96)}.tile:active,.day:active{transform:scale(.95)}
+.dot.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.anim .bar i,.anim .otb i{animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.otb{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:10px}
+.otb div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.otb i{display:block;width:100%;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#60a5fa,#1d4ed8);transform-origin:bottom;min-height:2px}
+.otb i.hol{background:linear-gradient(180deg,#fbbf24,#d97706)}
+.otb i.z{background:var(--line)}
+.anim .otb i{animation-name:growy}
+@keyframes growy{from{transform:scaleY(0)}}
+.otb small{font-size:10px;color:var(--mute);margin-top:4px}
+.stp{display:flex;gap:6px;align-items:center}.stp input{text-align:center;flex:1;min-width:0;padding:11px 4px}
+.stp button{width:44px;height:48px;border-radius:12px;background:var(--soft);color:var(--blue);font:600 22px Prompt,sans-serif;flex:none}
+.sw{width:58px;height:34px;border-radius:99px;background:linear-gradient(135deg,#7dd3fc,#3b82f6);position:relative;flex:none;transition:background .3s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fde047;box-shadow:0 0 0 3px rgba(255,255,255,.5);transition:transform .3s cubic-bezier(.3,1.4,.5,1),background .3s}
+.sw.on{background:linear-gradient(135deg,#312e81,#1e1b4b)}.sw.on::after{transform:translateX(24px);background:#f8fafc;box-shadow:inset -7px -3px 0 #c7d2fe}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 .login{min-height:100dvh;display:flex;flex-direction:column}
 .login .hero{padding-bottom:110px;text-align:center}
 .login .logo{width:84px;height:84px;border-radius:24px;margin:18px auto 12px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -209,6 +245,7 @@ textarea{min-height:88px;resize:vertical}
 <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
@@ -261,7 +298,21 @@ const OTR = {wd:'OT วันปกติ ×1.5',hol:'ทำงานวัน�
 const CAT_IN = ['เงินเดือนจริง','โบนัส','งานเสริม','ขายของ','ได้รับโอน','อื่นๆ'];
 const CAT_OUT = ['อาหาร','เดินทาง','ที่พัก/ค่าเช่า','บิล/ค่าน้ำไฟ','ผ่อน/หนี้','ช้อปปิ้ง','ครอบครัว','อื่นๆ'];
 const ls = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
-function toast(m){ const t=$('#toast'); t.textContent=tr(m); t.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('on'),2800); }
+function toast(m,kind){
+  const t=$('#toast'); m=String(m);
+  if(!kind) kind=/^(ไม่สำเร็จ|โหลดข้อมูล|ล็อกอินไม่สำเร็จ|อ่าน|สร้างบัญชีไม่ได้)|ไม่ได้|ไม่ถูกต้อง|ก่อน$|กรุณา/.test(m)?'err':/แล้ว|^(ถูกต้อง|อนุมัติแล้ว|เสร็จแล้ว|กำลังทำ|ไม่อนุมัติ)$/.test(m)?'ok':'info';
+  const icon=kind==='ok'?'<circle cx="15" cy="15" r="12"/><path d="m9.5 15.5 4 4 7-8"/>':kind==='err'?'<circle cx="15" cy="15" r="12"/><path d="M15 9v7M15 20.5v.5"/>':'<circle cx="15" cy="15" r="12"/><path d="M15 14v7M15 9.5v.5"/>';
+  t.className='toast '+kind; t.innerHTML='<svg class="ti" viewBox="0 0 30 30">'+icon+'</svg><span></span>'; t.lastChild.textContent=tr(m);
+  requestAnimationFrame(()=>t.classList.add('on'));
+  if(kind==='err'){ const sh=$('#sheet.on .sheetIn'); if(sh) shake(sh); }
+  clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('on'),kind==='err'?3600:2600);
+}
+function toastProg(done,total,label){
+  const t=$('#toast'),c=2*Math.PI*12,off=c*(1-done/total);
+  t.className='toast prog on'; t.innerHTML=`<svg class="ti" viewBox="0 0 30 30"><circle class="bg" cx="15" cy="15" r="12"/><circle class="fg" cx="15" cy="15" r="12" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg><span></span>`;
+  t.lastChild.textContent=tr(label)+' '+done+'/'+total; clearTimeout(toast.h);
+}
+function shake(el){ if(!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); setTimeout(()=>el.classList.remove('shake'),450); }
 const run = p => Promise.resolve(p).then(()=>true).catch(e => { console.warn(e); toast('ไม่สำเร็จ: '+(e && (e.code||e.message) || e)); return false; });
 const stc = v => ST[v] ? v : 'pending';
 const IMGRX = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
@@ -271,6 +322,9 @@ const radios = (name, opts, cur) => `<div class="seg">${opts.map(([v,l]) => `<la
 /* ---------- language: ไทย / English / 中文 ----------
    Fixed UI text is written in Thai and translated phrase-by-phrase when HTML is inserted.
    Anything passed through esc() (names, task titles, notes, chat) is wrapped in markers and never translated. */
+let THEME = (()=>{ try{ return localStorage.getItem('theme')||''; }catch(e){ return ''; } })();
+function applyTheme(){ const r=document.documentElement; if(THEME) r.dataset.theme=THEME; else delete r.dataset.theme; const dark=THEME?THEME==='dark':matchMedia('(prefers-color-scheme: dark)').matches; const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=dark?'#070d1f':'#0b2a7a'; return dark; }
+applyTheme();
 let LANG = (()=>{ try{ return localStorage.getItem('lang')||'th'; }catch(e){ return 'th'; } })();
 const D = {
 'ยังไม่ได้ใส่ค่า Firebase เลือกผู้ใช้ตัวอย่างเพื่อลองแต่ละบทบาท (เปิดสองแท็บแล้วจะเห็นข้อมูลเด้งแบบเรียลไทม์)':['Firebase is not set up yet. Pick a sample user to try each role (open two tabs to see live updates)','尚未配置 Firebase。选择示例用户体验各角色（打开两个标签页可看到实时更新）'],
@@ -587,6 +641,10 @@ const D = {
 'ลบ':['Delete','删除'],
 'ชม':['hr','小时'],
 'ภาษา':['Language','语言'],
+'กดค้างไว้เพื่อยืนยัน':['Press and hold to confirm','长按确认'],
+'โหมดกลางคืน':['Night mode','夜间模式'],
+'ชั่วโมง OT รายวัน':['OT hours by day','每日加班小时'],
+
 'เกมทายคำศัพท์':['Word guess game','猜单词游戏'],
 'ทายคำภาษาอังกฤษจากคำแปลไทย กว่า 300 คำ':['Guess English words from Thai meanings, 300+ words','根据泰语意思猜英文单词，300+ 个'],
 'อ่านนิทานภาษาอังกฤษ':['English fables','英文寓言故事'],
@@ -816,11 +874,12 @@ const FB = {
 };
 
 /* ---------- app state ---------- */
-const T = {me:null,booted:false,users:[],tasks:[],leaves:[],ots:[],posts:{},chat:{}};
+const T = {loaded:{},me:null,booted:false,users:[],tasks:[],leaves:[],ots:[],posts:{},chat:{}};
 let view='home', msub='sum', cyc=null, taskF=null, taskS='all', room=null, hide=ls.get('hide')==='1', deferred=null, authMode='in';
 let subs=[], subKey='', moneyLoaded=false, seenTasks=null;
 const isLead = () => T.me && (T.me.role==='lead'||T.me.role==='admin');
 const isAdmin = () => T.me && T.me.role==='admin';
+const skel = n => Array.from({length:n},()=>'<div class="skrow"><span class="sk b"></span><span class="t"><span class="sk" style="height:14px;width:70%"></span><span class="sk" style="height:11px;width:45%"></span></span></div>').join('');
 const flat = o => { const m=new Map(); Object.values(o).flat().forEach(x=>m.set(x.id,x)); return [...m.values()]; };
 const byNew = (a,b) => (b.createdAt||0)-(a.createdAt||0);
 const teamMembers = () => T.users.filter(u=>u.role!=='pending'&&(isAdmin()||u.team===T.me.team));
@@ -836,18 +895,18 @@ function onMe(me){
   rr();
 }
 function startSubs(){
-  subs.forEach(u=>u()); subs=[]; seenTasks=null;
+  subs.forEach(u=>u()); subs=[]; seenTasks=null; T.loaded={};
   const me=T.me,adm=isAdmin(),lead=me.role==='lead';
   const teamF=adm?[]:[['team','==',me.team]];
   const ownF=adm?[]:lead?[['team','==',me.team]]:[['uid','==',me.uid]];
   T.posts={}; T.chat={};
   subs.push(api.watch('users',[],r=>{ T.users=r; rr(); }));
-  subs.push(api.watch('tasks',teamF,r=>{ newTaskAlert(r); T.tasks=r; rr(); }));
-  subs.push(api.watch('leaves',ownF,r=>{ T.leaves=r; rr(); }));
-  subs.push(api.watch('ots',ownF,r=>{ T.ots=r; rr(); }));
+  subs.push(api.watch('tasks',teamF,r=>{ newTaskAlert(r); T.tasks=r; T.loaded.tasks=1; rr(); }));
+  subs.push(api.watch('leaves',ownF,r=>{ T.leaves=r; T.loaded.leaves=1; rr(); }));
+  subs.push(api.watch('ots',ownF,r=>{ T.ots=r; T.loaded.ots=1; rr(); }));
   ['posts','chat'].forEach(col=>{
-    if(adm) subs.push(api.watch(col,[],r=>{ T[col]={a:r}; rr(); }));
-    else { subs.push(api.watch(col,[['team','==','all']],r=>{ T[col].a=r; rr(); }));
+    if(adm) subs.push(api.watch(col,[],r=>{ T[col]={a:r}; T.loaded[col]=1; rr(); }));
+    else { subs.push(api.watch(col,[['team','==','all']],r=>{ T[col].a=r; T.loaded[col]=1; rr(); }));
            subs.push(api.watch(col,[['team','==',me.team]],r=>{ T[col].t=r; rr(); })); }
   });
 }
@@ -865,7 +924,7 @@ const unread = () => rooms().reduce((n,[rm])=>{ const s=num(ls.get('seen-'+rm));
 const posts = () => flat(T.posts).sort(byNew);
 
 /* ---------- render ---------- */
-let rq=0;
+let rq=0; render.badges={};
 function rr(){ if(rq) return; rq=requestAnimationFrame(()=>{ rq=0; render(); }); }
 function render(){
   const nav=$('#nav'),comp=$('#composer'); document.documentElement.lang=LANG; $('#msgIn').placeholder=tr('พิมพ์ข้อความ…'); $('#viewImg').alt=tr('รูปขยาย');
@@ -875,13 +934,17 @@ function render(){
   const V={game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
-  main.innerHTML=(V[view]||vHome)();
+  main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view);
   nav.hidden=false;
   const u=unread(),o=myOpen();
   nav.innerHTML=[['home','home','หน้าแรก',0],['tasks','clip','รายการงาน',o],['chat','chat','แชท',u],['money','wallet','เงิน&OT',0],['free','spark','ยามว่าง',0],['more','more','เพิ่มเติม',isLead()?pendingAppr().length:0]]
     .map(([v,i,l,b])=>`<button data-act="go" data-v="${v}" class="${view===v?'on':''}" aria-label="${l}">${ic(i)}${l}${b?`<span class="dot">${b>99?'99+':b}</span>`:''}</button>`).join('');
   comp.classList.toggle('on',view==='chat');
   if(view==='chat'){ ls.set('seen-'+room,String(Date.now())); if(keepBottom) scrollTo(0,document.body.scrollHeight); }
+  nav.querySelectorAll('button').forEach(b=>{ const k=b.dataset.v,dt=b.querySelector('.dot'),n=dt?num(dt.textContent):0; if(n>(render.badges[k]||0)&&dt) dt.classList.add('pop'); render.badges[k]=n; });
+  const big=view==='home'&&!hide&&main.querySelector('.pay .big');
+  if(big){ const to=calc(cyc).net,from=render.net??0; render.net=to;
+    if(from!==to){ const t0=performance.now(),dur=from?500:900; const step=t=>{ const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3); if(!big.isConnected) return; big.textContent=money(from+(to-from)*e)+' ฿'; if(k<1) requestAnimationFrame(step); }; requestAnimationFrame(step); } }
   render.lastView=view;
 }
 const initial = n => esc((n||'?').trim().charAt(0)||'?');
@@ -941,7 +1004,7 @@ function vHome(){
   <nav class="grid">${tiles.map(([a,v,l,i,c,b])=>`<button class="tile" data-act="${a}" data-v="${esc(v)}" data-k="${esc(v)}" data-type="${esc(v)}"><span class="ic ${c}">${ic(i)}</span>${l}${b?`<span class="dot">${b}</span>`:''}</button>`).join('')}</nav>
   ${mine.length?`<section class="card"><div class="hd"><h2>งานของฉัน</h2><a href="#" data-act="go" data-v="tasks">ดูทั้งหมด</a></div>${mine.slice(0,3).map(taskRow).join('')}</section>`:''}
   <section class="card"><div class="hd"><h2>ประกาศล่าสุด</h2><a href="#" data-act="go" data-v="posts">ดูทั้งหมด</a></div>
-  ${p?`<div class="post"><b>${esc(p.title)}</b><p>${esc(p.body)}</p><small>${esc(nm(p.by,p.byName))} · ${p.team==='all'?'ทั้งบริษัท':'ทีม '+esc(p.team)} · ${ago(p.createdAt)}</small></div>`:'<div class="empty">ยังไม่มีประกาศ</div>'}</section>
+  ${!T.loaded.posts?skel(1):p?`<div class="post"><b>${esc(p.title)}</b><p>${esc(p.body)}</p><small>${esc(nm(p.by,p.byName))} · ${p.team==='all'?'ทั้งบริษัท':'ทีม '+esc(p.team)} · ${ago(p.createdAt)}</small></div>`:'<div class="empty">ยังไม่มีประกาศ</div>'}</section>
   <section class="card stats"><div><b>${r.days}</b><span>วันทำงาน</span></div><div><b>${r.ot15+r.ot3+r.holH}</b><span>ชม. OT/วันหยุด</span></div><div><b class="${r.left<0?'neg':'pos'}">${hide?'••':money(r.left).replace(/\.\d+$/,'')}</b><span>คงเหลือรอบนี้</span></div></section>`;
 }
 
@@ -957,7 +1020,7 @@ function vTasks(){
   const fs=[['mine','ของฉัน'],['team','ทั้งทีม']]; if(isLead()) fs.push(['byme','ที่ฉันสั่ง']);
   return head('งาน/มอบหมาย',`<div class="chips">${fs.map(([v,l])=>`<button class="chip ${taskF===v?'on':''}" data-act="taskF" data-v="${v}">${l}</button>`).join('')}</div>`,isLead()?`<button class="btn white sm" data-act="taskNew">${ic('plus')} สั่งงาน</button>`:'')
    +`<div class="chips" style="margin-top:12px">${[['all','ทั้งหมด'],['todo','รอรับงาน'],['doing','กำลังทำ'],['done','เสร็จแล้ว']].map(([v,l])=>`<button class="chip ${taskS===v?'on':''}" data-act="taskS" data-v="${v}">${l}</button>`).join('')}</div>
-   <section class="card">${L.length?L.map(taskRow).join(''):'<div class="empty">ไม่มีงานในหมวดนี้</div>'}</section>`;
+   <section class="card">${!T.loaded.tasks?skel(4):L.length?L.map(taskRow).join(''):'<div class="empty">ไม่มีงานในหมวดนี้</div>'}</section>`;
 }
 /* photos: compressed to JPEG in the browser, stored as their own Firestore docs (free plan, no Storage bucket needed) */
 const MAXPICS = 6;
@@ -983,8 +1046,10 @@ function picker(el,arr){
   draw();
 }
 const pickerHtml = label => `<div class="pics new"></div><label class="btn ghost sm addpic">${ic('img')} ${label}<input type="file" accept="image/*" multiple aria-label="${label}"></label>`;
-function uploadPics(taskId,team,kind,arr){
-  return Promise.all(arr.map((data,i)=>api.add('taskImages',{taskId,team,kind,data,by:T.me.uid,byName:T.me.name,createdAt:Date.now()+i})));
+async function uploadPics(taskId,team,kind,arr,shared){
+  const p=shared||{done:0,total:arr.length};
+  for(let i=0;i<arr.length;i++){ toastProg(p.done,p.total,'กำลังอัปโหลดรูป'); await api.add('taskImages',{taskId,team,kind,data:arr[i],by:T.me.uid,byName:T.me.name,createdAt:Date.now()+i}); p.done++; }
+  if(p.total) toastProg(p.done,p.total,'กำลังอัปโหลดรูป');
 }
 function viewPic(i){ const im=curImgs[+i]; if(!im||!safeImg(im.data)) return; $('#viewImg').src=im.data; $('#viewer').classList.add('on'); }
 function drawImgs(el){
@@ -1021,12 +1086,11 @@ function taskUpdate(id,st){
   if(st) o.status=st;
   if(pics.length) o.imgCount=(t.imgCount||0)+pics.length;
   const btns=[...document.querySelectorAll('#sheetIn .acts .btn')]; btns.forEach(b=>b.disabled=true);
-  if(pics.length) toast('กำลังอัปโหลด '+pics.length+' รูป…');
   run(uploadPics(t.id,t.team,kind,pics).then(()=>api.upd('tasks',t.id,o))).then(ok=>{
     btns.forEach(b=>b.disabled=false);
     if(!ok) return;
     pendPics.length=0;
-    if(st){ closeSheet(); toast(st==='done'?'ส่งงานแล้ว':ST[st]); } else { toast('บันทึกแล้ว'); taskSheet(t.id); }
+    if(st){ closeSheet(); toast(st==='done'?'ส่งงานแล้ว':ST[st],'ok'); } else { toast('บันทึกแล้ว'); taskSheet(t.id); }
   });
 }
 function taskNew(){
@@ -1061,12 +1125,13 @@ function taskNew(){
     q.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); const f=list.querySelector('[data-pick]'); if(f) f.click(); } if(e.key==='Backspace'&&!q.value&&sel.length){ sel.pop(); draw(); } };
     draw();
     el.querySelector('#f').onsubmit=e=>{ e.preventDefault();
-      if(!sel.length){ toast('เลือกผู้รับงานก่อน (@ชื่อ)'); q.focus(); return; }
+      if(!sel.length){ toast('เลือกผู้รับงานก่อน (@ชื่อ)','err'); shake(el.querySelector('#mbox')); q.focus(); return; }
       const v=Object.fromEntries(new FormData(e.target)),btn=e.target.querySelector('[type=submit]'),who=sel.map(id=>T.users.find(u=>u.id===id)).filter(Boolean);
-      btn.disabled=true; if(pics.length) toast('กำลังอัปโหลดรูป…');
+      btn.disabled=true; const prog={done:0,total:pics.length*who.length};
       const now=Date.now();
       run(Promise.all(who.map((a,i)=>api.add('tasks',{title:v.title.trim(),detail:v.detail.trim(),assignee:a.id,assigneeName:a.name,by:T.me.uid,byName:T.me.name,team:a.team,due:v.due||'',prio:v.prio,status:'todo',note:'',imgCount:pics.length,createdAt:now+i,updatedAt:now+i})
-        .then(ref=>uploadPics(ref.id,a.team,'order',pics))))).then(ok=>{ btn.disabled=false; if(ok){ closeSheet(); toast('ส่งงานให้ '+who.map(a=>'@'+a.name).join(' ')+' แล้ว'); } });
+        
+        .then(ref=>uploadPics(ref.id,a.team,'order',pics,prog))))).then(ok=>{ btn.disabled=false; if(ok){ closeSheet(); toast('ส่งงานให้ '+who.map(a=>'@'+a.name).join(' ')+' แล้ว','ok'); } });
     };
   });
 }
@@ -1087,7 +1152,7 @@ function reqView(col,title,btn,newAct){
   const hist=isLead()?all.filter(x=>x.uid!==T.me.uid&&x.status!=='pending'):[];
   return head(title,'',`<button class="btn white sm" data-act="${newAct}">${ic('plus')} ${btn}</button>`)
    +(isLead()?`<section class="card"><h2>รออนุมัติจากทีม</h2>${pend.length?pend.map(x=>reqRow(x,col,true)).join(''):'<div class="empty">ไม่มีคำขอค้าง</div>'}</section>`:'')
-   +`<section class="card"><h2>ของฉัน</h2>${mine.length?mine.map(x=>reqRow(x,col,false)).join(''):'<div class="empty">ยังไม่มีคำขอ</div>'}</section>`
+   +`<section class="card"><h2>ของฉัน</h2>${!T.loaded[col]?skel(2):mine.length?mine.map(x=>reqRow(x,col,false)).join(''):'<div class="empty">ยังไม่มีคำขอ</div>'}</section>`
    +(hist.length?`<section class="card"><h2>ประวัติทีม</h2>${hist.slice(0,30).map(x=>reqRow(x,col,false)).join('')}</section>`:'');
 }
 const vLeave = () => reqView('leaves','ลางาน','ยื่นลา','leaveNew');
@@ -1102,9 +1167,9 @@ function leaveNew(){
   <label class="f" for="lr">เหตุผล</label><textarea id="lr" name="reason" maxlength="300" required></textarea>
   <p class="note" id="ld"></p><div class="acts"><button class="btn" type="submit">ส่งใบลา</button></div></form>`,el=>{
     const f=el.querySelector('#f'),days=()=>{ const v=Object.fromEntries(new FormData(f)); return Math.round((parse(v.to)-parse(v.from))/864e5)+1; };
-    const upd=()=>{ const d=days(); el.querySelector('#ld').textContent=d>0?`รวม ${d} วัน`:'วันที่สิ้นสุดต้องไม่ก่อนวันเริ่ม'; };
+    const upd=()=>{ const d=days(); el.querySelector('#ld').textContent=tr(d>0?`รวม ${d} วัน`:'วันที่สิ้นสุดต้องไม่ก่อนวันเริ่ม'); };
     f.oninput=upd; upd();
-    f.onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f)),d=days(); if(d<1) return;
+    f.onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f)),d=days(); if(d<1){ toast('วันที่สิ้นสุดต้องไม่ก่อนวันเริ่ม','err'); return; }
       run(api.add('leaves',{uid:T.me.uid,name:T.me.name,team:T.me.team,type:v.type,from:v.from,to:v.to,days:d,reason:v.reason.trim(),status:'pending',createdAt:Date.now()})).then(ok=>{ if(ok){ closeSheet(); toast('ส่งใบลาแล้ว รอหัวหน้าอนุมัติ'); } }); };
   });
 }
@@ -1143,7 +1208,7 @@ function vChat(){
   const body=L.map(m=>{ const d=ymd(new Date(m.createdAt)); const s=d!==last?`<div class="sep">${d===todayK()?'วันนี้':sd(d)}</div>`:''; last=d;
     const me=m.uid===T.me.uid; return s+`<div class="msg ${me?'me':''}">${me?'':`<div class="by">${esc(nm(m.uid,m.name))}</div>`}${esc(m.text)}<time>${hm(m.createdAt)}</time></div>`; }).join('');
   return head('แชท',`<div class="chips">${R.map(([v,l])=>`<button class="chip ${room===v?'on':''}" data-act="room" data-v="${esc(v)}">${escR(l)}</button>`).join('')}</div>`)
-   +`<div class="msgs">${body||'<div class="empty">ยังไม่มีข้อความ เริ่มคุยได้เลย</div>'}</div>`;
+   +`<div class="msgs">${!T.loaded.chat?'<div class="sk" style="height:44px;width:60%;margin:8px 0;border-radius:16px"></div><div class="sk" style="height:44px;width:45%;margin:8px 0 8px auto;border-radius:16px"></div><div class="sk" style="height:44px;width:55%;margin:8px 0;border-radius:16px"></div>':body||'<div class="empty">ยังไม่มีข้อความ เริ่มคุยได้เลย</div>'}</div>`;
 }
 function sendMsg(){
   const i=$('#msgIn'),t=i.value.trim(); if(!t||!room) return;
@@ -1281,6 +1346,14 @@ function adjSheet(){
       mSave(); closeSheet(); toast('บันทึกแล้ว'); };
   });
 }
+function otChart(){
+  const {start,end}=range(cyc),days=[]; for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)){ const k=ymd(d),w=M.work[k]; days.push({d:d.getDate(),h:w?num(w.ot15)+num(w.ot3)+(w.type==='hol'?(num(w.holH)||M.s.hours):0):0,hol:w&&w.type==='hol'}); }
+  const mx=Math.max(4,...days.map(x=>x.h)),tot=days.reduce((a,x)=>a+x.h,0);
+  if(!tot) return '';
+  return `<section class="card"><div class="hd"><h2>ชั่วโมง OT รายวัน</h2><b class="num">${tot} ชม.</b></div>
+  <div class="otb" role="img" aria-label="${tot}">${days.map((x,i)=>`<div><i class="${x.h?(x.hol?'hol':''):'z'}" style="height:${x.h?Math.max(6,x.h/mx*100):2}%;animation-delay:${i*15}ms"></i><small>${x.d%5===0||x.d===1?x.d:''}</small></div>`).join('')}</div>
+  <div class="lg"><span><i style="background:#3b82f6"></i>OT วันปกติ</span><span><i style="background:#f59e0b"></i>ทำงานวันหยุด</span></div></section>`;
+}
 function mCal(r){
   const {start,end}=range(cyc),td=todayK(); let cells=WK[LANG].map(d=>`<div class="h">${d}</div>`).join('');
   for(let i=0;i<start.getDay();i++) cells+='<div></div>';
@@ -1291,6 +1364,7 @@ function mCal(r){
   return `<section class="card"><div class="cal">${cells}</div>
   <div class="lg"><span><i style="background:color-mix(in srgb,var(--blue) 30%,transparent)"></i>ทำงาน</span><span><i style="background:color-mix(in srgb,var(--amber) 40%,transparent)"></i>ทำงานวันหยุด</span><span><i style="background:color-mix(in srgb,var(--teal) 35%,transparent)"></i>ลา (ได้เงิน)</span><span><i style="background:color-mix(in srgb,var(--red) 30%,transparent)"></i>ลา/ขาด (หักเงิน)</span></div>
   <p class="note">แตะวันที่เพื่อลงงานและชั่วโมง OT</p></section>
+  ${otChart()}
   <section class="card stats"><div><b>${r.days}</b><span>วันทำงาน</span></div><div><b>${r.ot15+r.ot3}</b><span>ชม. OT</span></div><div><b>${money(r.otPay).replace(/\.\d+$/,'')}</b><span>เงิน OT ฿</span></div></section>`;
 }
 function mTx(r){
@@ -1368,9 +1442,9 @@ function vMore(){
   const me=T.me,pa=pendingAppr().length;
   const items=[['go','leave','plane','ลางาน',0],['go','ot','clock','ขออนุมัติ OT',0],['go','posts','mega','ประกาศ',0]];
   if(isLead()) items.push(['go','approve','check','รออนุมัติ',pa],['go','members','users',isAdmin()?'จัดการสมาชิก':'สมาชิกทีม',isAdmin()?T.users.filter(u=>u.role==='pending').length:0]);
-  items.push(['lang','','globe','ภาษา',0],['mset','','gear','ตั้งค่าเงินเดือน & OT',0],['backup','','dl','สำรอง/กู้คืนข้อมูลเงิน',0],['install','','dl','ติดตั้งแอปลงมือถือ',0],['profile','','users','แก้ชื่อที่แสดง',0]);
+  items.push(['theme','','moon','โหมดกลางคืน',0],['lang','','globe','ภาษา',0],['mset','','gear','ตั้งค่าเงินเดือน & OT',0],['backup','','dl','สำรอง/กู้คืนข้อมูลเงิน',0],['install','','dl','ติดตั้งแอปลงมือถือ',0],['profile','','users','แก้ชื่อที่แสดง',0]);
   return `<header class="hero sm"><div class="toprow"><span class="av">${initial(me.name)}</span><div class="who"><b>${esc(me.name)}</b><small>${esc(me.email)}</small><span class="tag"><i></i>${ROLE[me.role]}${me.team?' · '+esc(me.team):''}</span></div></div></header>
-  ${demoBanner()}<section class="card">${items.map(([a,v,i,l,b])=>`<button class="row" data-act="${a}" data-v="${v}"><span class="bub">${ic(i)}</span><span class="t"><b>${l}</b></span>${b?`<span class="st rejected">${b}</span>`:''}${ic('r')}</button>`).join('')}</section>
+  ${demoBanner()}<section class="card">${items.map(([a,v,i,l,b])=>`<button class="row" data-act="${a}" data-v="${v}"><span class="bub">${ic(i)}</span><span class="t"><b>${l}</b></span>${b?`<span class="st rejected">${b}</span>`:''}${a==='theme'?`<span class="sw ${applyTheme()?'on':''}" role="switch" aria-checked="${applyTheme()}"></span>`:ic('r')}</button>`).join('')}</section>
   <section class="card"><button class="row" data-act="logout"><span class="bub out">${ic('out2')}</span><span class="t"><b>${DEMO?'สลับผู้ใช้ (โหมดทดลอง)':'ออกจากระบบ'}</b></span></button></section>`;
 }
 function installSheet(){
@@ -1390,6 +1464,12 @@ function profileSheet(){
 function sheet(title,body,mount){
   if(sheetUnsub){ sheetUnsub(); sheetUnsub=null; }
   const el=$('#sheetIn'); el.innerHTML=`<div class="grab"></div><div class="sh"><h2>${title.charAt(0)==='\uE000'?title:escR(title)}</h2><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>${body}`;
+  el.querySelectorAll('input[type=number]').forEach(inp=>{ const st=inp.getAttribute('step'); if(st!=='0.5'&&st!=='1') return;
+    const w=document.createElement('div'); w.className='stp'; inp.before(w);
+    const mk=(d,l)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=l; b.setAttribute('aria-label',d>0?'+':'−');
+      b.onclick=()=>{ const step=num(st),mx=inp.max!==''?num(inp.max):Infinity,mn=inp.min!==''?num(inp.min):0; const v=Math.min(mx,Math.max(mn,Math.round((num(inp.value)+d*step)*100)/100)); inp.value=v||''; inp.dispatchEvent(new Event('input',{bubbles:true})); };
+      return b; };
+    w.append(mk(-1,'−'),inp,mk(1,'+')); });
   $('#sheet').classList.add('on'); el.scrollTop=0; mount&&mount(el);
 }
 let sheetUnsub=null;
@@ -1408,6 +1488,7 @@ const ACT={
   go:d=>{ view=d.v; if(view==='money'&&d.sub) msub=d.sub; closeSheet(); try{ history.pushState({v:view},''); }catch(e){} render(); scrollTo(0,0); },
   back:()=>{ ACT.go({v:'home'}); },
   close:closeSheet,
+  theme:()=>{ const dark=applyTheme(); THEME=dark?'light':'dark'; ls.set('theme',THEME); applyTheme(); render(); },
   gk:d=>gGuess(d.l),
   gnext:()=>{ newWord(); render(); },
   gskip:()=>{ G.streak=0; newWord(); render(); },
@@ -1431,7 +1512,7 @@ const ACT={
   tx:d=>txSheet(d.type,d.id),
   mset:mSettings, backup:backupSheet, install:installSheet, profile:profileSheet,
   doInstall:()=>{ if(deferred){ deferred.prompt(); deferred=null; closeSheet(); rr(); } else location.href='install.html'; },
-  copyBk:()=>{ const t=$('#bk'); (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('คัดลอกแล้ว'),()=>{ t.select(); toast('กดค้างเพื่อคัดลอก'); }); },
+  copyBk:()=>{ const t=$('#bk'); (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('คัดลอกแล้ว','ok'),()=>{ t.select(); toast('กดค้างเพื่อคัดลอก'); }); },
   dlBk:()=>{ try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(M)],{type:'application/json'})); a.download='teamhub-money-'+todayK()+'.json'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ toast('ดาวน์โหลดไม่ได้ ใช้ปุ่มคัดลอกแทน'); } },
   impBk:()=>{ const v=$('#imp').value.trim(); try{ const d=JSON.parse(v); if(!d.s) throw 0; mLoad(v); mSave(); cyc=curCycle(); closeSheet(); toast('กู้คืนข้อมูลแล้ว'); }catch(e){ toast('ข้อมูลไม่ถูกต้อง'); } },
   taskF:d=>{ taskF=d.v; render(); }, taskS:d=>{ taskS=d.v; render(); },
@@ -1447,7 +1528,7 @@ const ACT={
     M.work[x.date]=w; M.imp.push(x.id); mSave(); toast('ลง OT วันที่ '+sd(x.date)+' แล้ว'); },
   room:d=>{ room=d.v; render(); scrollTo(0,document.body.scrollHeight); },
   member:d=>memberSheet(d.id),
-  arm:(d,el)=>{ if(el.dataset.armed){ ARMED[d.go]&&ARMED[d.go](d); return; } el.dataset.armed='1'; el.dataset.txt=el.textContent; el.textContent='แตะอีกครั้งเพื่อยืนยัน'; setTimeout(()=>{ if(el.isConnected){ delete el.dataset.armed; el.textContent=el.dataset.txt; } },3500); },
+  arm:()=>{ if(Date.now()-armHeld<800) return; toast('กดค้างไว้เพื่อยืนยัน'); },
   logout:()=>{ run(api.logout()); view='home'; moneyLoaded=false; },
   demoLogin:d=>{ view='home'; Demo.login(d.id); },
   demoReset:()=>{ Demo.reset(); toast('รีเซ็ตแล้ว'); },
@@ -1455,6 +1536,17 @@ const ACT={
   authMode:()=>{ authMode=authMode==='in'?'up':'in'; render(); },
   forgot:()=>{ const e=$('#ae').value.trim(); if(!e){ toast('ใส่อีเมลก่อน'); return; } run(FB.reset(e)).then(ok=>ok&&toast('ส่งลิงก์รีเซ็ตรหัสไปที่อีเมลแล้ว')); }
 };
+{ let ht=null,hel=null;
+  const stop=()=>{ clearTimeout(ht); ht=null; if(hel) hel.classList.remove('holding'); hel=null; };
+  const start=el=>{ stop(); hel=el; el.classList.add('holding'); try{ navigator.vibrate&&navigator.vibrate(15); }catch(e){}
+    ht=setTimeout(()=>{ const d={...el.dataset}; stop(); armHeld=Date.now(); try{ navigator.vibrate&&navigator.vibrate([30,40,30]); }catch(e){} ARMED[d.go]&&ARMED[d.go](d); },900); };
+  document.addEventListener('pointerdown',e=>{ const el=e.target.closest('[data-act=arm]'); if(el) start(el); });
+  ['pointerup','pointercancel','pointerleave','scroll'].forEach(n=>document.addEventListener(n,()=>{ if(ht) stop(); },true));
+  document.addEventListener('keydown',e=>{ const el=e.target.closest&&e.target.closest('[data-act=arm]'); if(el&&(e.key==='Enter'||e.key===' ')&&!e.repeat){ e.preventDefault(); start(el); } });
+  document.addEventListener('keyup',e=>{ if(ht&&(e.key==='Enter'||e.key===' ')) stop(); });
+  document.addEventListener('contextmenu',e=>{ if(e.target.closest('[data-act=arm]')) e.preventDefault(); });
+}
+let armHeld=0;
 document.addEventListener('click',e=>{ const el=e.target.closest('[data-act]'); if(!el) return; const f=ACT[el.dataset.act]; if(!f) return; e.preventDefault(); f(el.dataset,el); });
 $('#msgSend').addEventListener('click',sendMsg);
 document.addEventListener('keydown',e=>{ if(view==='game'&&!$('#sheet').classList.contains('on')&&/^[a-z]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey) gGuess(e.key.toLowerCase()); });
