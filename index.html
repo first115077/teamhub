@@ -7,8 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="TeamHub">
-<title>TeamHub ทีม เงิน OT</title>
+<meta name="apple-mobile-web-app-title" content="Team XD">
+<title>Team XD</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -775,7 +775,7 @@ let rq=0;
 function rr(){ if(rq) return; rq=requestAnimationFrame(()=>{ rq=0; render(); }); }
 function render(){
   const nav=$('#nav'),comp=$('#composer'); document.documentElement.lang=LANG; $('#msgIn').placeholder=tr('พิมพ์ข้อความ…'); $('#viewImg').alt=tr('รูปขยาย');
-  if(!T.booted){ main.innerHTML=`<div class="login"><header class="hero"><img class="logo" src="icon-192.png" alt=""><h1>TeamHub</h1><p>กำลังโหลด…</p></header></div>`; nav.hidden=true; comp.classList.remove('on'); return; }
+  if(!T.booted){ main.innerHTML=`<div class="login"><header class="hero"><img class="logo" src="icon-192.png" alt=""><h1>Team XD</h1><p>กำลังโหลด…</p></header></div>`; nav.hidden=true; comp.classList.remove('on'); return; }
   if(!T.me){ main.innerHTML=vLogin(); nav.hidden=true; comp.classList.remove('on'); bindLogin(); return; }
   if(T.me.role==='pending'){ main.innerHTML=vPending(); nav.hidden=true; comp.classList.remove('on'); return; }
   const V={home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
@@ -797,13 +797,13 @@ const demoBanner = () => DEMO ? `<div class="banner">โหมดทดลอง
 function vLogin(){
   if(DEMO){
     const us=Demo.d.users;
-    return `<div class="login"><header class="hero"><button class="ib" data-act="lang" aria-label="ภาษา" style="position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:2;font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button><img class="logo" src="icon-192.png" alt=""><h1>TeamHub</h1><p>สั่งงาน ลางาน OT แชททีม และคำนวณเงินเดือน</p></header>
+    return `<div class="login"><header class="hero"><button class="ib" data-act="lang" aria-label="ภาษา" style="position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:2;font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button><img class="logo" src="icon-192.png" alt=""><h1>Team XD</h1><p>สั่งงาน ลางาน OT แชททีม และคำนวณเงินเดือน</p></header>
     <section class="card"><h2>โหมดทดลอง</h2><p class="note" style="margin-top:4px">ยังไม่ได้ใส่ค่า Firebase เลือกผู้ใช้ตัวอย่างเพื่อลองแต่ละบทบาท (เปิดสองแท็บแล้วจะเห็นข้อมูลเด้งแบบเรียลไทม์)</p>
     ${us.map(u=>`<button class="row" data-act="demoLogin" data-id="${esc(u.id)}"><span class="av" style="width:42px;height:42px;font-size:17px;background:var(--soft)">${initial(u.name)}</span><span class="t"><b>${esc(u.name)}</b><small>${ROLE[u.role]||''}${u.team?' · '+esc(u.team):''}</small></span>${ic('r')}</button>`).join('')}
     <button class="btn ghost full" style="margin-top:10px" data-act="demoReset">รีเซ็ตข้อมูลตัวอย่าง</button></section></div>`;
   }
   const reg=authMode==='up';
-  return `<div class="login"><header class="hero"><button class="ib" data-act="lang" aria-label="ภาษา" style="position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:2;font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button><img class="logo" src="icon-192.png" alt=""><h1>TeamHub</h1><p>สั่งงาน ลางาน OT แชททีม และคำนวณเงินเดือน</p></header>
+  return `<div class="login"><header class="hero"><button class="ib" data-act="lang" aria-label="ภาษา" style="position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:2;font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button><img class="logo" src="icon-192.png" alt=""><h1>Team XD</h1><p>สั่งงาน ลางาน OT แชททีม และคำนวณเงินเดือน</p></header>
   <section class="card"><button class="btn ghost full" data-act="google">${ic('google')} เข้าสู่ระบบด้วย Google</button>
   <p class="or">หรือใช้อีเมล</p>
   <form id="authF">${reg?`<label class="f" for="an">ชื่อที่แสดง</label><input id="an" name="name" required maxlength="40" autocomplete="name">`:''}
