@@ -1,0 +1,81 @@
+rules_version = '2';
+// กฎความปลอดภัยของ TeamHub — คัดลอกทั้งหมดไปวางที่ Firestore Database > Rules แล้วกด Publish
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function active() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && me().role in ['staff', 'lead', 'admin']; }
+    function isAdmin() { return active() && me().role == 'admin'; }
+    function isLead() { return active() && me().role in ['lead', 'admin']; }
+    function myTeam(t) { return me().team == t; }
+    function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    // ผู้ใช้: สมัครเองได้แค่สถานะ pending, แก้ได้แค่ชื่อตัวเอง, แอดมินกำหนดบทบาท/ทีม
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || active());
+      allow create: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.role == 'pending' && request.resource.data.team == '';
+      allow update: if isAdmin()
+                    || (signedIn() && request.auth.uid == uid && onlyChanges(['name', 'email']));
+      allow delete: if isAdmin();
+    }
+
+    // งาน: หัวหน้าสั่งงานในทีมตัวเอง, คนรับงานอัปเดตได้แค่สถานะ/หมายเหตุ
+    match /tasks/{id} {
+      allow read: if active() && (isAdmin() || myTeam(resource.data.team));
+      allow create: if isLead() && (isAdmin() || myTeam(request.resource.data.team))
+                    && request.resource.data.by == request.auth.uid;
+      allow update: if isAdmin()
+                    || (isLead() && myTeam(resource.data.team) && myTeam(request.resource.data.team))
+                    || (active() && resource.data.assignee == request.auth.uid && onlyChanges(['status', 'note', 'updatedAt', 'imgCount']));
+      allow delete: if isAdmin() || (isLead() && myTeam(resource.data.team));
+    }
+
+    // รูปแนบงาน (เก็บเป็นรูปย่อใน Firestore ไม่ต้องใช้ Storage แบบเสียเงิน)
+    match /taskImages/{id} {
+      allow read: if active() && (isAdmin() || myTeam(resource.data.team));
+      allow create: if active() && request.resource.data.by == request.auth.uid
+                    && (isAdmin() || myTeam(request.resource.data.team))
+                    && request.resource.data.data is string && request.resource.data.data.size() < 900000;
+      allow delete: if isAdmin() || (isLead() && myTeam(resource.data.team)) || (active() && resource.data.by == request.auth.uid);
+    }
+
+    // ใบลา และ คำขอ OT (โครงสร้างกฎเหมือนกัน)
+    match /{col}/{id} {
+      allow read: if (col == 'leaves' || col == 'ots') && active()
+                  && (isAdmin() || resource.data.uid == request.auth.uid || (isLead() && myTeam(resource.data.team)));
+      allow create: if (col == 'leaves' || col == 'ots') && active()
+                    && request.resource.data.uid == request.auth.uid
+                    && myTeam(request.resource.data.team)
+                    && request.resource.data.status == 'pending';
+      allow update: if (col == 'leaves' || col == 'ots')
+                    && (isAdmin() || (isLead() && myTeam(resource.data.team) && resource.data.uid != request.auth.uid))
+                    && onlyChanges(['status', 'approver', 'approverName', 'decidedAt']);
+      allow delete: if (col == 'leaves' || col == 'ots')
+                    && (isAdmin() || (resource.data.uid == request.auth.uid && resource.data.status == 'pending'));
+    }
+
+    // ประกาศ: ทุกคนอ่านได้ (ทั้งบริษัท/ทีมตัวเอง), หัวหน้าประกาศในทีมตัวเอง, แอดมินประกาศได้ทุกที่
+    match /posts/{id} {
+      allow read: if active() && (isAdmin() || resource.data.team == 'all' || myTeam(resource.data.team));
+      allow create: if isLead() && request.resource.data.by == request.auth.uid
+                    && (isAdmin() || myTeam(request.resource.data.team));
+      allow delete: if isAdmin() || (active() && resource.data.by == request.auth.uid);
+    }
+
+    // แชท: ห้องรวมบริษัท + ห้องทีมตัวเอง
+    match /chat/{id} {
+      allow read: if active() && (isAdmin() || resource.data.team == 'all' || myTeam(resource.data.team));
+      allow create: if active() && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.text is string && request.resource.data.text.size() <= 1000
+                    && (isAdmin() || request.resource.data.team == 'all' || myTeam(request.resource.data.team));
+      allow delete: if isAdmin() || (active() && resource.data.uid == request.auth.uid);
+    }
+
+    // ข้อมูลเงินส่วนตัว: เจ้าของเท่านั้น (แอดมินก็ดูไม่ได้)
+    match /money/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+  }
+}

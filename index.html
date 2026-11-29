@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2a7a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TeamHub">
+<title>TeamHub ทีม เงิน OT</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, friendly factory-floor tool for a small team
+   IDEA: a company ID card and payslip that live in your pocket
+   PICTURE: deep-blue header band, the pay card overlapping it like a slip pulled from an envelope
+   COLOUR and TYPE: royal blue leads, white cards, money green, alert red; Prompt for figures, IBM Plex Sans Thai for text
+   LAYOUT: one phone column (max 560px), icon grid, bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#eef3fb,#070d1f);--card:light-dark(#fff,#101a34);--ink:light-dark(#0f1b3d,#e7edfb);--mute:light-dark(#5b6b8f,#97a6c9);--line:light-dark(#e1e8f5,#223056);--blue:light-dark(#1d4ed8,#6b97ff);--soft:light-dark(#e7eeff,#18254a);--green:light-dark(#0b8f47,#3fdc8a);--red:light-dark(#d33a3f,#ff7378);--amber:light-dark(#b45309,#fbbf24);--violet:light-dark(#6d28d9,#b49bff);--teal:light-dark(#0f766e,#2dd4bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Thai",system-ui,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1,h2,h3,.num{font-family:Prompt,"IBM Plex Sans Thai",sans-serif}
+h2{font-size:19px;margin:0}h3{font-size:16px;margin:0 0 8px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:var(--blue)}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{background:linear-gradient(160deg,#0a2470,#1d4ed8 62%,#3b82f6);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 78px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.07;pointer-events:none}
+.hero::before{width:280px;height:280px;right:-90px;top:-110px}.hero::after{width:170px;height:170px;left:-70px;bottom:-80px}
+.hero.sm{padding-bottom:18px}
+.toprow{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.av{width:50px;height:50px;border-radius:50%;background:#fff;color:#1d4ed8;display:grid;place-items:center;font:700 21px Prompt;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.28)}
+.who{flex:1}.who small{opacity:.85;font-size:13px;display:block}.who b{font:600 21px/1.2 Prompt;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.17);margin-top:4px}
+.tag i{width:7px;height:7px;border-radius:50%;background:#4ade80}
+.ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.15);position:relative;color:#fff;flex:none}
+.dot{position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:#ef4444;color:#fff;font:600 12px/17px Prompt;text-align:center;border:2px solid #fff}
+.hero h1{font-size:23px;margin:0;line-height:1.2;flex:1}
+.cyc{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;position:relative;z-index:1;background:rgba(255,255,255,.13);border-radius:14px;padding:4px}
+.cyc span{font:500 15px Prompt;text-align:center}
+.cyc button{width:44px;height:40px;display:grid;place-items:center;border-radius:10px;color:#fff}
+.card{background:var(--card);border-radius:20px;margin:12px 14px;padding:16px;box-shadow:0 6px 24px rgba(15,40,100,.07);border:1px solid var(--line)}
+.pay{margin-top:-62px;position:relative;z-index:2}
+.pay .lbl{display:flex;align-items:center;gap:8px;font-weight:600}
+.pay .lbl small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.pay .eye{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mute)}
+.big{font:700 clamp(30px,10vw,42px)/1.1 Prompt;color:var(--green);margin:4px 0 12px;white-space:nowrap}
+.brk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:12px;gap:8px}
+.brk span{font-size:12px;color:var(--mute);display:block}.brk b{font:600 15px Prompt;white-space:nowrap}
+.sso{font-size:13px;color:var(--mute);margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:500;position:relative;min-height:100px;text-align:center;box-shadow:0 4px 14px rgba(15,40,100,.05)}
+.tile .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff}
+.tile .dot{top:6px;right:8px}
+.c-blue{background:linear-gradient(135deg,#60a5fa,#1d4ed8)}.c-indigo{background:linear-gradient(135deg,#818cf8,#4338ca)}.c-violet{background:linear-gradient(135deg,#c084fc,#7c3aed)}.c-amber{background:linear-gradient(135deg,#fbbf24,#d97706)}.c-red{background:linear-gradient(135deg,#fb7185,#dc2626)}.c-green{background:linear-gradient(135deg,#4ade80,#15803d)}.c-teal{background:linear-gradient(135deg,#2dd4bf,#0f766e)}.c-slate{background:linear-gradient(135deg,#94a3b8,#334155)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.hd a,.lnk{color:var(--blue);font-size:14px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.row:last-child{border-bottom:0}
+.row .t{flex:1}.row .t b{display:block;font-weight:600;overflow-wrap:anywhere}.row .t small{color:var(--mute);font-size:13px;display:block}
+.row .amt{font:600 16px Prompt;white-space:nowrap}
+.bub{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--blue)}
+.bub.in{color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent)}.bub.out{color:var(--red);background:color-mix(in srgb,var(--red) 13%,transparent)}
+.st{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:600;white-space:nowrap;background:color-mix(in srgb,currentColor 13%,transparent)}
+.st.pending{color:var(--amber)}.st.approved,.st.done{color:var(--green)}.st.rejected{color:var(--red)}.st.todo{color:var(--blue)}.st.doing{color:var(--violet)}.st.urgent{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{font:700 20px Prompt;display:block;white-space:nowrap}.stats span{font-size:12px;color:var(--mute)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);background:linear-gradient(160deg,#0a2470,#1d4ed8);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(10,36,112,.25)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:rgba(255,255,255,.68);padding:6px 0;position:relative;min-height:52px}
+.nav button.on{color:#fff;font-weight:600}
+.nav button.on .i{transform:translateY(-1px)}
+.nav .dot{top:0;right:calc(50% - 26px);border-color:#1d4ed8}
+.sheet{position:fixed;inset:0;background:rgba(5,12,35,.5);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheetIn{background:var(--card);width:min(100%,560px);max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:8px 18px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.sheetIn{animation:none}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 8px}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.x{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mute)}
+label.f{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+input,select,textarea{width:100%;font:16px "IBM Plex Sans Thai",sans-serif;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+textarea{min-height:88px;resize:vertical}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:var(--soft);color:var(--blue)}.btn.red{background:var(--red);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.full{width:100%}.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn.white{background:#fff;color:#1d4ed8}
+.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.acts .btn{flex:1}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0}
+.seg span,.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;background:var(--soft);font-size:14px;cursor:pointer}
+.seg input:checked+span,.chip.on{background:var(--blue);color:#fff}
+.seg input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 4px;scrollbar-width:none}
+.chips .chip{flex:none}
+.hero .chip{background:rgba(255,255,255,.15);color:#fff}.hero .chip.on{background:#fff;color:#1d4ed8}
+.hero .chips{padding:12px 0 0;position:relative;z-index:1}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .h{text-align:center;font-size:12px;color:var(--mute)}
+.day{border-radius:12px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 15px Prompt;border:2px solid transparent;min-height:52px;padding:2px}
+.day small{font:500 10px/1.1 "IBM Plex Sans Thai";white-space:nowrap}
+.day.work{background:color-mix(in srgb,var(--blue) 16%,transparent)}.day.hol{background:color-mix(in srgb,var(--amber) 22%,transparent)}.day.leave{background:color-mix(in srgb,var(--teal) 20%,transparent)}.day.unpaid{background:color-mix(in srgb,var(--red) 18%,transparent)}.day.off{opacity:.6}
+.day.today{border-color:var(--blue)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:12px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.slip{width:100%;border-collapse:collapse}
+.slip td{padding:9px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+.slip td:last-child{text-align:right;font:600 15px Prompt;white-space:nowrap;padding-left:10px}
+.slip small{color:var(--mute);font-size:12px;display:block}
+.slip tr.tot td{border-bottom:0;font-size:17px;padding-top:12px}
+.neg{color:var(--red)}.pos{color:var(--green)}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--red)}
+.empty{text-align:center;color:var(--mute);padding:26px 8px;font-size:15px}
+.msgs{padding:10px 14px 150px}
+.msg{max-width:82%;width:fit-content;margin:6px 0;padding:8px 12px;border-radius:16px 16px 16px 4px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere}
+.msg.me{margin-left:auto;background:var(--blue);color:#fff;border:0;border-radius:16px 16px 4px 16px}
+.msg .by{font-size:12px;font-weight:600;color:var(--blue)}
+.msg time{font-size:11px;opacity:.7;display:block;text-align:right}
+.sep{text-align:center;font-size:12px;color:var(--mute);margin:14px 0 4px}
+.composer{position:fixed;left:50%;transform:translateX(-50%);width:min(100%,560px);bottom:calc(64px + env(safe-area-inset-bottom));display:none;gap:8px;padding:10px 12px;background:var(--bg);border-top:1px solid var(--line);z-index:15}
+.composer.on{display:flex}
+.composer input{flex:1;border-radius:99px}
+.composer button{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#0f1b3d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.login{min-height:100dvh;display:flex;flex-direction:column}
+.login .hero{padding-bottom:110px;text-align:center}
+.login .logo{width:84px;height:84px;border-radius:24px;margin:18px auto 12px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.login h1{font-size:28px}
+.login p{opacity:.9;margin:6px 0 0;font-size:15px;position:relative;z-index:1}
+.login .card{margin-top:-80px;position:relative;z-index:2}
+.or{text-align:center;color:var(--mute);font-size:13px;margin:16px 0 0}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.banner{background:color-mix(in srgb,var(--amber) 15%,var(--card));border:1px solid color-mix(in srgb,var(--amber) 40%,transparent);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:13px;margin:12px 14px 0}
+.post b{font-family:Prompt;font-size:16px;display:block}
+.post p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.post small{color:var(--mute);font-size:12px}
+.prev{font:700 22px Prompt;color:var(--green)}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:8px}
+.pics:empty{display:none}
+.pic{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft);padding:0}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .rm{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center}
+.pic .rm .i{width:16px;height:16px}
+.addpic{position:relative;overflow:hidden;margin-top:10px}
+.addpic input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.imgsec h3{margin:16px 0 0;font-size:15px}
+.mention{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:6px 8px;background:var(--bg)}
+.mention input{border:0;flex:1;min-width:130px;padding:6px;min-height:36px;background:transparent}
+.mention input:focus-visible{outline:none}.mention:focus-within{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent)}
+.mchip{background:var(--blue);color:#fff;border-radius:99px;padding:2px 2px 2px 12px;font-size:14px;display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.mchip button{width:30px;height:30px;display:grid;place-items:center;color:#fff}.mchip .i{width:15px;height:15px}
+.mlist{max-height:236px;overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:8px;padding:0 10px}
+.mlist .row{padding:8px 0}.mlist .row.on b{color:var(--blue)}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:80;display:none;align-items:center;justify-content:center}
+.viewer.on{display:flex}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="16.5" cy="13.5" r="1.4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-out2" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-google" viewBox="0 0 24 24"><path d="M21 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5.1a4.4 4.4 0 0 1-1.9 2.9v2.4h3.1c1.7-1.6 2.7-4 2.7-7z" fill="#4285F4" stroke="none"/><path d="M12 21.5c2.6 0 4.7-.9 6.3-2.3l-3.1-2.4c-.9.6-2 .9-3.2.9-2.5 0-4.6-1.7-5.3-3.9H3.5v2.5A9.5 9.5 0 0 0 12 21.5z" fill="#34A853" stroke="none"/><path d="M6.7 13.8a5.7 5.7 0 0 1 0-3.6V7.7H3.5a9.5 9.5 0 0 0 0 8.6z" fill="#FBBC05" stroke="none"/><path d="M12 6.3c1.4 0 2.6.5 3.6 1.4l2.7-2.7A9.5 9.5 0 0 0 3.5 7.7l3.2 2.5C7.4 8 9.5 6.3 12 6.3z" fill="#EA4335" stroke="none"/></symbol>
+</svg>
+
+<div class="wrap" id="main"></div>
+<div class="composer" id="composer"><input id="msgIn" maxlength="1000" placeholder="พิมพ์ข้อความ…" aria-label="ข้อความ" autocomplete="off"><button id="msgSend" aria-label="ส่ง"><svg class="i"><use href="#i-send"/></svg></button></div>
+<nav class="nav" id="nav" hidden></nav>
+<div class="sheet" id="sheet"><div class="sheetIn" id="sheetIn" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="viewer" id="viewer"><img id="viewImg" alt="รูปขยาย"><button data-act="vclose" aria-label="ปิดรูป"><svg class="i"><use href="#i-x"/></svg></button></div>
+
+<script src="config.js"></script>
+<script>
+{
+const CFG = window.FIREBASE_CONFIG || {};
+const DEMO = !CFG.apiKey;
+const $ = s => document.querySelector(s);
+const main = $('#main');
+const TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const TH_D = ['อา','จ','อ','พ','พฤ','ศ','ส'];
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse = s => { const [a,b,c] = String(s).split('-').map(Number); return new Date(a,(b||1)-1,c||1); };
+const escR = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => '\uE000'+escR(s)+'\uE001';
+const num = v => { const x = parseFloat(v); return isFinite(x) ? x : 0; };
+const money = n => (Math.round(num(n)*100)/100).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const sd = s => s ? fmtD(parse(s),true) : '';
+const hm = t => { const d = new Date(t); return pad(d.getHours())+':'+pad(d.getMinutes()); };
+const ago = t => { const m = Math.round((Date.now()-t)/6e4); if(m<1) return 'เมื่อสักครู่'; if(m<60) return m+' นาทีที่แล้ว'; if(m<1440) return Math.round(m/60)+' ชม.ที่แล้ว'; return sd(ymd(new Date(t))); };
+const todayK = () => ymd(new Date());
+const ic = (n,c='') => `<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
+const ROLE = {admin:'แอดมิน',lead:'หัวหน้า',staff:'พนักงาน',pending:'รออนุมัติ'};
+const ST = {pending:'รออนุมัติ',approved:'อนุมัติแล้ว',rejected:'ไม่อนุมัติ',todo:'รอรับงาน',doing:'กำลังทำ',done:'เสร็จแล้ว'};
+const LTYPE = ['ลาป่วย','ลากิจ','ลาพักร้อน','ลาอื่นๆ'];
+const OTR = {wd:'OT วันปกติ ×1.5',hol:'ทำงานวันหยุด',holot:'OT วันหยุด ×3'};
+const CAT_IN = ['เงินเดือนจริง','โบนัส','งานเสริม','ขายของ','ได้รับโอน','อื่นๆ'];
+const CAT_OUT = ['อาหาร','เดินทาง','ที่พัก/ค่าเช่า','บิล/ค่าน้ำไฟ','ผ่อน/หนี้','ช้อปปิ้ง','ครอบครัว','อื่นๆ'];
+const ls = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+function toast(m){ const t=$('#toast'); t.textContent=tr(m); t.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('on'),2800); }
+const run = p => Promise.resolve(p).then(()=>true).catch(e => { console.warn(e); toast('ไม่สำเร็จ: '+(e && (e.code||e.message) || e)); return false; });
+const radios = (name, opts, cur) => `<div class="seg">${opts.map(([v,l]) => `<label><input type="radio" name="${name}" value="${esc(v)}" ${String(v)===String(cur)?'checked':''}><span>${escR(l)}</span></label>`).join('')}</div>`;
+
+/* ---------- language: ไทย / English / 中文 ----------
+   Fixed UI text is written in Thai and translated phrase-by-phrase when HTML is inserted.
+   Anything passed through esc() (names, task titles, notes, chat) is wrapped in markers and never translated. */
+let LANG = (()=>{ try{ return localStorage.getItem('lang')||'th'; }catch(e){ return 'th'; } })();
+const D = {
+'ยังไม่ได้ใส่ค่า Firebase เลือกผู้ใช้ตัวอย่างเพื่อลองแต่ละบทบาท (เปิดสองแท็บแล้วจะเห็นข้อมูลเด้งแบบเรียลไทม์)':['Firebase is not set up yet. Pick a sample user to try each role (open two tabs to see live updates)','尚未配置 Firebase。选择示例用户体验各角色（打开两个标签页可看到实时更新）'],
+'ต้องเปิดจากลิงก์เว็บของแอปที่อัปโหลดขึ้นโฮสต์แล้ว (https) ถ้าเปิดจากหน้าตัวอย่างใน Claude จะติดตั้งไม่ได้':['Open the app from its hosted https link. The preview inside Claude cannot be installed.','请从已部署的 https 链接打开。Claude 内的预览页无法安装。'],
+'ตามกฎหมายแรงงาน: OT วันปกติ 1.5 เท่า, OT วันหยุด 3 เท่า, ทำงานวันหยุด รายเดือน 1 เท่า / รายวัน 2 เท่า':['Thai labour law: weekday OT 1.5×, holiday OT 3×, holiday work 1× (monthly) / 2× (daily)','泰国劳动法：平日加班 1.5 倍，假日加班 3 倍，假日上班 月薪 1 倍 / 日薪 2 倍'],
+'ปี 2569 เพดานค่าจ้าง ม.33 อยู่ที่ 17,500 บาท จึงหักสูงสุด 875 บาท ถ้าบริษัทตัดรอบวันที่ 21 ให้ใส่':['From 2026 the Section 33 wage ceiling is 17,500 baht, so the maximum deduction is 875 baht. If payroll cuts off on the 21st, enter','2026 年起第 33 条工资上限为 17,500 泰铢，最多扣 875 泰铢。若公司 21 号结算，请填'],
+'โหมดทดลอง: ข้อมูลอยู่ในเครื่องนี้เท่านั้น ใส่ค่า Firebase ใน config.js เพื่อใช้งานจริงกับทีม':['Demo mode: data stays on this device only. Add Firebase settings in config.js to use it with your team.','演示模式：数据只保存在本设备。在 config.js 填入 Firebase 配置即可团队使用。'],
+'เพื่อกำหนดบทบาทและทีม หน้านี้จะเปลี่ยนเองทันทีเมื่ออนุมัติแล้ว':['to set your role and team. This page updates by itself once approved.','设置角色和团队。批准后此页面会自动更新。'],
+'แตะชื่อเพื่อแก้ชื่อ กำหนดบทบาทและทีม ผู้สมัครใหม่จะอยู่บนสุด':['Tap a person to edit name, role and team. New sign-ups are listed first.','点击成员可修改姓名、角色和团队。新注册者排在最前。'],
+'เลือกได้หลายคน ระบบจะแยกเป็นงานของแต่ละคน งานไม่ทับกัน':['Pick one or more people. Each gets their own task, so work never overlaps.','可选多人，每人各自一项任务，工作不会重叠。'],
+'ยังไม่ได้แนบรูปส่งงาน กดส่งงานอีกครั้งถ้าไม่ต้องการแนบ':['No proof photo attached. Tap Submit again to send without one.','尚未附上交付照片。不需要的话请再点一次提交。'],
+'ข้อมูลเงินซิงก์กับบัญชีของคุณอัตโนมัติ (เห็นเฉพาะคุณ)':['Your money data syncs to your account automatically (only you can see it).','你的财务数据会自动同步到账户（仅自己可见）。'],
+'สมัครแล้วต้องรอแอดมินอนุมัติและกำหนดทีมก่อนใช้งาน':['After signing up, an admin must approve you and assign a team.','注册后需管理员批准并分配团队才能使用。'],
+'หัวหน้าเห็นและอนุมัติได้เฉพาะคนในทีมเดียวกัน':['Leaders only see and approve people in their own team.','组长只能查看和审批本团队成员。'],
+'ตัวเลขเป็นการประมาณ ยอดจริงขึ้นกับสลิปบริษัท':['Estimate only. Your company payslip is final.','仅为估算，以公司工资单为准。'],
+'สั่งงาน ลางาน OT แชททีม และคำนวณเงินเดือน':['Tasks, leave, OT, team chat and pay calculator','派工、请假、加班、团队聊天与工资计算'],
+'สำรองไว้อีกชั้นได้ด้วยการคัดลอกข้อความนี้':['Copy this text to keep an extra backup.','复制这段文字作为额外备份。'],
+'เงินเพิ่มของวันนี้ (ไม่รวมเงินเดือนฐาน)':['Extra pay for this day (excluding base salary)','当天额外收入（不含底薪）'],
+'อัตรา OT (เท่าของค่าแรงต่อชั่วโมง)':['OT rates (× hourly wage)','加班倍率（× 时薪）'],
+'วันที่สิ้นสุดต้องไม่ก่อนวันเริ่ม':['End date cannot be before start date','结束日期不能早于开始日期'],
+'ดาวน์โหลดไม่ได้ ใช้ปุ่มคัดลอกแทน':['Download unavailable, use Copy instead','无法下载，请改用复制'],
+'ส่งลิงก์รีเซ็ตรหัสไปที่อีเมลแล้ว':['Password reset link sent to your email','已发送重置密码链接到邮箱'],
+'แจ้งแอดมินหรือหัวหน้าให้เข้าเมนู':['Ask an admin or leader to open','请联系管理员或组长进入'],
+'ยังไม่มีข้อความ เริ่มคุยได้เลย':['No messages yet. Say hello!','还没有消息，开始聊天吧'],
+'แตะวันที่เพื่อลงงานและชั่วโมง':['Tap a date to log work and','点击日期记录工作和'],
+'แตะปุ่มแชร์ด้านล่าง แล้วเลือก':['Tap the Share button, then choose','点击底部分享按钮，然后选择'],
+'กู้คืน: วางข้อมูลที่สำรองไว้':['Restore: paste your backup','恢复：粘贴备份内容'],
+'ส่งใบลาแล้ว รอหัวหน้าอนุมัติ':['Leave request sent, waiting for approval','请假已提交，等待审批'],
+'ข้อมูลเงินเก็บในเครื่องนี้':['Money data is stored on this device.','财务数据保存在本设备。'],
+'เงินเดือนประมาณการ (สุทธิ)':['Estimated net pay','预计实发工资'],
+'ตรวจอินเทอร์เน็ต หรือค่าใน':['Check your internet or the settings in','请检查网络或'],
+'ประกันสังคม & รอบเงินเดือน':['Social security & pay cycle','社保与发薪周期'],
+'บัญชีของคุณรอแอดมินอนุมัติ':['Your account is waiting for admin approval','你的账户正在等待管理员批准'],
+'ตั้งชื่อทีมว่า all ไม่ได้':['A team cannot be named "all"','团队名不能为 all'],
+'ยังไม่มีรายจ่ายในรอบนี้':['No expenses this cycle','本周期暂无支出'],
+'เงินเดือนสุทธิ (ประมาณ)':['Net pay (estimate)','实发工资（估算）'],
+'ไม่มีคำขอค้าง เยี่ยมมาก':['Nothing pending. Nice!','没有待审批事项，很好！'],
+'สลับผู้ใช้ (โหมดทดลอง)':['Switch user (demo)','切换用户（演示）'],
+'ล้างข้อมูลตัวอย่างแล้ว':['Sample data cleared','已清除示例数据'],
+'อ่านข้อมูลผู้ใช้ไม่ได้':['Cannot read user profile','无法读取用户资料'],
+'ยังไม่มีรายการในรอบนี้':['No entries this cycle','本周期暂无记录'],
+'เบี้ย/ค่าข้าว ต่อวัน ฿':['Daily allowance ฿','每日补贴 ฿'],
+'สำรอง/กู้คืนข้อมูลเงิน':['Back up / restore money data','备份 / 恢复财务数据'],
+'แตะอีกครั้งเพื่อยืนยัน':['Tap again to confirm','再点一次确认'],
+'รอบเริ่มวันที่ (1-28)':['Cycle starts on day (1-28)','周期起始日 (1-28)'],
+'มีข้อมูลตัวอย่างอยู่':['Sample data is loaded','当前为示例数据'],
+'ลงสมุดเงิน&OT ของฉัน':['Add to my pay log','记入我的工资簿'],
+'รีเซ็ตข้อมูลตัวอย่าง':['Reset sample data','重置示例数据'],
+'บันทึกการตั้งค่าแล้ว':['Settings saved','设置已保存'],
+'ยังไม่มีสมาชิกในทีม':['No team members yet','团队暂无成员'],
+'เพิ่มลงในหน้าจอหลัก':['Add to Home screen','添加到主屏幕'],
+'เพิ่มไปยังหน้าจอโฮม':['Add to Home Screen','添加到主屏幕'],
+'มุมขวาบน แล้วเลือก':['at the top right, then choose','（右上角），然后选择'],
+'เลือกผู้รับงานก่อน':['Pick who gets the task first','请先选择接收人'],
+'ล้างข้อมูลตัวอย่าง':['Clear sample data','清除示例数据'],
+'ส่งงาน (เสร็จแล้ว)':['Submit (done)','提交（已完成）'],
+'หักประกันสังคมแล้ว':['Social security deducted','已扣社保'],
+'ติดตั้งแอปลงมือถือ':['Install app on phone','安装到手机'],
+'ห้ามตั้งชื่อทีมว่า':['A team cannot be named','团队名不能为'],
+'รายงาน/ความคืบหน้า':['Report / progress','汇报 / 进度'],
+'เบี้ย/ค่ากะ/อื่นๆ':['Allowances / shift / other','补贴 / 班次 / 其他'],
+'เพิ่มรูปประกอบงาน':['Add task photos','添加任务图片'],
+'เงินคงเหลือรอบนี้':['Money left this cycle','本周期结余'],
+'รับสุทธิ (ประมาณ)':['Net pay (estimate)','实发（估算）'],
+'หักสูงสุด ฿/เดือน':['Max deduction ฿/month','每月最多扣 ฿'],
+'ว่าง ไม่มีงานค้าง':['Free, no open tasks','空闲，无待办'],
+'ไม่มีงานในหมวดนี้':['No tasks here','此分类暂无任务'],
+'กดค้างเพื่อคัดลอก':['Long-press to copy','长按复制'],
+'ข้อมูลไม่ถูกต้อง':['Invalid data','数据无效'],
+'สร้างบัญชีไม่ได้':['Could not create account','无法创建账户'],
+'กู้คืนข้อมูลแล้ว':['Data restored','数据已恢复'],
+'ล็อกอินไม่สำเร็จ':['Sign-in failed','登录失败'],
+'ตั้งค่าเงินเดือน':['Pay settings','工资设置'],
+'ค่าแรงต่อชั่วโมง':['Hourly wage','时薪'],
+'รูปจากผู้สั่งงาน':['Photos from assigner','派工人图片'],
+'เงิน & OT ของฉัน':['My pay & OT','我的工资与加班'],
+'ลา/ขาด (หักเงิน)':['Unpaid leave / absent','无薪假 / 缺勤'],
+'กำลังอัปโหลดรูป':['Uploading photos','正在上传图片'],
+'ดูรายละเอียดที่':['details in','详情见'],
+'บันทึก/หมายเหตุ':['Note','备注'],
+'เชื่อมต่อไม่ได้':['Cannot connect','无法连接'],
+'เข้าสู่ระบบด้วย':['Sign in with','登录方式：'],
+'ส่งคำขอ OT แล้ว':['OT request sent','加班申请已提交'],
+'รออนุมัติจากทีม':['Team requests to approve','团队待审批'],
+'ชม.ทำงานวันหยุด':['Holiday work hours','假日工作小时'],
+'เปลี่ยนชื่อแล้ว':['Name updated','姓名已更新'],
+'ยกเลิกคำขอแล้ว':['Request cancelled','申请已取消'],
+'รายจ่ายตามหมวด':['Spending by category','按类别支出'],
+'ค้นหาผู้รับงาน':['Search assignee','搜索接收人'],
+'ยังไม่มีประกาศ':['No announcements yet','暂无公告'],
+'ลงสมุดเงินแล้ว':['Added to pay log','已记入工资簿'],
+'ค่าแรงรายวัน ฿':['Daily wage ฿','日薪 ฿'],
+'ที่พัก/ค่าเช่า':['Rent / housing','房租 / 住宿'],
+'ติดตั้งเป็นแอป':['Install as app','安装为应用'],
+'หักประกันสังคม':['Social security','扣社保'],
+'เช่น ซ่อมบำรุง':['e.g. Maintenance','例如：维修部'],
+'ชม. OT/วันหยุด':['OT / holiday hrs','加班 / 假日小时'],
+'แก้ชื่อที่แสดง':['Edit display name','修改显示名称'],
+'ดาวน์โหลดไฟล์':['Download file','下载文件'],
+'รูปแบบค่าจ้าง':['Pay type','薪资类型'],
+'ไม่มีคำขอค้าง':['Nothing pending','没有待审批'],
+'รายรับรายจ่าย':['Income & expenses','收支'],
+'ยังไม่มีบัญชี':['No account yet','还没有账户'],
+'คงเหลือรอบนี้':['Left this cycle','本期结余'],
+'สลิปประมาณการ':['Estimated payslip','预估工资单'],
+'เงินเดือนจริง':['Actual salary','实际工资'],
+'อ่านรูปไม่ได้':['Cannot read image','无法读取图片'],
+'จำนวนเงิน (฿)':['Amount (฿)','金额 (฿)'],
+'ใส่อีเมลก่อน':['Enter your email first','请先输入邮箱'],
+'พิมพ์ข้อความ':['Type a message','输入消息'],
+'กำลังโหลดรูป':['Loading photos','正在加载图片'],
+'กู้คืนข้อมูล':['Restore data','恢复数据'],
+'กรุณาใส่ชื่อ':['Please enter a name','请输入姓名'],
+'ลง OT วันที่':['OT logged for','已记录加班：'],
+'การแจ้งเตือน':['Notifications','通知'],
+'เมื่อสักครู่':['just now','刚刚'],
+'ทำงานวันหยุด':['Holiday work','假日上班'],
+'ฐานเงินเดือน':['Base pay','底薪'],
+'แนบได้สูงสุด':['You can attach up to','最多可附'],
+'จัดการสมาชิก':['Manage members','成员管理'],
+'กำลังอัปโหลด':['Uploading','正在上传'],
+'ความเร่งด่วน':['Priority','优先级'],
+'บิล/ค่าน้ำไฟ':['Bills / utilities','水电账单'],
+'ไม่พบชื่อนี้':['No one found','找不到此人'],
+'เพิ่มรายจ่าย':['Add expense','添加支出'],
+'แนบรูปส่งงาน':['Attach proof photos','附上交付照片'],
+'ลา (ได้เงิน)':['Paid leave','带薪假'],
+'หรือใช้อีเมล':['or use email','或使用邮箱'],
+'ยังไม่มีคำขอ':['No requests yet','暂无申请'],
+'ชม.ทำงาน/วัน':['Work hours/day','每日工时'],
+'จำนวนชั่วโมง':['Hours','小时数'],
+'ประกาศล่าสุด':['Latest announcement','最新公告'],
+'หารวัน/เดือน':['Days per month divisor','每月计薪天数'],
+'สั่งงานใหม่':['New task','新任务'],
+'รูปต่อครั้ง':['photos at a time','张图片'],
+'เงินพิเศษ ฿':['Extra pay ฿','额外收入 ฿'],
+'ลืมรหัสผ่าน':['Forgot password','忘记密码'],
+'ลงงานวันนี้':['Log today','记录今天'],
+'นาทีที่แล้ว':['min ago','分钟前'],
+'ชื่อที่แสดง':['Display name','显示名称'],
+'เข้าสู่ระบบ':['Sign in','登录'],
+'แนบรูปเพิ่ม':['Add photos','添加图片'],
+'กรุณาใส่ทีม':['Please enter a team','请输入团队'],
+'เพิ่มรายรับ':['Add income','添加收入'],
+'เงินเดือน ฿':['Salary ฿','月薪 ฿'],
+'อนุมัติแล้ว':['Approved','已批准'],
+'งาน/มอบหมาย':['Tasks','任务'],
+'รูปที่เลือก':['Selected photo','已选图片'],
+'เปิดงานใหม่':['Reopen','重新打开'],
+'มีบัญชีแล้ว':['Have an account','已有账户'],
+'แก้ไขรายการ':['Edit entry','编辑记录'],
+'เบี้ย/อื่นๆ':['Allowance','补贴/其他'],
+'ค่ากะ/เบี้ย':['Shift / allowance','班次/补贴'],
+'สมัครสมาชิก':['Sign up','注册'],
+'สถานะวันนี้':['Day status','当天状态'],
+'ยกเลิกคำขอ':['Cancel request','取消申请'],
+'ไม่อนุมัติ':['Rejected','未批准'],
+'ส่งงานแล้ว':['Task submitted','任务已提交'],
+'ประกาศใหม่':['New announcement','新公告'],
+'ประวัติทีม':['Team history','团队记录'],
+'ชม.ที่แล้ว':['h ago','小时前'],
+'สวัสดีครับ':['Hello','你好'],
+'คัดลอกแล้ว':['Copied','已复制'],
+'บันทึกแล้ว':['Saved','已保存'],
+'แสดงตัวเลข':['Show amounts','显示金额'],
+'รายละเอียด':['Details','详情'],
+'ติดตั้งเลย':['Install now','立即安装'],
+'ล้างวันนี้':['Clear this day','清除当天'],
+'ซ่อนตัวเลข':['Hide amounts','隐藏金额'],
+'ติดตั้งแอป':['Install app','安装应用'],
+'ออกจากระบบ':['Sign out','退出登录'],
+'ประกาศแล้ว':['Announcement posted','公告已发布'],
+'มอบหมายให้':['Assign to','指派给'],
+'ทั้งบริษัท':['Whole company','全公司'],
+'โหลดข้อมูล':['Load data','加载数据'],
+'รายรับอื่น':['Other income','其他收入'],
+'ผู้ใช้ใหม่':['New user','新用户'],
+'ที่ฉันสั่ง':['Assigned by me','我派的'],
+'รีเซ็ตแล้ว':['Reset done','已重置'],
+'ค้นหาชื่อ':['search name','搜索姓名'],
+'ส่งงานให้':['Task sent to','任务已发给'],
+'ลบงานแล้ว':['Task deleted','任务已删除'],
+'เงิน OT ฿':['OT pay ฿','加班费 ฿'],
+'รวมรายได้':['Gross pay','应发合计'],
+'หักลา/ขาด':['minus unpaid','扣无薪'],
+'ลาพักร้อน':['Annual leave','年假'],
+'งานของฉัน':['My tasks','我的任务'],
+'เอารูปออก':['Remove photo','移除图片'],
+'ขออนุมัติ':['Request','申请'],
+'ไม่สำเร็จ':['Failed','失败'],
+'สรุป/สลิป':['Summary','汇总/工资单'],
+'รออนุมัติ':['Pending','待审批'],
+'รูปส่งงาน':['Proof photos','交付图片'],
+'กำลังโหลด':['Loading','加载中'],
+'ปฏิทินงาน':['Work calendar','工作日历'],
+'ผู้รับงาน':['Assignee','接收人'],
+'โหมดทดลอง':['Demo mode','演示模式'],
+'เพิ่มเติม':['More','更多'],
+'เลือกแล้ว':['Selected','已选'],
+'ได้รับโอน':['Transfer in','转入'],
+'ผ่อน/หนี้':['Loans / debt','分期/债务'],
+'ดูทั้งหมด':['See all','查看全部'],
+'สมาชิกทีม':['Team members','团队成员'],
+'สมัครใหม่':['Sign up','注册'],
+'เสร็จแล้ว':['Done','已完成'],
+'รหัสผ่าน':['Password','密码'],
+'กำหนดส่ง':['Due','截止'],
+'รอรับงาน':['To accept','待接收'],
+'งานเสริม':['Side job','副业'],
+'ลบงานนี้':['Delete task','删除任务'],
+'ช้อปปิ้ง':['Shopping','购物'],
+'รายเดือน':['Monthly','月薪'],
+'ยื่นใบลา':['Request leave','提交请假'],
+'ครอบครัว':['Family','家庭'],
+'ล้างแล้ว':['Cleared','已清除'],
+'หมายเหตุ':['Note','备注'],
+'วันทำงาน':['Work days','工作天数'],
+'รอบถัดไป':['Next cycle','下个周期'],
+'ทีม เงิน':['team pay','团队 工资'],
+'งานที่ทำ':['Work done','工作内容'],
+'สั่งโดย':['Assigned by','派工人'],
+'วันหยุด':['Day off','休息日'],
+'รายจ่าย':['Expense','支出'],
+'เดือนละ':['Monthly','每月'],
+'อนุมัติ':['Approve','批准'],
+'แตะเมนู':['Tap the menu','点击菜单'],
+'เดินทาง':['Transport','交通'],
+'ข้อความ':['Message','消息'],
+'วันปกติ':['weekday','平日'],
+'หน้าแรก':['Home','首页'],
+'ชื่องาน':['Task title','任务名称'],
+'งานใหม่':['New task','新任务'],
+'รูปขยาย':['Enlarged photo','放大图片'],
+'คงเหลือ':['Balance','结余'],
+'ปิดอยู่':['Off','已关闭'],
+'ตั้งแต่':['From','开始'],
+'งานค้าง':['Open tasks:','待办'],
+'พนักงาน':['Staff','员工'],
+'ส่งคำขอ':['Send request','提交申请'],
+'ทั้งหมด':['All','全部'],
+'ส่งใบลา':['Send leave request','提交请假'],
+'รอบก่อน':['Previous cycle','上个周期'],
+'หัวหน้า':['Leader','组长'],
+'กำลังทำ':['In progress','进行中'],
+'สั่งงาน':['Assign','派工'],
+'ทั้งทีม':['Whole team','全团队'],
+'ลาอื่นๆ':['Other leave','其他假'],
+'วันที่':['Date','日期'],
+'เอาออก':['Remove','移除'],
+'รับงาน':['Accept','接收'],
+'ชื่อคน':['name','姓名'],
+'ไม่หัก':['No deduction','不扣'],
+'ส่งงาน':['Send task','发送任务'],
+'ลบแล้ว':['Deleted','已删除'],
+'แอดมิน':['Admin','管理员'],
+'บันทึก':['Save','保存'],
+'คัดลอก':['Copy','复制'],
+'รายการ':['Entries','笔'],
+'ปิดรูป':['Close photo','关闭图片'],
+'หัวข้อ':['Title','标题'],
+'ขายของ':['Sales','卖东西'],
+'สูงสุด':['max','最多'],
+'อัปเดต':['Updated','更新'],
+'ไม่ได้':['failed','失败'],
+'สมาชิก':['Members','成员'],
+'ประกาศ':['Announcements','公告'],
+'ประเภท':['Type','类型'],
+'เหตุผล':['Reason','原因'],
+'วันนี้':['Today','今天'],
+'รายรับ':['Income','收入'],
+'ลาป่วย':['Sick leave','病假'],
+'รายวัน':['Daily','日薪'],
+'ส่งถึง':['Send to','发送给'],
+'ของฉัน':['Mine','我的'],
+'ยื่นลา':['Request leave','请假'],
+'เดือน':['Month','月份'],
+'ลงงาน':['Log work','记录工作'],
+'กำหนด':['due','截止'],
+'อาหาร':['Food','餐饮'],
+'ลางาน':['Leave','请假'],
+'อีเมล':['Email','邮箱'],
+'อัตรา':['Rate','比例'],
+'โบนัส':['Bonus','奖金'],
+'พิมพ์':['type','输入'],
+'บทบาท':['Role','角色'],
+'ทำงาน':['Work','上班'],
+'ลากิจ':['Personal leave','事假'],
+'อื่นๆ':['Other','其他'],
+'แล้ว':['✓','✓'],
+'เงิน':['Pay','工资'],
+'ฉัน)':['me)','我)'],
+'วัน)':['days)','天)'],
+'ชื่อ)':['name)','姓名)'],
+'โหลด':['Load','加载'],
+'ด่วน':['Urgent','紧急'],
+'หรือ':['or','或'],
+'ชื่อ':['Name','姓名'],
+'หมวด':['Category','类别'],
+'โน้ต':['Note','备注'],
+'ปกติ':['Normal','普通'],
+'กลับ':['Back','返回'],
+'หยุด':['Off','休'],
+'ส่ง':['Send','发送'],
+'ปิด':['Close','关闭'],
+'รวม':['Total','合计'],
+'แชท':['Chat','聊天'],
+'โดย':['by','由'],
+'รูป':['photos','图片'],
+'ทีม':['Team','团队'],
+'วัน':['days','天'],
+'งาน':['tasks','项'],
+'ถึง':['To','至'],
+'ขอ':['Request','申请'],
+'ลบ':['Delete','删除'],
+'ชม':['hr','小时'],
+'ภาษา':['Language','语言'],
+'รายการงาน':['Tasks','任务'],
+'OT วันหยุด':['Holiday OT','假日加班'],
+'OT วันปกติ':['Weekday OT','平日加班'],
+'ชม.':['h','小时']
+};
+const RX = new RegExp(Object.keys(D).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+const LI = {en:0,zh:1};
+function tr(s){
+  s=String(s);
+  if(s.indexOf('')<0 && LANG==='th') return s;
+  const parts=s.split(/|/);
+  if(LANG==='th') return parts.join('');
+  const i=LI[LANG];
+  return parts.map((p,k)=>k%2?p:p.replace(RX,m=>D[m][i])).join('');
+}
+{ const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+  Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,get(){ return d.get.call(this); },set(v){ d.set.call(this,tr(v)); }}); }
+const MON = {th:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],zh:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']};
+const WK = {th:['อา','จ','อ','พ','พฤ','ศ','ส'],en:['Su','Mo','Tu','We','Th','Fr','Sa'],zh:['日','一','二','三','四','五','六']};
+const yr = y => LANG==='th' ? y+543 : y;
+const fmtD = (d,short) => LANG==='zh' ? `${String(yr(d.getFullYear())).slice(short?2:0)}年${d.getMonth()+1}月${d.getDate()}日` : d.getDate()+' '+MON[LANG][d.getMonth()]+' '+String(yr(d.getFullYear())).slice(short?2:0);
+const fmtDM = d => LANG==='zh' ? `${d.getMonth()+1}月${d.getDate()}日` : d.getDate()+' '+MON[LANG][d.getMonth()];
+
+/* ---------- personal money & OT ---------- */
+const MKEY = 'teamhub-money';
+const DEF = {payType:'monthly',salary:15000,dailyWage:400,hours:8,divisor:30,wd:1.5,hol:1,holOT:3,dailyAllow:0,sso:true,ssoRate:5,ssoCap:875,cycleStart:1};
+let M;
+function mLoad(raw){
+  let d = null;
+  try{ d = JSON.parse(raw || ls.get(MKEY)); }catch(e){}
+  if(!d || !d.s) d = {s:{...DEF},work:{},tx:[],imp:[],at:0,fresh:true};
+  d.s = {...DEF,...d.s}; d.work = d.work||{}; d.tx = d.tx||[]; d.imp = d.imp||[]; M = d;
+}
+function mSave(){ M.at = Date.now(); delete M.fresh; const j = JSON.stringify(M); ls.set(MKEY,j); api && api.saveMoney && api.saveMoney(j); rr(); }
+function curCycle(){ const t=new Date(),S=M.s.cycleStart; let y=t.getFullYear(),m=t.getMonth(); if(t.getDate()<S){ m--; if(m<0){m=11;y--;} } return {y,m}; }
+function range(c){ const S=M.s.cycleStart; const start=new Date(c.y,c.m,S); const end=S===1?new Date(c.y,c.m+1,0):new Date(c.y,c.m+1,S-1); return {start,end}; }
+function shift(c,n){ const d=new Date(c.y,c.m+n,1); return {y:d.getFullYear(),m:d.getMonth()}; }
+function cycLabel(c){ const {start,end}=range(c); if(M.s.cycleStart===1) return LANG==='zh'?yr(c.y)+'年'+(c.m+1)+'月':(LANG==='th'?'เดือน ':'')+MON[LANG][c.m]+' '+yr(c.y); return fmtDM(start)+' – '+fmtD(end); }
+const hourly = () => M.s.payType==='monthly' ? M.s.salary/M.s.divisor/M.s.hours : M.s.dailyWage/M.s.hours;
+function calc(c){
+  const s=M.s,{start,end}=range(c),a=ymd(start),b=ymd(end),h=hourly();
+  const dayRate = s.payType==='monthly' ? s.salary/s.divisor : s.dailyWage;
+  const r = {work:0,hol:0,leave:0,unpaid:0,off:0,ot15:0,ot3:0,holH:0,extra:0,h,dayRate,a,b};
+  for(const k in M.work){ if(k<a||k>b) continue; const w=M.work[k];
+    r[w.type]=(r[w.type]||0)+1; r.ot15+=num(w.ot15); r.ot3+=num(w.ot3); r.extra+=num(w.extra);
+    if(w.type==='hol') r.holH += num(w.holH)||s.hours; }
+  r.base = s.payType==='monthly' ? Math.max(0,s.salary-r.unpaid*dayRate) : (r.work+r.leave)*dayRate;
+  r.holPay=r.holH*h*s.hol; r.ot15Pay=r.ot15*h*s.wd; r.ot3Pay=r.ot3*h*s.holOT; r.otPay=r.holPay+r.ot15Pay+r.ot3Pay;
+  r.allow=(r.work+r.hol)*s.dailyAllow+r.extra;
+  r.gross=r.base+r.otPay+r.allow;
+  r.sso = s.sso ? Math.min(r.gross*s.ssoRate/100, s.ssoCap) : 0;
+  r.net=r.gross-r.sso;
+  r.tx = M.tx.filter(t=>t.date>=a&&t.date<=b).sort((x,y)=>y.date.localeCompare(x.date)||(y.at||0)-(x.at||0));
+  r.inc = r.tx.filter(t=>t.type==='in').reduce((x,t)=>x+num(t.amount),0);
+  r.exp = r.tx.filter(t=>t.type==='out').reduce((x,t)=>x+num(t.amount),0);
+  r.left = r.net+r.inc-r.exp;
+  return r;
+}
+function dayPay(w){
+  const s=M.s,h=hourly(); let p=num(w.ot15)*h*s.wd+num(w.ot3)*h*s.holOT+num(w.extra);
+  if(w.type==='hol') p+=(num(w.holH)||s.hours)*h*s.hol;
+  if(w.type==='work'||w.type==='hol') p+=s.dailyAllow;
+  if(s.payType==='daily'&&(w.type==='work'||w.type==='leave')) p+=s.dailyWage;
+  return p;
+}
+function mSeed(){
+  const t=new Date(),{start}=range(curCycle());
+  for(let d=new Date(start); d<t; d.setDate(d.getDate()+1)){
+    const w=d.getDay(),k=ymd(d);
+    if(w===0) continue;
+    if(w===6){ if(d.getDate()%2) M.work[k]={type:'hol',holH:8,ot15:0,ot3:0,extra:0,note:''}; continue; }
+    M.work[k]={type:'work',ot15:[0,2,3,0,2][w-1]||0,ot3:0,holH:0,extra:0,note:''};
+  }
+  const span=Math.max(0,Math.floor((t-start)/864e5));
+  [['out','อาหาร',85,'ข้าวกลางวัน'],['out','เดินทาง',40,'วินมอเตอร์ไซค์'],['out','บิล/ค่าน้ำไฟ',620,'ค่าไฟ'],['in','งานเสริม',1500,'ซ่อมคอมให้เพื่อน'],['out','ที่พัก/ค่าเช่า',3500,'ค่าห้อง'],['out','อาหาร',120,'']]
+    .forEach((x,i)=>{ const d=new Date(start); d.setDate(d.getDate()+Math.min(i*3,span)); M.tx.push({id:uid(),date:ymd(d),type:x[0],cat:x[1],amount:x[2],note:x[3],at:Date.now()+i}); });
+  M.sample=true;
+}
+
+/* ---------- data layer: demo (local) or Firebase ---------- */
+let api;
+function demoSeed(){
+  const t=Date.now(),H=36e5,D=864e5,td=todayK(),k=n=>ymd(new Date(t+n*D)),T='ซ่อมบำรุง';
+  const id=a=>a.map(o=>({id:uid(),...o}));
+  return {
+    me:null,
+    users:[{id:'u-admin',name:'แอดมิน HR',email:'hr@demo',role:'admin',team:'สำนักงาน'},{id:'u-lead',name:'หัวหน้าสมชาย',email:'lead@demo',role:'lead',team:T},{id:'u-first',name:'ช่างเฟิร์ส',email:'first@demo',role:'staff',team:T},{id:'u-boy',name:'ช่างบอย',email:'boy@demo',role:'staff',team:T},{id:'u-new',name:'น้องใหม่',email:'new@demo',role:'pending',team:''}],
+    tasks:id([
+      {title:'เปลี่ยนสายพาน Line 3',detail:'สายพานเริ่มลื่น ตรวจและเปลี่ยนให้เสร็จก่อนกะดึก',assignee:'u-first',assigneeName:'ช่างเฟิร์ส',by:'u-lead',byName:'หัวหน้าสมชาย',team:T,due:td,prio:'urgent',status:'doing',note:'ถอดของเก่าแล้ว รออะไหล่',createdAt:t-5*H,updatedAt:t-2*H},
+      {title:'ลงโปรแกรมเทสต์เครื่อง EQP-07',detail:'อัปเดตเวอร์ชันโปรแกรมเทสต์และเช็คผลกับ QC',assignee:'u-first',assigneeName:'ช่างเฟิร์ส',by:'u-lead',byName:'หัวหน้าสมชาย',team:T,due:k(2),prio:'normal',status:'todo',note:'',createdAt:t-H,updatedAt:t-H},
+      {title:'ตรวจเช็คปั๊มลม อาคาร 2',detail:'เช็คแรงดันและรอยรั่ว จดค่าลงแบบฟอร์ม PM',assignee:'u-boy',assigneeName:'ช่างบอย',by:'u-lead',byName:'หัวหน้าสมชาย',team:T,due:k(-1),prio:'normal',status:'done',note:'ปกติดี',createdAt:t-D,updatedAt:t-6*H}]),
+    leaves:id([
+      {uid:'u-boy',name:'ช่างบอย',team:T,type:'ลากิจ',from:k(2),to:k(2),days:1,reason:'ไปทำธุระที่อำเภอ',status:'pending',createdAt:t-3*H},
+      {uid:'u-first',name:'ช่างเฟิร์ส',team:T,type:'ลาป่วย',from:k(-9),to:k(-9),days:1,reason:'เป็นไข้',status:'approved',approverName:'หัวหน้าสมชาย',createdAt:t-9*D}]),
+    ots:id([
+      {uid:'u-first',name:'ช่างเฟิร์ส',team:T,date:td,hours:3,rate:'wd',job:'เคลียร์งานซ่อม Line 3',status:'pending',createdAt:t-H},
+      {uid:'u-first',name:'ช่างเฟิร์ส',team:T,date:k(-2),hours:2,rate:'wd',job:'PM เครื่องเทสต์',status:'approved',approverName:'หัวหน้าสมชาย',createdAt:t-2*D},
+      {uid:'u-boy',name:'ช่างบอย',team:T,date:k(-1),hours:2,rate:'wd',job:'ตรวจปั๊มลม',status:'approved',approverName:'หัวหน้าสมชาย',createdAt:t-D}]),
+    posts:id([
+      {title:'แจ้งหยุดเพิ่มเติมสิ้นปี',body:'บริษัทให้หยุดเพิ่ม 31 ธ.ค. ใครมีงานด่วนแจ้งหัวหน้าก่อนวันที่ 28',team:'all',by:'u-admin',byName:'แอดมิน HR',createdAt:t-4*H},
+      {title:'ประชุมทีมซ่อมบำรุง',body:'ทุกวันจันทร์ 08:15 หน้าห้องซ่อม อาคาร 2',team:T,by:'u-lead',byName:'หัวหน้าสมชาย',createdAt:t-D}]),
+    chat:id([
+      {team:'all',uid:'u-admin',name:'แอดมิน HR',text:'ห้องนี้เป็นแชทรวมทั้งบริษัทครับ',createdAt:t-D},
+      {team:T,uid:'u-lead',name:'หัวหน้าสมชาย',text:'วันนี้ Line 3 ขอคนช่วย 1 คนหลังเบรก',createdAt:t-3*H},
+      {team:T,uid:'u-boy',name:'ช่างบอย',text:'ผมไปครับ',createdAt:t-2.9*H}])
+  };
+}
+const Demo = {
+  key:'teamhub-demo', d:null, ls:[],
+  init(){ try{ this.d=JSON.parse(ls.get(this.key)); }catch(e){} if(!this.d||!this.d.users) this.d=demoSeed();
+    try{ this.bc=new BroadcastChannel('teamhub'); this.bc.onmessage=()=>{ try{ this.d=JSON.parse(ls.get(this.key))||this.d; }catch(e){} this.emit(); }; }catch(e){} },
+  persist(){ ls.set(this.key,JSON.stringify(this.d)); try{ this.bc&&this.bc.postMessage(1); }catch(e){} },
+  emit(){ this.ls.slice().forEach(l=>{ if(this.ls.includes(l)) l(); }); },
+  start(cb){ this.init(); const f=()=>{ const u=this.d.users.find(x=>x.id===this.d.me); cb(u?{uid:u.id,...u}:null); }; this.ls.push(f); f(); },
+  login(id){ this.d.me=id; this.persist(); this.emit(); },
+  logout(){ this.d.me=null; this.persist(); this.emit(); return Promise.resolve(); },
+  watch(col,f,cb){ const l=()=>cb((this.d[col]||[]).filter(r=>f.every(x=>r[x[0]]===x[2])).map(r=>({...r}))); this.ls.push(l); setTimeout(l,0); return ()=>{ this.ls=this.ls.filter(x=>x!==l); }; },
+  add(col,o){ const id=uid(); (this.d[col]=this.d[col]||[]).push({id,...o}); this.persist(); this.emit(); return Promise.resolve({id}); },
+  upd(col,id,o){ const r=(this.d[col]||[]).find(x=>x.id===id); if(r) Object.assign(r,o); this.persist(); this.emit(); return Promise.resolve(); },
+  del(col,id){ this.d[col]=(this.d[col]||[]).filter(x=>x.id!==id); this.persist(); this.emit(); return Promise.resolve(); },
+  reset(){ this.d=demoSeed(); this.persist(); this.emit(); },
+  saveMoney(){}, loadMoney(){ return Promise.resolve(null); }
+};
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>rej(new Error('โหลด '+src+' ไม่ได้')); document.head.appendChild(s); }); }
+const FB = {
+  async start(cb){
+    const v='10.12.2',base='https://www.gstatic.com/firebasejs/'+v+'/';
+    await loadScript(base+'firebase-app-compat.js');
+    await Promise.all([loadScript(base+'firebase-auth-compat.js'),loadScript(base+'firebase-firestore-compat.js')]);
+    firebase.initializeApp(CFG); this.auth=firebase.auth(); this.fs=firebase.firestore();
+    try{ await this.fs.enablePersistence({synchronizeTabs:true}); }catch(e){}
+    this.auth.getRedirectResult().catch(e=>toast('ล็อกอินไม่สำเร็จ: '+e.code));
+    this.auth.onAuthStateChanged(u=>{
+      this.unMe && this.unMe(); this.unMe=null;
+      if(!u){ cb(null); return; }
+      const ref=this.fs.collection('users').doc(u.uid);
+      this.unMe=ref.onSnapshot(d=>{
+        if(!d.exists){ ref.set({name:u.displayName||(u.email||'').split('@')[0]||'ผู้ใช้ใหม่',email:u.email||'',role:'pending',team:'',createdAt:Date.now()}).catch(e=>toast('สร้างบัญชีไม่ได้: '+e.code)); return; }
+        cb({uid:u.uid,id:u.uid,...d.data()});
+      },e=>toast('อ่านข้อมูลผู้ใช้ไม่ได้: '+e.code));
+    });
+  },
+  google(){ const p=new firebase.auth.GoogleAuthProvider(); const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+    if(sa) return this.auth.signInWithRedirect(p);
+    return this.auth.signInWithPopup(p).catch(e=>{ if(/popup|environment/.test(e.code||'')) return this.auth.signInWithRedirect(p); throw e; }); },
+  email(em,pw){ return this.auth.signInWithEmailAndPassword(em,pw); },
+  async register(name,em,pw){ const c=await this.auth.createUserWithEmailAndPassword(em,pw); await c.user.updateProfile({displayName:name});
+    const ref=this.fs.collection('users').doc(c.user.uid);
+    await ref.set({name,email:em,role:'pending',team:'',createdAt:Date.now()}).catch(()=>ref.update({name})); },
+  reset(em){ return this.auth.sendPasswordResetEmail(em); },
+  logout(){ return this.auth.signOut(); },
+  watch(col,f,cb){ let q=this.fs.collection(col); f.forEach(x=>{ q=q.where(x[0],x[1],x[2]); });
+    return q.onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{ console.warn(col,e); toast('โหลดข้อมูล ('+col+') ไม่ได้: '+e.code); }); },
+  add(col,o){ return this.fs.collection(col).add(o); },
+  upd(col,id,o){ return this.fs.collection(col).doc(id).update(o); },
+  del(col,id){ return this.fs.collection(col).doc(id).delete(); },
+  saveMoney(j){ clearTimeout(this.mt); this.mt=setTimeout(()=>{ const u=this.auth.currentUser; if(u) this.fs.collection('money').doc(u.uid).set({json:j,at:Date.now()}).catch(()=>{}); },1500); },
+  async loadMoney(){ const u=this.auth.currentUser; if(!u) return null; try{ const d=await this.fs.collection('money').doc(u.uid).get(); return d.exists?d.data():null; }catch(e){ return null; } }
+};
+
+/* ---------- app state ---------- */
+const T = {me:null,booted:false,users:[],tasks:[],leaves:[],ots:[],posts:{},chat:{}};
+let view='home', msub='sum', cyc=null, taskF=null, taskS='all', room=null, hide=ls.get('hide')==='1', deferred=null, authMode='in';
+let subs=[], subKey='', moneyLoaded=false, seenTasks=null;
+const isLead = () => T.me && (T.me.role==='lead'||T.me.role==='admin');
+const isAdmin = () => T.me && T.me.role==='admin';
+const flat = o => { const m=new Map(); Object.values(o).flat().forEach(x=>m.set(x.id,x)); return [...m.values()]; };
+const byNew = (a,b) => (b.createdAt||0)-(a.createdAt||0);
+const teamMembers = () => T.users.filter(u=>u.role!=='pending'&&(isAdmin()||u.team===T.me.team));
+const nm = (id,f) => { const u=T.users.find(x=>x.id===id); return u?u.name:(f||''); };
+const teams = () => [...new Set(T.users.map(u=>u.team).filter(Boolean))];
+
+function onMe(me){
+  T.booted=true; T.me=me;
+  if(!me || me.role==='pending'){ subs.forEach(u=>u()); subs=[]; subKey=''; rr(); return; }
+  const k=me.uid+'|'+me.role+'|'+me.team;
+  if(k!==subKey){ subKey=k; startSubs(); }
+  if(!moneyLoaded){ moneyLoaded=true; api.loadMoney().then(r=>{ if(r&&r.json){ try{ const d=JSON.parse(r.json); if((d.at||0)>(M.at||0)||M.fresh){ mLoad(r.json); ls.set(MKEY,r.json); rr(); } }catch(e){} } }); }
+  rr();
+}
+function startSubs(){
+  subs.forEach(u=>u()); subs=[]; seenTasks=null;
+  const me=T.me,adm=isAdmin(),lead=me.role==='lead';
+  const teamF=adm?[]:[['team','==',me.team]];
+  const ownF=adm?[]:lead?[['team','==',me.team]]:[['uid','==',me.uid]];
+  T.posts={}; T.chat={};
+  subs.push(api.watch('users',[],r=>{ T.users=r; rr(); }));
+  subs.push(api.watch('tasks',teamF,r=>{ newTaskAlert(r); T.tasks=r; rr(); }));
+  subs.push(api.watch('leaves',ownF,r=>{ T.leaves=r; rr(); }));
+  subs.push(api.watch('ots',ownF,r=>{ T.ots=r; rr(); }));
+  ['posts','chat'].forEach(col=>{
+    if(adm) subs.push(api.watch(col,[],r=>{ T[col]={a:r}; rr(); }));
+    else { subs.push(api.watch(col,[['team','==','all']],r=>{ T[col].a=r; rr(); }));
+           subs.push(api.watch(col,[['team','==',me.team]],r=>{ T[col].t=r; rr(); })); }
+  });
+}
+function newTaskAlert(r){
+  if(!T.me) return;
+  const mine=r.filter(t=>t.assignee===T.me.uid).map(t=>t.id);
+  if(seenTasks){ const n=r.find(t=>t.assignee===T.me.uid&&!seenTasks.has(t.id)); if(n){ toast('งานใหม่: '+n.title); try{ navigator.vibrate&&navigator.vibrate(120); }catch(e){} } }
+  seenTasks=new Set(mine);
+}
+const myOpen = () => T.tasks.filter(t=>t.assignee===T.me.uid&&t.status!=='done').length;
+const pendingAppr = () => isLead() ? [...T.leaves.map(x=>({...x,col:'leaves'})),...T.ots.map(x=>({...x,col:'ots'}))].filter(x=>x.status==='pending'&&(isAdmin()||x.uid!==T.me.uid)) : [];
+const rooms = () => { const r=[['all','ทั้งบริษัท']]; if(isAdmin()) teams().forEach(t=>r.push([t,t])); else if(T.me.team) r.unshift([T.me.team,'ทีม '+T.me.team]); return r; };
+const msgs = rm => flat(T.chat).filter(m=>m.team===rm).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+const unread = () => rooms().reduce((n,[rm])=>{ const s=num(ls.get('seen-'+rm)); return n+msgs(rm).filter(m=>m.createdAt>s&&m.uid!==T.me.uid).length; },0);
+const posts = () => flat(T.posts).sort(byNew);
+
+/* ---------- render ---------- */
+let rq=0;
+function rr(){ if(rq) return; rq=requestAnimationFrame(()=>{ rq=0; render(); }); }
+function render(){
+  const nav=$('#nav'),comp=$('#composer'); document.documentElement.lang=LANG; $('#msgIn').placeholder=tr('พิมพ์ข้อความ…'); $('#viewImg').alt=tr('รูปขยาย');
+  if(!T.booted){ main.innerHTML=`<div class="login"><header class="hero"><img class="logo" src="icon-192.png" alt=""><h1>TeamHub</h1><p>กำลังโหลด…</p></header></div>`; nav.hidden=true; comp.classList.remove('on'); return; }
+  if(!T.me){ main.innerHTML=vLogin(); nav.hidden=true; comp.classList.remove('on'); bindLogin(); return; }
+  if(T.me.role==='pending'){ main.innerHTML=vPending(); nav.hidden=true; comp.classList.remove('on'); return; }
+  const V={home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
+  const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
+  if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
+  main.innerHTML=(V[view]||vHome)();
+  nav.hidden=false;
+  const u=unread(),o=myOpen();
+  nav.innerHTML=[['home','home','หน้าแรก',0],['tasks','clip','รายการงาน',o],['chat','chat','แชท',u],['money','wallet','เงิน&OT',0],['more','more','เพิ่มเติม',isLead()?pendingAppr().length:0]]
+    .map(([v,i,l,b])=>`<button data-act="go" data-v="${v}" class="${view===v?'on':''}" aria-label="${l}">${ic(i)}${l}${b?`<span class="dot">${b>99?'99+':b}</span>`:''}</button>`).join('');
+  comp.classList.toggle('on',view==='chat');
+  if(view==='chat'){ ls.set('seen-'+room,String(Date.now())); if(keepBottom) scrollTo(0,document.body.scrollHeight); }
+  render.lastView=view;
+}
+const initial = n => esc((n||'?').trim().charAt(0)||'?');
+const head = (title,extra='',btn='') => `<header class="hero sm"><div class="toprow"><button class="ib" data-act="back" aria-label="กลับ">${ic('l')}</button><h1>${title}</h1>${btn}</div>${extra}</header>`;
+const demoBanner = () => DEMO ? `<div class="banner">โหมดทดลอง: ข้อมูลอยู่ในเครื่องนี้เท่านั้น ใส่ค่า Firebase ใน config.js เพื่อใช้งานจริงกับทีม</div>` : '';
+
+function vLogin(){
+  if(DEMO){
+    const us=Demo.d.users;
+    return `<div class="login"><header class="hero"><button class="ib" data-act="lang" aria-label="ภาษา" style="position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:2;font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button><img class="logo" src="icon-192.png" alt=""><h1>TeamHub</h1><p>สั่งงาน ลางาน OT แชททีม และคำนวณเงินเดือน</p></header>
+    <section class="card"><h2>โหมดทดลอง</h2><p class="note" style="margin-top:4px">ยังไม่ได้ใส่ค่า Firebase เลือกผู้ใช้ตัวอย่างเพื่อลองแต่ละบทบาท (เปิดสองแท็บแล้วจะเห็นข้อมูลเด้งแบบเรียลไทม์)</p>
+    ${us.map(u=>`<button class="row" data-act="demoLogin" data-id="${esc(u.id)}"><span class="av" style="width:42px;height:42px;font-size:17px;background:var(--soft)">${initial(u.name)}</span><span class="t"><b>${esc(u.name)}</b><small>${ROLE[u.role]||''}${u.team?' · '+esc(u.team):''}</small></span>${ic('r')}</button>`).join('')}
+    <button class="btn ghost full" style="margin-top:10px" data-act="demoReset">รีเซ็ตข้อมูลตัวอย่าง</button></section></div>`;
+  }
+  const reg=authMode==='up';
+  return `<div class="login"><header class="hero"><button class="ib" data-act="lang" aria-label="ภาษา" style="position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:2;font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button><img class="logo" src="icon-192.png" alt=""><h1>TeamHub</h1><p>สั่งงาน ลางาน OT แชททีม และคำนวณเงินเดือน</p></header>
+  <section class="card"><button class="btn ghost full" data-act="google">${ic('google')} เข้าสู่ระบบด้วย Google</button>
+  <p class="or">หรือใช้อีเมล</p>
+  <form id="authF">${reg?`<label class="f" for="an">ชื่อที่แสดง</label><input id="an" name="name" required maxlength="40" autocomplete="name">`:''}
+  <label class="f" for="ae">อีเมล</label><input id="ae" name="email" type="email" required autocomplete="email">
+  <label class="f" for="ap">รหัสผ่าน</label><input id="ap" name="pw" type="password" required minlength="6" autocomplete="${reg?'new-password':'current-password'}">
+  <div class="acts"><button class="btn" type="submit">${reg?'สมัครสมาชิก':'เข้าสู่ระบบ'}</button></div></form>
+  <div class="acts" style="margin-top:6px"><button class="lnk" data-act="authMode">${reg?'มีบัญชีแล้ว? เข้าสู่ระบบ':'ยังไม่มีบัญชี? สมัครใหม่'}</button>${reg?'':`<button class="lnk" data-act="forgot">ลืมรหัสผ่าน</button>`}</div>
+  <p class="note">สมัครแล้วต้องรอแอดมินอนุมัติและกำหนดทีมก่อนใช้งาน</p></section></div>`;
+}
+function bindLogin(){
+  const f=$('#authF'); if(!f) return;
+  f.onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f));
+    run(authMode==='up'?FB.register(v.name.trim(),v.email.trim(),v.pw):FB.email(v.email.trim(),v.pw)); };
+}
+function vPending(){
+  return `<div class="login"><header class="hero"><img class="logo" src="icon-192.png" alt=""><h1>รออนุมัติ</h1><p>${esc(T.me.name)} · ${esc(T.me.email)}</p></header>
+  <section class="card"><h2>บัญชีของคุณรอแอดมินอนุมัติ</h2><p class="note">แจ้งแอดมินหรือหัวหน้าให้เข้าเมนู "สมาชิก" เพื่อกำหนดบทบาทและทีม หน้านี้จะเปลี่ยนเองทันทีเมื่ออนุมัติแล้ว</p>
+  <div class="acts"><button class="btn ghost" data-act="logout">${ic('out2')} ออกจากระบบ</button></div></section></div>`;
+}
+
+function payCard(r){
+  const v=x=>hide?'••••':money(x);
+  return `<section class="card pay"><div class="lbl"><span class="bub in">${ic('wallet')}</span><span>เงินเดือนประมาณการ (สุทธิ)<small>${esc(cycLabel(cyc))}</small></span><button class="eye" data-act="eye" aria-label="${hide?'แสดงตัวเลข':'ซ่อนตัวเลข'}">${ic(hide?'eyeoff':'eye')}</button></div>
+  <div class="big num">${v(r.net)} ฿</div>
+  <div class="brk"><div><span>ฐานเงินเดือน</span><b>${v(r.base)}</b></div><div><span>OT/วันหยุด</span><b>${v(r.otPay)}</b></div><div><span>เบี้ย/อื่นๆ</span><b>${v(r.allow)}</b></div></div>
+  ${r.sso?`<div class="sso">หักประกันสังคมแล้ว ${hide?'••':money(r.sso)} ฿ · ดูรายละเอียดที่ "เงิน&OT"</div>`:''}</section>`;
+}
+function vHome(){
+  const me=T.me,r=calc(cyc),pa=pendingAppr().length,pendU=T.users.filter(u=>u.role==='pending').length;
+  const tiles=[['go','chat','แชท','chat','c-blue',unread()],['go','tasks','งาน/มอบหมาย','clip','c-indigo',myOpen()],['go','leave','ลางาน','plane','c-violet',0],['go','ot','ขอ OT','clock','c-amber',0],['go','posts','ประกาศ','mega','c-red',0],['go','money','เงิน & OT','wallet','c-green',0]];
+  const extra=[];
+  if(isLead()) extra.push(['go','approve','อนุมัติ','check','c-teal',pa]);
+  if(isAdmin()) extra.push(['go','members','สมาชิก','users','c-slate',pendU]);
+  extra.push(['day',todayK(),'ลงงานวันนี้','cal','c-teal',0],['tx','in','รายรับ','in','c-green',0],['tx','out','รายจ่าย','out','c-red',0]);
+  while(tiles.length<9&&extra.length) tiles.push(extra.shift());
+  const p=posts()[0], mine=T.tasks.filter(t=>t.assignee===me.uid&&t.status!=='done').sort((a,b)=>String(a.due).localeCompare(String(b.due)));
+  return `<header class="hero"><div class="toprow"><span class="av">${initial(me.name)}</span><div class="who"><small>สวัสดีครับ</small><b>${esc(me.name)}</b><span class="tag"><i></i>${ROLE[me.role]}${me.team?' · '+esc(me.team):''}</span></div>
+  <button class="ib" data-act="lang" aria-label="ภาษา" style="font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button><button class="ib" data-act="go" data-v="${isLead()?'approve':'tasks'}" aria-label="การแจ้งเตือน">${ic('bell')}${(isLead()?pa:myOpen())?`<span class="dot">${isLead()?pa:myOpen()}</span>`:''}</button></div></header>
+  ${payCard(r)}${demoBanner()}
+  <nav class="grid">${tiles.map(([a,v,l,i,c,b])=>`<button class="tile" data-act="${a}" data-v="${esc(v)}" data-k="${esc(v)}" data-type="${esc(v)}"><span class="ic ${c}">${ic(i)}</span>${l}${b?`<span class="dot">${b}</span>`:''}</button>`).join('')}</nav>
+  ${mine.length?`<section class="card"><div class="hd"><h2>งานของฉัน</h2><a href="#" data-act="go" data-v="tasks">ดูทั้งหมด</a></div>${mine.slice(0,3).map(taskRow).join('')}</section>`:''}
+  <section class="card"><div class="hd"><h2>ประกาศล่าสุด</h2><a href="#" data-act="go" data-v="posts">ดูทั้งหมด</a></div>
+  ${p?`<div class="post"><b>${esc(p.title)}</b><p>${esc(p.body)}</p><small>${esc(nm(p.by,p.byName))} · ${p.team==='all'?'ทั้งบริษัท':'ทีม '+esc(p.team)} · ${ago(p.createdAt)}</small></div>`:'<div class="empty">ยังไม่มีประกาศ</div>'}</section>
+  <section class="card stats"><div><b>${r.work+r.hol}</b><span>วันทำงาน</span></div><div><b>${r.ot15+r.ot3+r.holH}</b><span>ชม. OT/วันหยุด</span></div><div><b class="${r.left<0?'neg':'pos'}">${hide?'••':money(r.left).replace(/\.\d+$/,'')}</b><span>คงเหลือรอบนี้</span></div></section>`;
+}
+
+/* tasks */
+function taskRow(t){
+  return `<button class="row" data-act="task" data-id="${esc(t.id)}"><span class="bub">${ic('clip')}</span><span class="t"><b>${esc(t.title)}</b><small>${esc(nm(t.assignee,t.assigneeName))}${t.due?' · กำหนด '+sd(t.due):''}${t.imgCount?' · รูป '+t.imgCount:''}</small></span><span style="display:grid;gap:4px;justify-items:end">${t.prio==='urgent'&&t.status!=='done'?'<span class="st urgent">ด่วน</span>':''}<span class="st ${t.status}">${ST[t.status]}</span></span></button>`;
+}
+function vTasks(){
+  if(!taskF) taskF=isLead()?'team':'mine';
+  let L=T.tasks.slice(); if(taskF==='mine') L=L.filter(t=>t.assignee===T.me.uid); if(taskF==='byme') L=L.filter(t=>t.by===T.me.uid);
+  if(taskS!=='all') L=L.filter(t=>t.status===taskS);
+  L.sort((a,b)=>(a.status==='done')-(b.status==='done')||(b.prio==='urgent')-(a.prio==='urgent')||String(a.due||'9').localeCompare(String(b.due||'9')));
+  const fs=[['mine','ของฉัน'],['team','ทั้งทีม']]; if(isLead()) fs.push(['byme','ที่ฉันสั่ง']);
+  return head('งาน/มอบหมาย',`<div class="chips">${fs.map(([v,l])=>`<button class="chip ${taskF===v?'on':''}" data-act="taskF" data-v="${v}">${l}</button>`).join('')}</div>`,isLead()?`<button class="btn white sm" data-act="taskNew">${ic('plus')} สั่งงาน</button>`:'')
+   +`<div class="chips" style="margin-top:12px">${[['all','ทั้งหมด'],['todo','รอรับงาน'],['doing','กำลังทำ'],['done','เสร็จแล้ว']].map(([v,l])=>`<button class="chip ${taskS===v?'on':''}" data-act="taskS" data-v="${v}">${l}</button>`).join('')}</div>
+   <section class="card">${L.length?L.map(taskRow).join(''):'<div class="empty">ไม่มีงานในหมวดนี้</div>'}</section>`;
+}
+/* photos: compressed to JPEG in the browser, stored as their own Firestore docs (free plan, no Storage bucket needed) */
+const MAXPICS = 6;
+let curImgs = [];
+function compress(file){
+  const max=DEMO?900:1280,q=DEMO?.6:.72;
+  return new Promise((res,rej)=>{
+    const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{ let w=im.naturalWidth,h=im.naturalHeight; const k=Math.min(1,max/Math.max(w,h)); w=Math.round(w*k); h=Math.round(h*k);
+      const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(im,0,0,w,h); URL.revokeObjectURL(u);
+      let d=c.toDataURL('image/jpeg',q); if(d.length>700000) d=c.toDataURL('image/jpeg',.45); res(d); };
+    im.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error('อ่านรูปไม่ได้')); };
+    im.src=u;
+  });
+}
+function picker(el,arr){
+  const box=el.querySelector('.pics.new'),inp=el.querySelector('.addpic input');
+  const draw=()=>{ box.innerHTML=arr.map((d,i)=>`<div class="pic"><img src="${d}" alt="รูปที่เลือก ${i+1}"><button type="button" class="rm" data-rm="${i}" aria-label="เอารูปออก">${ic('x')}</button></div>`).join(''); };
+  box.addEventListener('click',e=>{ const b=e.target.closest('[data-rm]'); if(!b) return; e.stopPropagation(); arr.splice(+b.dataset.rm,1); draw(); });
+  inp.onchange=async()=>{ const fs=[...inp.files]; inp.value='';
+    for(const f of fs){ if(arr.length>=MAXPICS){ toast('แนบได้สูงสุด '+MAXPICS+' รูปต่อครั้ง'); break; } if(!/^image\//.test(f.type)) continue;
+      try{ arr.push(await compress(f)); draw(); }catch(e){ toast(e.message); } } };
+  draw();
+}
+const pickerHtml = label => `<div class="pics new"></div><label class="btn ghost sm addpic">${ic('img')} ${label}<input type="file" accept="image/*" multiple aria-label="${label}"></label>`;
+function uploadPics(taskId,team,kind,arr){
+  return Promise.all(arr.map((data,i)=>api.add('taskImages',{taskId,team,kind,data,by:T.me.uid,byName:T.me.name,createdAt:Date.now()+i})));
+}
+function viewPic(i){ const im=curImgs[+i]; if(!im) return; $('#viewImg').src=im.data; $('#viewer').classList.add('on'); }
+function drawImgs(el){
+  const box=el.querySelector('#timgs'); if(!box) return;
+  const sec=(kind,title)=>{ const L=curImgs.map((x,i)=>({x,i})).filter(o=>o.x.kind===kind);
+    return L.length?`<h3>${title} (${L.length})</h3><div class="pics">${L.map(o=>`<button type="button" class="pic" data-act="pic" data-src="${o.i}"><img src="${o.x.data}" alt="${title} ${o.i+1}" loading="lazy"></button>`).join('')}</div>`:''; };
+  box.innerHTML=sec('order','รูปจากผู้สั่งงาน')+sec('submit','รูปส่งงาน')||'';
+}
+let pendPics=[];
+function taskSheet(id){
+  const t=T.tasks.find(x=>x.id===id); if(!t) return;
+  const mine=t.assignee===T.me.uid, canLead=isLead(), can=mine||canLead;
+  const next={todo:['doing','รับงาน'],doing:['done','ส่งงาน (เสร็จแล้ว)'],done:['doing','เปิดงานใหม่']}[t.status];
+  pendPics=[]; curImgs=[];
+  sheet(esc(t.title),`<p style="margin:4px 0 0">${t.prio==='urgent'?'<span class="st urgent">ด่วน</span> ':''}<span class="st ${t.status}">${ST[t.status]}</span></p>
+  <table class="slip" style="margin-top:8px"><tr><td>ผู้รับงาน</td><td>${esc(nm(t.assignee,t.assigneeName))}</td></tr><tr><td>สั่งโดย</td><td>${esc(nm(t.by,t.byName))}</td></tr><tr><td>กำหนดส่ง</td><td>${t.due?sd(t.due):'-'}</td></tr><tr><td>อัปเดต</td><td>${ago(t.updatedAt||t.createdAt)}</td></tr></table>
+  ${t.detail?`<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(t.detail)}</p>`:''}
+  <div class="imgsec" id="timgs">${t.imgCount?'<p class="note">กำลังโหลดรูป…</p>':''}</div>
+  ${can?`<label class="f" for="tn">${mine?'รายงาน/ความคืบหน้า':'บันทึก/หมายเหตุ'}</label><textarea id="tn" maxlength="500">${esc(t.note)}</textarea>
+  ${pickerHtml(mine?'แนบรูปส่งงาน':'แนบรูปเพิ่ม')}
+  <div class="acts"><button class="btn ghost" data-act="taskSave" data-id="${esc(t.id)}">บันทึก</button>${next&&(mine||canLead)?`<button class="btn ${next[0]==='done'?'green':''}" data-act="taskSet" data-id="${esc(t.id)}" data-st="${next[0]}">${next[1]}</button>`:''}</div>`:`<p class="note">หมายเหตุ: ${esc(t.note)||'-'}</p>`}
+  ${canLead?`<div class="acts"><button class="btn red sm" data-act="arm" data-go="taskDel" data-id="${esc(t.id)}">ลบงานนี้</button></div>`:''}`,el=>{
+    if(can) picker(el,pendPics);
+    const f=isAdmin()?[['taskId','==',t.id]]:[['taskId','==',t.id],['team','==',t.team]];
+    sheetUnsub=api.watch('taskImages',f,r=>{ curImgs=r.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)); drawImgs(el); });
+  });
+}
+function taskUpdate(id,st){
+  const t=T.tasks.find(x=>x.id===id); if(!t) return;
+  const n=$('#tn'),pics=pendPics.slice(),kind=t.assignee===T.me.uid?'submit':'order';
+  if(st==='done'&&t.assignee===T.me.uid&&!pics.length&&!curImgs.some(i=>i.kind==='submit')&&!$('#tn').dataset.ok){
+    $('#tn').dataset.ok='1'; toast('ยังไม่ได้แนบรูปส่งงาน กดส่งงานอีกครั้งถ้าไม่ต้องการแนบ'); return; }
+  const o={note:n?n.value.trim():'',updatedAt:Date.now()};
+  if(st) o.status=st;
+  if(pics.length) o.imgCount=(t.imgCount||0)+pics.length;
+  const btns=[...document.querySelectorAll('#sheetIn .acts .btn')]; btns.forEach(b=>b.disabled=true);
+  if(pics.length) toast('กำลังอัปโหลด '+pics.length+' รูป…');
+  run(uploadPics(t.id,t.team,kind,pics).then(()=>api.upd('tasks',t.id,o))).then(ok=>{
+    btns.forEach(b=>b.disabled=false);
+    if(!ok) return;
+    pendPics.length=0;
+    if(st){ closeSheet(); toast(st==='done'?'ส่งงานแล้ว':ST[st]); } else { toast('บันทึกแล้ว'); taskSheet(t.id); }
+  });
+}
+function taskNew(){
+  const mem=teamMembers().filter(u=>isAdmin()||u.team===T.me.team);
+  if(!mem.length){ toast('ยังไม่มีสมาชิกในทีม'); return; }
+  const pics=[],sel=[];
+  const load=id=>T.tasks.filter(t=>t.assignee===id&&t.status!=='done').length;
+  sheet('สั่งงานใหม่',`<form id="f"><label class="f" for="tm">มอบหมายให้ — พิมพ์ @ ชื่อคน</label>
+  <div class="mention" id="mbox"><span id="mchips" style="display:contents"></span><input id="tm" placeholder="@ ค้นหาชื่อ" autocomplete="off" aria-label="ค้นหาผู้รับงาน"></div>
+  <div class="mlist" id="mlist" role="listbox" aria-label="สมาชิก"></div>
+  <p class="note" id="mhint">เลือกได้หลายคน ระบบจะแยกเป็นงานของแต่ละคน งานไม่ทับกัน</p>
+  <label class="f" for="tt">ชื่องาน</label><input id="tt" name="title" required maxlength="120">
+  <label class="f" for="td">รายละเอียด</label><textarea id="td" name="detail" maxlength="1000"></textarea>
+  ${pickerHtml('เพิ่มรูปประกอบงาน')}
+  <div class="two"><div><label class="f" for="tdue">กำหนดส่ง</label><input id="tdue" name="due" type="date" value="${todayK()}"></div><div><label class="f">ความเร่งด่วน</label>${radios('prio',[['normal','ปกติ'],['urgent','ด่วน']],'normal')}</div></div>
+  <div class="acts"><button class="btn" type="submit">ส่งงาน</button></div></form>`,el=>{
+    picker(el,pics);
+    const q=el.querySelector('#tm'),list=el.querySelector('#mlist'),chips=el.querySelector('#mchips');
+    const draw=()=>{
+      chips.innerHTML=sel.map(id=>`<span class="mchip">@${esc(nm(id))}<button type="button" data-un="${esc(id)}" aria-label="เอาออก">${ic('x')}</button></span>`).join('');
+      const k=q.value.replace(/^@/,'').trim().toLowerCase();
+      const L=mem.filter(u=>!k||String(u.name).toLowerCase().includes(k)).sort((a,b)=>load(a.id)-load(b.id));
+      list.innerHTML=L.length?L.map(u=>{ const n=load(u.id),on=sel.includes(u.id);
+        return `<button type="button" class="row ${on?'on':''}" data-pick="${esc(u.id)}" role="option" aria-selected="${on}"><span class="av" style="width:38px;height:38px;font-size:16px;background:var(--soft)">${initial(u.name)}</span><span class="t"><b>@${esc(u.name)}${u.id===T.me.uid?' (ฉัน)':''}</b><small>${isAdmin()?esc(u.team||'-')+' · ':''}${n?'งานค้าง '+n+' งาน':'ว่าง ไม่มีงานค้าง'}</small></span>${on?`<span class="st done">เลือกแล้ว</span>`:''}</button>`; }).join(''):'<div class="empty">ไม่พบชื่อนี้</div>';
+    };
+    el.addEventListener('click',e=>{
+      const p=e.target.closest('[data-pick]'),u=e.target.closest('[data-un]');
+      if(p){ const id=p.dataset.pick,i=sel.indexOf(id); i<0?sel.push(id):sel.splice(i,1); q.value=''; draw(); q.focus(); }
+      if(u){ sel.splice(sel.indexOf(u.dataset.un),1); draw(); }
+    });
+    q.oninput=draw;
+    q.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); const f=list.querySelector('[data-pick]'); if(f) f.click(); } if(e.key==='Backspace'&&!q.value&&sel.length){ sel.pop(); draw(); } };
+    draw();
+    el.querySelector('#f').onsubmit=e=>{ e.preventDefault();
+      if(!sel.length){ toast('เลือกผู้รับงานก่อน (@ชื่อ)'); q.focus(); return; }
+      const v=Object.fromEntries(new FormData(e.target)),btn=e.target.querySelector('[type=submit]'),who=sel.map(id=>T.users.find(u=>u.id===id)).filter(Boolean);
+      btn.disabled=true; if(pics.length) toast('กำลังอัปโหลดรูป…');
+      const now=Date.now();
+      run(Promise.all(who.map((a,i)=>api.add('tasks',{title:v.title.trim(),detail:v.detail.trim(),assignee:a.id,assigneeName:a.name,by:T.me.uid,byName:T.me.name,team:a.team,due:v.due||'',prio:v.prio,status:'todo',note:'',imgCount:pics.length,createdAt:now+i,updatedAt:now+i})
+        .then(ref=>uploadPics(ref.id,a.team,'order',pics))))).then(ok=>{ btn.disabled=false; if(ok){ closeSheet(); toast('ส่งงานให้ '+who.map(a=>'@'+a.name).join(' ')+' แล้ว'); } });
+    };
+  });
+}
+/* leave & OT */
+function reqRow(x,col,approve){
+  const isL=col==='leaves';
+  const what=isL?`${escR(x.type)} · ${sd(x.from)}${x.to&&x.to!==x.from?' – '+sd(x.to):''} (${x.days} วัน)`:`${sd(x.date)} · ${x.hours} ชม. · ${OTR[x.rate]||''}`;
+  const imp=!isL&&!approve&&x.status==='approved'&&x.uid===T.me.uid;
+  return `<div class="row"><span class="bub">${ic(isL?'plane':'clock')}</span><span class="t"><b>${approve||x.uid!==T.me.uid?esc(nm(x.uid,x.name))+' · ':''}${what}</b><small>${esc(isL?x.reason:x.job)||'-'}${x.approverName?' · โดย '+esc(nm(x.approver,x.approverName)):''}</small>
+  ${approve?`<span class="acts" style="margin-top:8px"><button class="btn green sm" data-act="appr" data-col="${col}" data-id="${esc(x.id)}" data-st="approved">อนุมัติ</button><button class="btn ghost sm" data-act="appr" data-col="${col}" data-id="${esc(x.id)}" data-st="rejected">ไม่อนุมัติ</button></span>`:''}
+  ${imp?(M.imp.includes(x.id)?'<small>ลงสมุดเงินแล้ว</small>':`<span class="acts" style="margin-top:8px"><button class="btn ghost sm" data-act="otImp" data-id="${esc(x.id)}">ลงสมุดเงิน&OT ของฉัน</button></span>`):''}
+  ${!approve&&x.status==='pending'&&x.uid===T.me.uid?`<span class="acts" style="margin-top:8px"><button class="btn ghost sm" data-act="arm" data-go="reqDel" data-col="${col}" data-id="${esc(x.id)}">ยกเลิกคำขอ</button></span>`:''}</span>
+  <span class="st ${x.status}">${ST[x.status]}</span></div>`;
+}
+function reqView(col,title,btn,newAct){
+  const all=(col==='leaves'?T.leaves:T.ots).slice().sort(byNew);
+  const mine=all.filter(x=>x.uid===T.me.uid), pend=isLead()?all.filter(x=>x.status==='pending'&&(isAdmin()||x.uid!==T.me.uid)):[];
+  const hist=isLead()?all.filter(x=>x.uid!==T.me.uid&&x.status!=='pending'):[];
+  return head(title,'',`<button class="btn white sm" data-act="${newAct}">${ic('plus')} ${btn}</button>`)
+   +(isLead()?`<section class="card"><h2>รออนุมัติจากทีม</h2>${pend.length?pend.map(x=>reqRow(x,col,true)).join(''):'<div class="empty">ไม่มีคำขอค้าง</div>'}</section>`:'')
+   +`<section class="card"><h2>ของฉัน</h2>${mine.length?mine.map(x=>reqRow(x,col,false)).join(''):'<div class="empty">ยังไม่มีคำขอ</div>'}</section>`
+   +(hist.length?`<section class="card"><h2>ประวัติทีม</h2>${hist.slice(0,30).map(x=>reqRow(x,col,false)).join('')}</section>`:'');
+}
+const vLeave = () => reqView('leaves','ลางาน','ยื่นลา','leaveNew');
+const vOt = () => reqView('ots','ขออนุมัติ OT','ขอ OT','otNew');
+function vApprove(){
+  const p=pendingAppr().sort(byNew);
+  return head('รออนุมัติ')+`<section class="card">${p.length?p.map(x=>reqRow(x,x.col,true)).join(''):'<div class="empty">ไม่มีคำขอค้าง เยี่ยมมาก</div>'}</section>`;
+}
+function leaveNew(){
+  sheet('ยื่นใบลา',`<form id="f"><label class="f">ประเภท</label>${radios('type',LTYPE.map(x=>[x,x]),'ลากิจ')}
+  <div class="two"><div><label class="f" for="lf">ตั้งแต่</label><input id="lf" name="from" type="date" required value="${todayK()}"></div><div><label class="f" for="lt">ถึง</label><input id="lt" name="to" type="date" required value="${todayK()}"></div></div>
+  <label class="f" for="lr">เหตุผล</label><textarea id="lr" name="reason" maxlength="300" required></textarea>
+  <p class="note" id="ld"></p><div class="acts"><button class="btn" type="submit">ส่งใบลา</button></div></form>`,el=>{
+    const f=el.querySelector('#f'),days=()=>{ const v=Object.fromEntries(new FormData(f)); return Math.round((parse(v.to)-parse(v.from))/864e5)+1; };
+    const upd=()=>{ const d=days(); el.querySelector('#ld').textContent=d>0?`รวม ${d} วัน`:'วันที่สิ้นสุดต้องไม่ก่อนวันเริ่ม'; };
+    f.oninput=upd; upd();
+    f.onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f)),d=days(); if(d<1) return;
+      run(api.add('leaves',{uid:T.me.uid,name:T.me.name,team:T.me.team,type:v.type,from:v.from,to:v.to,days:d,reason:v.reason.trim(),status:'pending',createdAt:Date.now()})).then(ok=>{ if(ok){ closeSheet(); toast('ส่งใบลาแล้ว รอหัวหน้าอนุมัติ'); } }); };
+  });
+}
+function otNew(){
+  sheet('ขออนุมัติ OT',`<form id="f"><div class="two"><div><label class="f" for="od">วันที่</label><input id="od" name="date" type="date" required value="${todayK()}"></div><div><label class="f" for="oh">จำนวนชั่วโมง</label><input id="oh" name="hours" type="number" inputmode="decimal" step="0.5" min="0.5" max="24" required value="2"></div></div>
+  <label class="f">ประเภท</label>${radios('rate',Object.entries(OTR),'wd')}
+  <label class="f" for="oj">งานที่ทำ</label><textarea id="oj" name="job" maxlength="300" required></textarea>
+  <div class="acts"><button class="btn" type="submit">ส่งคำขอ</button></div></form>`,el=>{
+    el.querySelector('#f').onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(e.target));
+      run(api.add('ots',{uid:T.me.uid,name:T.me.name,team:T.me.team,date:v.date,hours:num(v.hours),rate:v.rate,job:v.job.trim(),status:'pending',createdAt:Date.now()})).then(ok=>{ if(ok){ closeSheet(); toast('ส่งคำขอ OT แล้ว'); } }); };
+  });
+}
+
+/* posts */
+function vPosts(){
+  const P=posts();
+  return head('ประกาศ','',isLead()?`<button class="btn white sm" data-act="postNew">${ic('plus')} ประกาศ</button>`:'')
+   +`<section class="card">${P.length?P.map(p=>`<div class="row post" style="display:block"><b>${esc(p.title)}</b><p>${esc(p.body)}</p><small>${esc(nm(p.by,p.byName))} · ${p.team==='all'?'ทั้งบริษัท':'ทีม '+esc(p.team)} · ${ago(p.createdAt)}</small>
+   ${(isAdmin()||p.by===T.me.uid)?` <button class="lnk" data-act="arm" data-go="postDel" data-id="${esc(p.id)}">ลบ</button>`:''}</div>`).join(''):'<div class="empty">ยังไม่มีประกาศ</div>'}</section>`;
+}
+function postNew(){
+  const opts=isAdmin()?[['all','ทั้งบริษัท'],...teams().map(t=>[t,'ทีม '+t])]:[[T.me.team,'ทีม '+T.me.team]];
+  sheet('ประกาศใหม่',`<form id="f"><label class="f" for="pt">หัวข้อ</label><input id="pt" name="title" required maxlength="100">
+  <label class="f" for="pb">รายละเอียด</label><textarea id="pb" name="body" required maxlength="2000"></textarea>
+  <label class="f">ส่งถึง</label>${radios('team',opts,opts[0][0])}
+  <div class="acts"><button class="btn" type="submit">ประกาศ</button></div></form>`,el=>{
+    el.querySelector('#f').onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(e.target));
+      run(api.add('posts',{title:v.title.trim(),body:v.body.trim(),team:v.team,by:T.me.uid,byName:T.me.name,createdAt:Date.now()})).then(ok=>{ if(ok){ closeSheet(); toast('ประกาศแล้ว'); } }); };
+  });
+}
+
+/* chat */
+function vChat(){
+  const R=rooms(); if(!room||!R.find(r=>r[0]===room)) room=R[0][0];
+  const L=msgs(room).slice(-200); let last='';
+  const body=L.map(m=>{ const d=ymd(new Date(m.createdAt)); const s=d!==last?`<div class="sep">${d===todayK()?'วันนี้':sd(d)}</div>`:''; last=d;
+    const me=m.uid===T.me.uid; return s+`<div class="msg ${me?'me':''}">${me?'':`<div class="by">${esc(nm(m.uid,m.name))}</div>`}${esc(m.text)}<time>${hm(m.createdAt)}</time></div>`; }).join('');
+  return head('แชท',`<div class="chips">${R.map(([v,l])=>`<button class="chip ${room===v?'on':''}" data-act="room" data-v="${esc(v)}">${escR(l)}</button>`).join('')}</div>`)
+   +`<div class="msgs">${body||'<div class="empty">ยังไม่มีข้อความ เริ่มคุยได้เลย</div>'}</div>`;
+}
+function sendMsg(){
+  const i=$('#msgIn'),t=i.value.trim(); if(!t||!room) return;
+  i.value=''; run(api.add('chat',{team:room,uid:T.me.uid,name:T.me.name,text:t.slice(0,1000),createdAt:Date.now()})).then(()=>scrollTo(0,document.body.scrollHeight));
+}
+
+/* members */
+function vMembers(){
+  const L=(isAdmin()?T.users:T.users.filter(u=>u.team===T.me.team)).slice().sort((a,b)=>(a.role==='pending'?0:1)-(b.role==='pending'?0:1)||String(a.team).localeCompare(String(b.team))||String(a.name).localeCompare(String(b.name)));
+  return head(isAdmin()?'สมาชิก':'สมาชิกทีม')+`<section class="card">${L.map(u=>`<button class="row" ${isAdmin()?`data-act="member" data-id="${esc(u.id)}"`:''}><span class="av" style="width:42px;height:42px;font-size:17px;background:var(--soft)">${initial(u.name)}</span><span class="t"><b>${esc(u.name)}</b><small>${esc(u.email)}${u.team?' · '+esc(u.team):''}</small></span><span class="st ${u.role==='pending'?'pending':u.role==='admin'?'rejected':u.role==='lead'?'doing':'todo'}">${ROLE[u.role]||esc(u.role)}</span></button>`).join('')}</section>
+  ${isAdmin()?'<p class="note" style="margin:0 18px">แตะชื่อเพื่อแก้ชื่อ กำหนดบทบาทและทีม ผู้สมัครใหม่จะอยู่บนสุด</p>':''}`;
+}
+function memberSheet(id){
+  const u=T.users.find(x=>x.id===id); if(!u) return;
+  sheet(esc(u.name),`<p class="note" style="margin-top:0">${esc(u.email)}</p><form id="f"><label class="f" for="mn">ชื่อที่แสดง</label><input id="mn" name="name" required maxlength="40" value="${esc(u.name)}"><label class="f">บทบาท</label>${radios('role',[['pending','รออนุมัติ'],['staff','พนักงาน'],['lead','หัวหน้า'],['admin','แอดมิน']],u.role)}
+  <label class="f" for="mt">ทีม</label><input id="mt" name="team" list="tl" maxlength="40" value="${esc(u.team)}" placeholder="เช่น ซ่อมบำรุง"><datalist id="tl">${teams().map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+  <p class="note">หัวหน้าเห็นและอนุมัติได้เฉพาะคนในทีมเดียวกัน · ห้ามตั้งชื่อทีมว่า all</p>
+  <div class="acts"><button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
+    el.querySelector('#f').onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(e.target)); const team=v.team.trim();
+      if(team.toLowerCase()==='all'){ toast('ตั้งชื่อทีมว่า all ไม่ได้'); return; }
+      if(v.role!=='pending'&&!team){ toast('กรุณาใส่ทีม'); return; }
+      const name=v.name.trim(); if(!name){ toast('กรุณาใส่ชื่อ'); return; }
+      run(api.upd('users',u.id,{name,role:v.role,team})).then(ok=>{ if(ok){ closeSheet(); toast('บันทึกแล้ว'); } }); };
+  });
+}
+
+/* money */
+function vMoney(){
+  const r=calc(cyc);
+  const top=`<header class="hero sm"><div class="toprow"><h1>เงิน & OT ของฉัน</h1><button class="ib" data-act="mset" aria-label="ตั้งค่าเงินเดือน">${ic('gear')}</button></div>
+  <div class="cyc"><button data-act="cyc" data-n="-1" aria-label="รอบก่อน">${ic('l')}</button><span>${esc(cycLabel(cyc))}</span><button data-act="cyc" data-n="1" aria-label="รอบถัดไป">${ic('r')}</button></div>
+  <div class="chips">${[['sum','สรุป/สลิป'],['cal','ปฏิทินงาน'],['tx','รายรับรายจ่าย']].map(([v,l])=>`<button class="chip ${msub===v?'on':''}" data-act="msub" data-v="${v}">${l}</button>`).join('')}</div></header>`;
+  const sample=M.sample?`<div class="banner">มีข้อมูลตัวอย่างอยู่ <button class="lnk" data-act="arm" data-go="mClear">ล้างข้อมูลตัวอย่าง</button></div>`:'';
+  if(msub==='cal') return top+sample+mCal(r);
+  if(msub==='tx') return top+sample+mTx(r);
+  const s=M.s,cats={}; r.tx.filter(t=>t.type==='out').forEach(t=>cats[t.cat]=(cats[t.cat]||0)+num(t.amount));
+  const cl=Object.entries(cats).sort((a,b)=>b[1]-a[1]),mx=cl.length?cl[0][1]:1;
+  const H=money(r.h);
+  return top+sample+`<section class="card"><h2>สลิปประมาณการ</h2><table class="slip">
+  <tr><td>ฐานเงินเดือน<small>${s.payType==='monthly'?`เดือนละ ${money(s.salary)}${r.unpaid?` หักลา/ขาด ${r.unpaid} วัน`:''}`:`${r.work+r.leave} วัน × ${money(s.dailyWage)}`}</small></td><td>${money(r.base)}</td></tr>
+  <tr><td>OT วันปกติ ×${s.wd}<small>${r.ot15} ชม. × ${H}</small></td><td>${money(r.ot15Pay)}</td></tr>
+  <tr><td>ทำงานวันหยุด ×${s.hol}<small>${r.holH} ชม. (${r.hol} วัน)</small></td><td>${money(r.holPay)}</td></tr>
+  <tr><td>OT วันหยุด ×${s.holOT}<small>${r.ot3} ชม.</small></td><td>${money(r.ot3Pay)}</td></tr>
+  <tr><td>เบี้ย/ค่ากะ/อื่นๆ</td><td>${money(r.allow)}</td></tr>
+  <tr><td><b>รวมรายได้</b></td><td>${money(r.gross)}</td></tr>
+  <tr><td>หักประกันสังคม<small>${s.sso?`${s.ssoRate}% สูงสุด ${money(s.ssoCap)}`:'ปิดอยู่'}</small></td><td class="neg">−${money(r.sso)}</td></tr>
+  <tr class="tot"><td>รับสุทธิ (ประมาณ)</td><td class="pos">${money(r.net)}</td></tr></table>
+  <p class="note">ค่าแรงต่อชั่วโมง ${H} ฿ · ตัวเลขเป็นการประมาณ ยอดจริงขึ้นกับสลิปบริษัท</p></section>
+  <section class="card"><h2>เงินคงเหลือรอบนี้</h2><table class="slip"><tr><td>เงินเดือนสุทธิ (ประมาณ)</td><td>${money(r.net)}</td></tr><tr><td>รายรับอื่น</td><td class="pos">+${money(r.inc)}</td></tr><tr><td>รายจ่าย</td><td class="neg">−${money(r.exp)}</td></tr>
+  <tr class="tot"><td>คงเหลือ</td><td class="${r.left<0?'neg':'pos'}">${money(r.left)}</td></tr></table></section>
+  <section class="card"><h2>รายจ่ายตามหมวด</h2>${cl.length?cl.map(([c,v])=>`<div style="margin:10px 0"><div class="hd" style="margin:0"><span>${escR(c)}</span><b class="num">${money(v)}</b></div><div class="bar"><i style="width:${Math.max(3,v/mx*100)}%"></i></div></div>`).join(''):'<div class="empty">ยังไม่มีรายจ่ายในรอบนี้</div>'}</section>`;
+}
+function mCal(r){
+  const {start,end}=range(cyc),td=todayK(); let cells=WK[LANG].map(d=>`<div class="h">${d}</div>`).join('');
+  for(let i=0;i<start.getDay();i++) cells+='<div></div>';
+  for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)){
+    const k=ymd(d),w=M.work[k],ot=w?num(w.ot15)+num(w.ot3):0;
+    cells+=`<button class="day ${w?w.type:''} ${k===td?'today':''}" data-act="day" data-k="${k}" aria-label="${sd(k)}">${d.getDate()}${ot?`<small>OT ${ot}</small>`:w&&w.type==='hol'?'<small>หยุด</small>':''}</button>`;
+  }
+  return `<section class="card"><div class="cal">${cells}</div>
+  <div class="lg"><span><i style="background:color-mix(in srgb,var(--blue) 30%,transparent)"></i>ทำงาน</span><span><i style="background:color-mix(in srgb,var(--amber) 40%,transparent)"></i>ทำงานวันหยุด</span><span><i style="background:color-mix(in srgb,var(--teal) 35%,transparent)"></i>ลา (ได้เงิน)</span><span><i style="background:color-mix(in srgb,var(--red) 30%,transparent)"></i>ลา/ขาด (หักเงิน)</span></div>
+  <p class="note">แตะวันที่เพื่อลงงานและชั่วโมง OT</p></section>
+  <section class="card stats"><div><b>${r.work}</b><span>วันทำงาน</span></div><div><b>${r.ot15+r.ot3}</b><span>ชม. OT</span></div><div><b>${money(r.otPay).replace(/\.\d+$/,'')}</b><span>เงิน OT ฿</span></div></section>`;
+}
+function mTx(r){
+  return `<section class="card"><div class="two"><button class="btn green" data-act="tx" data-type="in">${ic('in')} รายรับ</button><button class="btn red" data-act="tx" data-type="out">${ic('out')} รายจ่าย</button></div>
+  <div class="stats" style="margin-top:14px"><div><b class="pos">${money(r.inc).replace(/\.\d+$/,'')}</b><span>รายรับอื่น</span></div><div><b class="neg">${money(r.exp).replace(/\.\d+$/,'')}</b><span>รายจ่าย</span></div><div><b>${r.tx.length}</b><span>รายการ</span></div></div></section>
+  <section class="card">${r.tx.length?r.tx.map(t=>`<button class="row" data-act="tx" data-type="${t.type}" data-id="${esc(t.id)}"><span class="bub ${t.type}">${ic(t.type)}</span><span class="t"><b>${escR(t.cat)}</b><small>${sd(t.date)}${t.note?' · '+esc(t.note):''}</small></span><span class="amt ${t.type==='in'?'pos':'neg'}">${t.type==='in'?'+':'−'}${money(t.amount)}</span></button>`).join(''):'<div class="empty">ยังไม่มีรายการในรอบนี้</div>'}</section>`;
+}
+function daySheet(k){
+  const s=M.s,w=M.work[k]||{type:'work',ot15:'',ot3:'',holH:'',extra:'',note:''};
+  sheet('ลงงาน '+sd(k),`<form id="f"><label class="f">สถานะวันนี้</label>${radios('type',[['work','ทำงาน'],['hol','ทำงานวันหยุด'],['leave','ลา (ได้เงิน)'],['unpaid','ลา/ขาด (หักเงิน)'],['off','วันหยุด']],w.type)}
+  <div class="two"><div><label class="f" for="d1">OT วันปกติ ×${s.wd} (ชม.)</label><input id="d1" name="ot15" type="number" inputmode="decimal" step="0.5" min="0" value="${esc(w.ot15||'')}"></div>
+  <div><label class="f" for="d2">ชม.ทำงานวันหยุด</label><input id="d2" name="holH" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${s.hours}" value="${esc(w.holH||'')}"></div>
+  <div><label class="f" for="d3">OT วันหยุด ×${s.holOT} (ชม.)</label><input id="d3" name="ot3" type="number" inputmode="decimal" step="0.5" min="0" value="${esc(w.ot3||'')}"></div>
+  <div><label class="f" for="d4">เงินพิเศษ ฿</label><input id="d4" name="extra" type="number" inputmode="decimal" min="0" placeholder="ค่ากะ/เบี้ย" value="${esc(w.extra||'')}"></div></div>
+  <label class="f" for="d5">หมายเหตุ</label><input id="d5" name="note" maxlength="120" value="${esc(w.note)}">
+  <p class="note">เงินเพิ่มของวันนี้ (ไม่รวมเงินเดือนฐาน)</p><div class="prev" id="dp"></div>
+  <div class="acts">${M.work[k]?`<button class="btn ghost" type="button" data-act="dayDel" data-k="${k}">ล้างวันนี้</button>`:''}<button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
+    const f=el.querySelector('#f'),get=()=>{ const v=Object.fromEntries(new FormData(f)); return {type:v.type,ot15:num(v.ot15),ot3:num(v.ot3),holH:num(v.holH),extra:num(v.extra),note:v.note.trim()}; };
+    const p=()=>{ const v=get(); el.querySelector('#dp').textContent=(v.type==='unpaid'&&s.payType==='monthly'?'−'+money(s.salary/s.divisor):'+'+money(dayPay(v)))+' ฿'; };
+    f.oninput=p; p();
+    f.onsubmit=e=>{ e.preventDefault(); M.work[k]=get(); mSave(); closeSheet(); toast('บันทึก '+sd(k)+' แล้ว'); };
+  });
+}
+function txSheet(type,id){
+  const t=id?M.tx.find(x=>x.id===id):null; type=t?t.type:type;
+  const cats=ty=>radios('cat',(ty==='in'?CAT_IN:CAT_OUT).map(c=>[c,c]),t&&t.type===ty?t.cat:(ty==='in'?CAT_IN:CAT_OUT)[0]);
+  sheet(t?'แก้ไขรายการ':(type==='in'?'เพิ่มรายรับ':'เพิ่มรายจ่าย'),`<form id="f">${radios('type',[['in','รายรับ'],['out','รายจ่าย']],type)}
+  <label class="f" for="xa">จำนวนเงิน (฿)</label><input id="xa" name="amount" type="number" inputmode="decimal" step="0.01" min="0.01" required value="${t?esc(t.amount):''}" style="font:600 22px Prompt">
+  <label class="f">หมวด</label><div id="xc">${cats(type)}</div>
+  <div class="two"><div><label class="f" for="xd">วันที่</label><input id="xd" name="date" type="date" required value="${t?esc(t.date):todayK()}"></div><div><label class="f" for="xn">โน้ต</label><input id="xn" name="note" maxlength="80" value="${t?esc(t.note):''}"></div></div>
+  <div class="acts">${t?`<button class="btn ghost" type="button" data-act="arm" data-go="txDel" data-id="${esc(t.id)}">ลบ</button>`:''}<button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
+    const f=el.querySelector('#f');
+    f.querySelectorAll('input[name=type]').forEach(r=>r.onchange=()=>{ el.querySelector('#xc').innerHTML=cats(r.value); });
+    if(!t) setTimeout(()=>{ try{ el.querySelector('#xa').focus(); }catch(e){} },60);
+    f.onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f));
+      const o={type:v.type,cat:v.cat,amount:num(v.amount),date:v.date,note:v.note.trim()};
+      if(t) Object.assign(t,o); else M.tx.push({id:uid(),at:Date.now(),...o});
+      mSave(); closeSheet(); toast('บันทึกแล้ว'); };
+  });
+}
+function mSettings(){
+  const s=M.s,n=(id,l,v,step='any')=>`<div><label class="f" for="${id}">${l}</label><input id="${id}" name="${id}" type="number" inputmode="decimal" step="${step}" min="0" value="${esc(v)}"></div>`;
+  sheet('ตั้งค่าเงินเดือน & OT',`<form id="f"><label class="f">รูปแบบค่าจ้าง</label>${radios('payType',[['monthly','รายเดือน'],['daily','รายวัน']],s.payType)}
+  <div class="two">${n('salary','เงินเดือน ฿',s.salary)}${n('dailyWage','ค่าแรงรายวัน ฿',s.dailyWage)}${n('hours','ชม.ทำงาน/วัน',s.hours)}${n('divisor','หารวัน/เดือน',s.divisor,'1')}</div>
+  <h3 style="margin-top:18px">อัตรา OT (เท่าของค่าแรงต่อชั่วโมง)</h3>
+  <div class="two">${n('wd','OT วันปกติ',s.wd)}${n('hol','ทำงานวันหยุด',s.hol)}${n('holOT','OT วันหยุด',s.holOT)}${n('dailyAllow','เบี้ย/ค่าข้าว ต่อวัน ฿',s.dailyAllow)}</div>
+  <p class="note">ตามกฎหมายแรงงาน: OT วันปกติ 1.5 เท่า, OT วันหยุด 3 เท่า, ทำงานวันหยุด รายเดือน 1 เท่า / รายวัน 2 เท่า</p>
+  <h3 style="margin-top:18px">ประกันสังคม & รอบเงินเดือน</h3>
+  ${radios('sso',[['1','หักประกันสังคม'],['0','ไม่หัก']],s.sso?'1':'0')}
+  <div class="two">${n('ssoRate','อัตรา %',s.ssoRate)}${n('ssoCap','หักสูงสุด ฿/เดือน',s.ssoCap)}${n('cycleStart','รอบเริ่มวันที่ (1-28)',s.cycleStart,'1')}</div>
+  <p class="note">ปี 2569 เพดานค่าจ้าง ม.33 อยู่ที่ 17,500 บาท จึงหักสูงสุด 875 บาท ถ้าบริษัทตัดรอบวันที่ 21 ให้ใส่ 21</p>
+  <div class="acts"><button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
+    const f=el.querySelector('#f');
+    f.querySelectorAll('input[name=payType]').forEach(r=>r.onchange=()=>{ f.hol.value=r.value==='daily'?2:1; });
+    f.onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f));
+      const o={payType:v.payType,sso:v.sso==='1'}; ['salary','dailyWage','hours','divisor','wd','hol','holOT','dailyAllow','ssoRate','ssoCap'].forEach(k=>o[k]=num(v[k]));
+      o.hours=o.hours||8; o.divisor=o.divisor||30; o.cycleStart=Math.min(28,Math.max(1,Math.round(num(v.cycleStart))||1));
+      M.s={...M.s,...o}; cyc=curCycle(); mSave(); closeSheet(); toast('บันทึกการตั้งค่าแล้ว'); };
+  });
+}
+function backupSheet(){
+  const j=JSON.stringify(M);
+  sheet('สำรอง/กู้คืนข้อมูลเงิน',`<p class="note" style="margin-top:0">${DEMO?'ข้อมูลเงินเก็บในเครื่องนี้':'ข้อมูลเงินซิงก์กับบัญชีของคุณอัตโนมัติ (เห็นเฉพาะคุณ)'} สำรองไว้อีกชั้นได้ด้วยการคัดลอกข้อความนี้</p>
+  <textarea id="bk" readonly style="min-height:110px;font-size:12px">${esc(j)}</textarea>
+  <div class="acts"><button class="btn ghost" data-act="copyBk">คัดลอก</button><button class="btn ghost" data-act="dlBk">${ic('dl')} ดาวน์โหลดไฟล์</button></div>
+  <label class="f" for="imp">กู้คืน: วางข้อมูลที่สำรองไว้</label><textarea id="imp" style="font-size:12px"></textarea>
+  <div class="acts"><button class="btn" data-act="impBk">กู้คืนข้อมูล</button></div>`);
+}
+
+/* more */
+function vMore(){
+  const me=T.me,pa=pendingAppr().length;
+  const items=[['go','leave','plane','ลางาน',0],['go','ot','clock','ขออนุมัติ OT',0],['go','posts','mega','ประกาศ',0]];
+  if(isLead()) items.push(['go','approve','check','รออนุมัติ',pa],['go','members','users',isAdmin()?'จัดการสมาชิก':'สมาชิกทีม',isAdmin()?T.users.filter(u=>u.role==='pending').length:0]);
+  items.push(['lang','','globe','ภาษา',0],['mset','','gear','ตั้งค่าเงินเดือน & OT',0],['backup','','dl','สำรอง/กู้คืนข้อมูลเงิน',0],['install','','dl','ติดตั้งแอปลงมือถือ',0],['profile','','users','แก้ชื่อที่แสดง',0]);
+  return `<header class="hero sm"><div class="toprow"><span class="av">${initial(me.name)}</span><div class="who"><b>${esc(me.name)}</b><small>${esc(me.email)}</small><span class="tag"><i></i>${ROLE[me.role]}${me.team?' · '+esc(me.team):''}</span></div></div></header>
+  ${demoBanner()}<section class="card">${items.map(([a,v,i,l,b])=>`<button class="row" data-act="${a}" data-v="${v}"><span class="bub">${ic(i)}</span><span class="t"><b>${l}</b></span>${b?`<span class="st rejected">${b}</span>`:''}${ic('r')}</button>`).join('')}</section>
+  <section class="card"><button class="row" data-act="logout"><span class="bub out">${ic('out2')}</span><span class="t"><b>${DEMO?'สลับผู้ใช้ (โหมดทดลอง)':'ออกจากระบบ'}</b></span></button></section>`;
+}
+function installSheet(){
+  sheet('ติดตั้งเป็นแอป',`${deferred?`<button class="btn full" data-act="doInstall">${ic('dl')} ติดตั้งเลย</button>`:''}
+  <h3 style="margin-top:14px">Android (Chrome)</h3><p class="note" style="margin-top:0">แตะเมนู ⋮ มุมขวาบน แล้วเลือก "เพิ่มลงในหน้าจอหลัก" หรือ "ติดตั้งแอป"</p>
+  <h3>iPhone (Safari)</h3><p class="note" style="margin-top:0">แตะปุ่มแชร์ด้านล่าง แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p>
+  <p class="note">ต้องเปิดจากลิงก์เว็บของแอปที่อัปโหลดขึ้นโฮสต์แล้ว (https) ถ้าเปิดจากหน้าตัวอย่างใน Claude จะติดตั้งไม่ได้</p>`);
+}
+function profileSheet(){
+  sheet('แก้ชื่อที่แสดง',`<form id="f"><label class="f" for="pn">ชื่อ</label><input id="pn" name="name" required maxlength="40" value="${esc(T.me.name)}"><div class="acts"><button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
+    el.querySelector('#f').onsubmit=e=>{ e.preventDefault(); const n=new FormData(e.target).get('name').trim(); if(!n) return;
+      run(api.upd('users',T.me.uid,{name:n})).then(ok=>{ if(ok){ closeSheet(); toast('เปลี่ยนชื่อแล้ว'); } }); };
+  });
+}
+
+/* sheet */
+function sheet(title,body,mount){
+  if(sheetUnsub){ sheetUnsub(); sheetUnsub=null; }
+  const el=$('#sheetIn'); el.innerHTML=`<div class="grab"></div><div class="sh"><h2>${title.charAt(0)==='\uE000'?title:escR(title)}</h2><button class="x" data-act="close" aria-label="ปิด">${ic('x')}</button></div>${body}`;
+  $('#sheet').classList.add('on'); el.scrollTop=0; mount&&mount(el);
+}
+let sheetUnsub=null;
+function closeSheet(){ $('#sheet').classList.remove('on'); if(sheetUnsub){ sheetUnsub(); sheetUnsub=null; } }
+$('#sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') closeSheet(); });
+
+/* actions */
+const ARMED={
+  taskDel:d=>{ const imgs=curImgs.slice(); run(Promise.all(imgs.map(i=>api.del('taskImages',i.id))).then(()=>api.del('tasks',d.id))).then(ok=>{ if(ok){ closeSheet(); toast('ลบงานแล้ว'); } }); },
+  reqDel:d=>run(api.del(d.col,d.id)).then(ok=>ok&&toast('ยกเลิกคำขอแล้ว')),
+  postDel:d=>run(api.del('posts',d.id)),
+  txDel:d=>{ M.tx=M.tx.filter(x=>x.id!==d.id); mSave(); closeSheet(); toast('ลบแล้ว'); },
+  mClear:()=>{ M.work={}; M.tx=[]; delete M.sample; mSave(); toast('ล้างข้อมูลตัวอย่างแล้ว'); }
+};
+const ACT={
+  go:d=>{ view=d.v; if(view==='money'&&d.sub) msub=d.sub; closeSheet(); try{ history.pushState({v:view},''); }catch(e){} render(); scrollTo(0,0); },
+  back:()=>{ ACT.go({v:'home'}); },
+  close:closeSheet,
+  lang:()=>sheet('ภาษา',`<div style="display:grid;gap:10px;margin-top:8px">${[['th','ไทย'],['en','English'],['zh','中文']].map(([v,l])=>`<button class="btn ${LANG===v?'':'ghost'} full" data-act="setLang" data-v="${v}">${l}</button>`).join('')}</div>`),
+  setLang:d=>{ LANG=d.v; ls.set('lang',d.v); document.documentElement.lang=d.v; closeSheet(); render(); },
+  vclose:()=>$('#viewer').classList.remove('on'),
+  eye:()=>{ hide=!hide; ls.set('hide',hide?'1':'0'); render(); },
+  cyc:d=>{ cyc=shift(cyc,+d.n); render(); },
+  msub:d=>{ msub=d.v; render(); },
+  day:d=>daySheet(d.k),
+  dayDel:d=>{ delete M.work[d.k]; mSave(); closeSheet(); toast('ล้างแล้ว'); },
+  tx:d=>txSheet(d.type,d.id),
+  mset:mSettings, backup:backupSheet, install:installSheet, profile:profileSheet,
+  doInstall:()=>{ if(deferred){ deferred.prompt(); deferred=null; closeSheet(); } },
+  copyBk:()=>{ const t=$('#bk'); (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('คัดลอกแล้ว'),()=>{ t.select(); toast('กดค้างเพื่อคัดลอก'); }); },
+  dlBk:()=>{ try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(M)],{type:'application/json'})); a.download='teamhub-money-'+todayK()+'.json'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ toast('ดาวน์โหลดไม่ได้ ใช้ปุ่มคัดลอกแทน'); } },
+  impBk:()=>{ const v=$('#imp').value.trim(); try{ const d=JSON.parse(v); if(!d.s) throw 0; mLoad(v); mSave(); cyc=curCycle(); closeSheet(); toast('กู้คืนข้อมูลแล้ว'); }catch(e){ toast('ข้อมูลไม่ถูกต้อง'); } },
+  taskF:d=>{ taskF=d.v; render(); }, taskS:d=>{ taskS=d.v; render(); },
+  task:d=>taskSheet(d.id), taskNew,
+  taskSave:d=>taskUpdate(d.id,null),
+  taskSet:d=>taskUpdate(d.id,d.st),
+  pic:d=>viewPic(d.src),
+  leaveNew, otNew, postNew,
+  appr:d=>run(api.upd(d.col,d.id,{status:d.st,approver:T.me.uid,approverName:T.me.name,decidedAt:Date.now()})).then(ok=>ok&&toast(ST[d.st])),
+  otImp:d=>{ const x=T.ots.find(o=>o.id===d.id); if(!x||M.imp.includes(x.id)) return;
+    const w=M.work[x.date]||{type:'work',ot15:0,ot3:0,holH:0,extra:0,note:''}; const h=num(x.hours);
+    if(x.rate==='wd') w.ot15=num(w.ot15)+h; else if(x.rate==='holot'){ w.type='hol'; w.ot3=num(w.ot3)+h; } else { w.type='hol'; w.holH=num(w.holH)+h; }
+    M.work[x.date]=w; M.imp.push(x.id); mSave(); toast('ลง OT วันที่ '+sd(x.date)+' แล้ว'); },
+  room:d=>{ room=d.v; render(); scrollTo(0,document.body.scrollHeight); },
+  member:d=>memberSheet(d.id),
+  arm:(d,el)=>{ if(el.dataset.armed){ ARMED[d.go]&&ARMED[d.go](d); return; } el.dataset.armed='1'; el.dataset.txt=el.textContent; el.textContent='แตะอีกครั้งเพื่อยืนยัน'; setTimeout(()=>{ if(el.isConnected){ delete el.dataset.armed; el.textContent=el.dataset.txt; } },3500); },
+  logout:()=>{ run(api.logout()); view='home'; moneyLoaded=false; },
+  demoLogin:d=>{ view='home'; Demo.login(d.id); },
+  demoReset:()=>{ Demo.reset(); toast('รีเซ็ตแล้ว'); },
+  google:()=>run(FB.google()),
+  authMode:()=>{ authMode=authMode==='in'?'up':'in'; render(); },
+  forgot:()=>{ const e=$('#ae').value.trim(); if(!e){ toast('ใส่อีเมลก่อน'); return; } run(FB.reset(e)).then(ok=>ok&&toast('ส่งลิงก์รีเซ็ตรหัสไปที่อีเมลแล้ว')); }
+};
+document.addEventListener('click',e=>{ const el=e.target.closest('[data-act]'); if(!el) return; const f=ACT[el.dataset.act]; if(!f) return; e.preventDefault(); f(el.dataset,el); });
+$('#msgSend').addEventListener('click',sendMsg);
+$('#msgIn').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); sendMsg(); } });
+addEventListener('popstate',e=>{ if($('#sheet').classList.contains('on')){ closeSheet(); return; } view=(e.state&&e.state.v)||'home'; render(); });
+addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; });
+try{ history.replaceState({v:'home'},''); }catch(e){}
+try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+
+/* boot */
+mLoad(); if(DEMO&&M.fresh) mSeed(); cyc=curCycle();
+render();
+api = DEMO ? Demo : FB;
+Promise.resolve().then(()=>api.start(onMe)).catch(e=>{ T.booted=true; main.innerHTML=`<div class="card"><h2>เชื่อมต่อไม่ได้</h2><p class="note">${esc(e.message||e)}</p><p class="note">ตรวจอินเทอร์เน็ต หรือค่าใน config.js</p></div>`; });
+}
+</script>
+</body>
+</html>

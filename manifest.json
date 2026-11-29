@@ -1,0 +1,26 @@
+{
+  "name": "TeamHub — ทีม เงิน OT",
+  "short_name": "TeamHub",
+  "description": "สั่งงาน ลางาน OT แชททีม และคำนวณรายรับรายจ่าย/เงินเดือน",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef3fb",
+  "theme_color": "#0b2a7a",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
