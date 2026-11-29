@@ -1,10 +1,9 @@
-// วางค่า Firebase ของคุณที่นี่ (Firebase Console > Project settings > Your apps > Web app > SDK setup and configuration > Config)
-// ถ้าปล่อย apiKey ว่างไว้ แอปจะเปิดเป็น "โหมดทดลอง" (ข้อมูลอยู่ในเครื่องเดียว)
+// ค่าเชื่อมต่อ Firebase ของ TeamHub (ค่า web config นี้เปิดเผยได้ ความปลอดภัยอยู่ที่ firestore.rules)
 window.FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyBNzakOW4XNRvULX08KmUILKjpE_-z8oIE",
+  authDomain: "teamhub-c1c81.firebaseapp.com",
+  projectId: "teamhub-c1c81",
+  storageBucket: "teamhub-c1c81.firebasestorage.app",
+  messagingSenderId: "251366983760",
+  appId: "1:251366983760:web:8240250a400f6231d5a955"
 };
