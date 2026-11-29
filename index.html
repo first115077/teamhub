@@ -148,6 +148,24 @@ textarea{min-height:88px;resize:vertical}
 .post p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .post small{color:var(--mute);font-size:12px}
 .prev{font:700 22px Prompt;color:var(--green)}
+.kb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px}
+.kb button{min-height:48px;border-radius:12px;background:var(--soft);font:600 18px Prompt;color:var(--blue);text-transform:uppercase}
+.kb button.hit{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)}.kb button.miss{opacity:.3}
+.slots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0 10px}
+.slots span{width:32px;height:44px;border-bottom:3px solid var(--blue);display:grid;place-items:center;font:700 24px Prompt;text-transform:uppercase}
+.slots span.rev{color:var(--red)}
+.clue{font:600 clamp(22px,7vw,30px)/1.25 Prompt,sans-serif;text-align:center;margin:6px 0 2px;overflow-wrap:anywhere}
+.cl-sub{text-align:center;color:var(--mute);font-size:14px}
+.lives{display:flex;gap:6px;justify-content:center;margin-top:6px}.lives i{width:14px;height:14px;border-radius:50%;background:var(--line)}.lives i.on{background:var(--red)}
+.won{text-align:center}.won .big{font-size:36px;text-transform:lowercase}
+.ruby{display:flex;flex-wrap:wrap;gap:12px 6px;align-items:flex-end}
+.wd{display:inline-flex;flex-direction:column;align-items:center;padding:4px;border-radius:10px;min-height:44px;line-height:1.25}
+.wd .rd{font-size:12px;color:var(--mute)}.wd .en{font:600 19px Prompt,sans-serif}.wd .mn{font-size:12px;color:var(--blue)}
+.wd:active,.wd.on{background:var(--soft)}
+.no-rd .rd,.no-mn .mn{display:none}
+.art svg{width:100%;height:auto;display:block;border-radius:16px}
+.thumb{width:96px;flex:none;border-radius:12px;overflow:hidden}.thumb svg{width:100%;height:auto;display:block}
+.moral{background:color-mix(in srgb,var(--amber) 14%,var(--card));border-color:color-mix(in srgb,var(--amber) 35%,transparent)}
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:8px}
 .pics:empty{display:none}
 .pic{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft);padding:0}
@@ -213,6 +231,7 @@ textarea{min-height:88px;resize:vertical}
 <div class="toast" id="toast" role="status"></div>
 <div class="viewer" id="viewer"><img id="viewImg" alt="รูปขยาย"><button data-act="vclose" aria-label="ปิดรูป"><svg class="i"><use href="#i-x"/></svg></button></div>
 
+<script src="leisure.js"></script>
 <script src="config.js"></script>
 <script>
 {
@@ -568,6 +587,26 @@ const D = {
 'ลบ':['Delete','删除'],
 'ชม':['hr','小时'],
 'ภาษา':['Language','语言'],
+'เกมทายคำศัพท์':['Word guess game','猜单词游戏'],
+'ทายคำภาษาอังกฤษจากคำแปลไทย กว่า 300 คำ':['Guess English words from Thai meanings, 300+ words','根据泰语意思猜英文单词，300+ 个'],
+'อ่านนิทานภาษาอังกฤษ':['English fables','英文寓言故事'],
+'นิทานอีสป มีคำอ่านและคำแปลทุกคำ แตะคำเพื่อฟังเสียง':["Aesop's fables with Thai reading and meaning on every word. Tap to hear it.",'伊索寓言，每个词都有泰语读音和释义，点击可听发音'],
+'แตะคำเพื่อฟังเสียง':['Tap a word to hear it','点击单词听发音'],
+'คะแนน':['Score','得分'],
+'ถูกติดกัน':['Streak','连对'],
+'สถิติสูงสุด':['Best streak','最高连对'],
+'คำแปล':['Meaning','释义'],
+'ตัวอักษร':['letters','个字母'],
+'ถูกต้อง!':['Correct!','答对了！'],
+'เฉลย':['Answer','答案'],
+'ฟังเสียง':['Listen','听发音'],
+'คำถัดไป':['Next word','下一个'],
+'ใบ้ 1 ตัว (−1 ชีวิต)':['Hint (−1 life)','提示（−1 生命）'],
+'ข้ามคำนี้':['Skip','跳过'],
+'คำอ่าน':['Reading','读音'],
+'ฟังทั้งเรื่อง':['Read aloud','朗读全文'],
+'หยุดเสียง':['Stop','停止'],
+'นิทานเรื่องนี้สอนให้รู้ว่า':['The moral of the story','这个故事告诉我们'],
 'ยามว่าง':['Leisure','休闲'],
 'ดูหนังสั้น AI':['AI short films','AI短片'],
 'ซีรีส์และหนังสั้นออนไลน์ สมัครสมาชิกและเลือกแพ็กเกจเองที่เว็บ':['Online series and short films. Sign up and pick a plan on their site.','在线剧集和短片，请在该网站自行注册并选择套餐。'],
@@ -833,7 +872,7 @@ function render(){
   if(!T.booted){ main.innerHTML=`<div class="login"><header class="hero"><img class="logo" src="icon-192.png" alt=""><h1>Team XD</h1><p>กำลังโหลด…</p></header></div>`; nav.hidden=true; comp.classList.remove('on'); return; }
   if(!T.me){ main.innerHTML=vLogin(); nav.hidden=true; comp.classList.remove('on'); bindLogin(); return; }
   if(T.me.role==='pending'){ main.innerHTML=vPending(); nav.hidden=true; comp.classList.remove('on'); return; }
-  const V={free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
+  const V={game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
   main.innerHTML=(V[view]||vHome)();
@@ -1117,8 +1156,61 @@ const LEISURE=[
 ];
 function vFree(){
   return `<header class="hero sm"><div class="toprow"><h1>ยามว่าง</h1></div></header>
+  <section class="card">
+  <button class="row" data-act="go" data-v="game"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-indigo">${ic('spark')}</span></span><span class="t"><b>เกมทายคำศัพท์</b><small>ทายคำภาษาอังกฤษจากคำแปลไทย กว่า 300 คำ</small></span>${ic('r')}</button>
+  <button class="row" data-act="go" data-v="stories"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-green">${ic('clip')}</span></span><span class="t"><b>อ่านนิทานภาษาอังกฤษ</b><small>นิทานอีสป มีคำอ่านและคำแปลทุกคำ แตะคำเพื่อฟังเสียง</small></span>${ic('r')}</button></section>
   <section class="card">${LEISURE.map(x=>`<a class="row" href="${escR(x.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic ${x.color}">${ic(x.icon)}</span></span><span class="t"><b>${x.title}</b><small>${x.desc}</small><small>${escR(x.host)}</small></span>${ic('ext')}</a>`).join('')}</section>
   <p class="note" style="margin:0 18px">ลิงก์ไปเว็บภายนอก ไม่ได้เป็นส่วนหนึ่งของ Team XD · เกมและของเล่นอื่น ๆ กำลังตามมา</p>`;
+}
+
+
+/* English word game */
+const say = t => { try{ const u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} };
+const G={cat:'all',w:null,got:new Set(),lives:6,score:0,streak:0,best:num(ls.get('g-best')),recent:[],done:false,won:false};
+const catName = c => { const x=LEI.cats[c]; return x?x[LANG==='th'?0:LANG==='en'?1:2]:''; };
+function newWord(){
+  let pool=LEI.words.filter(w=>(G.cat==='all'||w.c===G.cat)&&!G.recent.includes(w.w));
+  if(!pool.length){ G.recent=[]; pool=LEI.words.filter(w=>G.cat==='all'||w.c===G.cat); }
+  G.w=pool[Math.floor(Math.random()*pool.length)]; G.recent=[G.w.w,...G.recent].slice(0,60);
+  G.got=new Set(); G.lives=6; G.done=false; G.won=false;
+}
+function gCheck(){
+  if([...G.w.w].every(ch=>G.got.has(ch))){ G.done=true; G.won=true; G.score+=10+G.lives*2; G.streak++; if(G.streak>G.best){ G.best=G.streak; ls.set('g-best',String(G.best)); } say(G.w.w); }
+  else if(G.lives<=0){ G.done=true; G.won=false; G.streak=0; }
+}
+function gGuess(l){ if(!G.w||G.done||G.got.has(l)) return; G.got.add(l); if(!G.w.w.includes(l)) G.lives--; gCheck(); render(); }
+function vGame(){
+  if(!G.w) newWord();
+  const w=G.w.w,cats=[['all','ทั้งหมด'],...Object.keys(LEI.cats).map(c=>[c,catName(c)])];
+  return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="free" aria-label="กลับ">${ic('l')}</button><h1>เกมทายคำศัพท์</h1></div>
+  <div class="chips">${cats.map(([v,l])=>`<button class="chip ${G.cat===v?'on':''}" data-act="gcat" data-v="${v}">${v==='all'?l:esc(l)}</button>`).join('')}</div></header>
+  <section class="card stats"><div><b>${G.score}</b><span>คะแนน</span></div><div><b>${G.streak}</b><span>ถูกติดกัน</span></div><div><b>${G.best}</b><span>สถิติสูงสุด</span></div></section>
+  <section class="card"><div class="cl-sub">คำแปล · ${esc(catName(G.w.c))}</div><div class="clue">${esc(G.w.th)}</div><div class="cl-sub">${w.length} ตัวอักษร</div>
+  <div class="slots" aria-label="${w.length} ตัวอักษร">${[...w].map(ch=>`<span class="${G.done&&!G.got.has(ch)?'rev':''}">${G.got.has(ch)||G.done?ch:''}</span>`).join('')}</div>
+  <div class="lives" aria-label="${G.lives}/6">${[0,1,2,3,4,5].map(i=>`<i class="${i<G.lives?'on':''}"></i>`).join('')}</div>
+  ${G.done?`<div class="won" style="margin-top:14px"><b class="num" style="font-size:20px;color:${G.won?'var(--green)':'var(--red)'}">${G.won?'ถูกต้อง!':'เฉลย'}</b><div class="big num" style="color:var(--ink);margin:4px 0">${esc(w)}</div>
+  <div class="acts"><button class="btn ghost" data-act="say" data-t="${esc(w)}">ฟังเสียง</button><button class="btn" data-act="gnext">คำถัดไป</button></div></div>`
+  :`<div class="kb" style="margin-top:16px">${'abcdefghijklmnopqrstuvwxyz'.split('').map(l=>`<button data-act="gk" data-l="${l}" class="${G.got.has(l)?(w.includes(l)?'hit':'miss'):''}" ${G.got.has(l)?'disabled':''} aria-label="${l}">${l}</button>`).join('')}</div>
+  <div class="acts"><button class="btn ghost" data-act="ghint" ${G.lives<=1?'disabled':''}>ใบ้ 1 ตัว (−1 ชีวิต)</button><button class="btn ghost" data-act="gskip">ข้ามคำนี้</button></div>`}</section>`;
+}
+
+/* English fables reader */
+const SR={read:ls.get('s-rd')!=='0',mean:ls.get('s-mn')!=='0',id:null};
+const artOf = k => ''+(LEI.art[k]||'')+'';
+function vStories(){
+  return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="free" aria-label="กลับ">${ic('l')}</button><h1>อ่านนิทานภาษาอังกฤษ</h1></div></header>
+  <section class="card">${LEI.stories.map(x=>`<button class="row" data-act="story" data-id="${x.id}"><span class="thumb">${artOf(x.art)}</span><span class="t"><b>${esc(x.en)}</b><small>${esc(x.th)}</small></span>${ic('r')}</button>`).join('')}</section>
+  <p class="note" style="margin:0 18px">แตะคำเพื่อฟังเสียง</p>`;
+}
+function vStory(){
+  const x=LEI.stories.find(s=>s.id===SR.id)||LEI.stories[0];
+  const toks=x.text.split(/\s+/).map(t=>{ const k=t.toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g,''); const g=LEI.gloss[k]||['',''];
+    return `<button class="wd" data-act="say" data-t="${esc(k)}"><span class="rd">${esc(g[0])||'&nbsp;'}</span><span class="en">${esc(t)}</span><span class="mn">${esc(g[1])||'&nbsp;'}</span></button>`; }).join('');
+  return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="stories" aria-label="กลับ">${ic('l')}</button><h1>${esc(x.en)}</h1></div></header>
+  <section class="card"><div class="art">${artOf(x.art)}</div><p class="note" style="text-align:center">${esc(x.th)}</p>
+  <div class="chips" style="padding:0;margin-top:6px"><button class="chip ${SR.read?'on':''}" data-act="sread">คำอ่าน</button><button class="chip ${SR.mean?'on':''}" data-act="smean">คำแปล</button><button class="chip" data-act="say" data-t="${esc(x.text)}">ฟังทั้งเรื่อง</button><button class="chip" data-act="shush">หยุดเสียง</button></div></section>
+  <section class="card"><div class="ruby ${SR.read?'':'no-rd'} ${SR.mean?'':'no-mn'}">${toks}</div></section>
+  <section class="card moral"><h3>นิทานเรื่องนี้สอนให้รู้ว่า</h3><p style="margin:0">${esc(x.moral)}</p></section>`;
 }
 
 /* members */
@@ -1316,6 +1408,16 @@ const ACT={
   go:d=>{ view=d.v; if(view==='money'&&d.sub) msub=d.sub; closeSheet(); try{ history.pushState({v:view},''); }catch(e){} render(); scrollTo(0,0); },
   back:()=>{ ACT.go({v:'home'}); },
   close:closeSheet,
+  gk:d=>gGuess(d.l),
+  gnext:()=>{ newWord(); render(); },
+  gskip:()=>{ G.streak=0; newWord(); render(); },
+  ghint:()=>{ if(G.done||G.lives<=1) return; const m=[...new Set(G.w.w)].filter(c=>!G.got.has(c)); if(!m.length) return; G.got.add(m[Math.floor(Math.random()*m.length)]); G.lives--; gCheck(); render(); },
+  gcat:d=>{ G.cat=d.v; newWord(); render(); },
+  say:d=>say(d.t),
+  shush:()=>{ try{ speechSynthesis.cancel(); }catch(e){} },
+  story:d=>{ SR.id=d.id; ACT.go({v:'story'}); },
+  sread:()=>{ SR.read=!SR.read; ls.set('s-rd',SR.read?'1':'0'); render(); },
+  smean:()=>{ SR.mean=!SR.mean; ls.set('s-mn',SR.mean?'1':'0'); render(); },
   lang:()=>sheet('ภาษา',`<div style="display:grid;gap:10px;margin-top:8px">${[['th','ไทย'],['en','English'],['zh','中文']].map(([v,l])=>`<button class="btn ${LANG===v?'':'ghost'} full" data-act="setLang" data-v="${v}">${l}</button>`).join('')}</div>`),
   setLang:d=>{ LANG=d.v; ls.set('lang',d.v); document.documentElement.lang=d.v; closeSheet(); render(); },
   vclose:()=>$('#viewer').classList.remove('on'),
@@ -1355,6 +1457,7 @@ const ACT={
 };
 document.addEventListener('click',e=>{ const el=e.target.closest('[data-act]'); if(!el) return; const f=ACT[el.dataset.act]; if(!f) return; e.preventDefault(); f(el.dataset,el); });
 $('#msgSend').addEventListener('click',sendMsg);
+document.addEventListener('keydown',e=>{ if(view==='game'&&!$('#sheet').classList.contains('on')&&/^[a-z]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey) gGuess(e.key.toLowerCase()); });
 $('#msgIn').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); sendMsg(); } });
 addEventListener('popstate',e=>{ if($('#sheet').classList.contains('on')){ closeSheet(); return; } view=(e.state&&e.state.v)||'home'; render(); });
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; rr(); });

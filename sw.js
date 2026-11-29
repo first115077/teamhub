@@ -1,5 +1,5 @@
-const CACHE = 'teamhub-v7';
-const CORE = ['./', './index.html', './install.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'teamhub-v8';
+const CORE = ['./', './index.html', './install.html', './leisure.js', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
