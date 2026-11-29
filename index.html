@@ -857,7 +857,8 @@ function vLogin(){
   <label class="f" for="ap">รหัสผ่าน</label><input id="ap" name="pw" type="password" required minlength="6" autocomplete="${reg?'new-password':'current-password'}">
   <div class="acts"><button class="btn" type="submit">${reg?'สมัครสมาชิก':'เข้าสู่ระบบ'}</button></div></form>
   <div class="acts" style="margin-top:6px"><button class="lnk" data-act="authMode">${reg?'มีบัญชีแล้ว? เข้าสู่ระบบ':'ยังไม่มีบัญชี? สมัครใหม่'}</button>${reg?'':`<button class="lnk" data-act="forgot">ลืมรหัสผ่าน</button>`}</div>
-  <p class="note">สมัครแล้วต้องรอแอดมินอนุมัติและกำหนดทีมก่อนใช้งาน</p></section></div>`;
+  <p class="note">สมัครแล้วต้องรอแอดมินอนุมัติและกำหนดทีมก่อนใช้งาน</p></section>
+  ${standaloneMode()?'':`<section class="card">${deferred?`<button class="btn full" data-act="doInstall">${ic('dl')} ติดตั้งแอป</button>`:`<a class="btn ghost full" href="install.html">${ic('dl')} ติดตั้งแอปลงมือถือ</a>`}</section>`}</div>`;
 }
 function bindLogin(){
   const f=$('#authF'); if(!f) return;
@@ -1308,7 +1309,7 @@ const ACT={
   dayDel:d=>{ delete M.work[d.k]; mSave(); closeSheet(); toast('ล้างแล้ว'); },
   tx:d=>txSheet(d.type,d.id),
   mset:mSettings, backup:backupSheet, install:installSheet, profile:profileSheet,
-  doInstall:()=>{ if(deferred){ deferred.prompt(); deferred=null; closeSheet(); } },
+  doInstall:()=>{ if(deferred){ deferred.prompt(); deferred=null; closeSheet(); rr(); } else location.href='install.html'; },
   copyBk:()=>{ const t=$('#bk'); (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('คัดลอกแล้ว'),()=>{ t.select(); toast('กดค้างเพื่อคัดลอก'); }); },
   dlBk:()=>{ try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(M)],{type:'application/json'})); a.download='teamhub-money-'+todayK()+'.json'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ toast('ดาวน์โหลดไม่ได้ ใช้ปุ่มคัดลอกแทน'); } },
   impBk:()=>{ const v=$('#imp').value.trim(); try{ const d=JSON.parse(v); if(!d.s) throw 0; mLoad(v); mSave(); cyc=curCycle(); closeSheet(); toast('กู้คืนข้อมูลแล้ว'); }catch(e){ toast('ข้อมูลไม่ถูกต้อง'); } },
@@ -1337,7 +1338,8 @@ document.addEventListener('click',e=>{ const el=e.target.closest('[data-act]'); 
 $('#msgSend').addEventListener('click',sendMsg);
 $('#msgIn').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); sendMsg(); } });
 addEventListener('popstate',e=>{ if($('#sheet').classList.contains('on')){ closeSheet(); return; } view=(e.state&&e.state.v)||'home'; render(); });
-addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; });
+addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; rr(); });
+function standaloneMode(){ return matchMedia('(display-mode: standalone)').matches||navigator.standalone; }
 try{ history.replaceState({v:'home'},''); }catch(e){}
 try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 
