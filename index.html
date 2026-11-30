@@ -202,7 +202,7 @@ textarea{min-height:88px;resize:vertical}
 .wd:active,.wd.on{background:var(--soft)}
 .no-rd .rd,.no-mn .mn{display:none}
 .art svg{width:100%;height:auto;display:block;border-radius:16px}
-.thumb{width:96px;flex:none;border-radius:12px;overflow:hidden}.thumb svg{width:100%;height:auto;display:block}
+.thumb{width:112px;flex:none;border-radius:12px;overflow:hidden}.thumb svg{width:100%;height:auto;display:block}
 .moral{background:color-mix(in srgb,var(--amber) 14%,var(--card));border-color:color-mix(in srgb,var(--amber) 35%,transparent)}
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:8px}
 .pics:empty{display:none}
@@ -420,6 +420,47 @@ table.lt tr.z th{color:var(--mute);font-weight:500}
 table.lt .sum{background:color-mix(in srgb,var(--n2) 10%,transparent)}
 table.lt tfoot th,table.lt tfoot td{border-bottom:0;border-top:2px solid color-mix(in srgb,var(--n2) 55%,transparent);font-weight:700}
 table.lt tfoot td b{color:var(--n3)}
+
+.spbox{text-align:center}
+.spg{position:relative;width:min(280px,82vw);margin:4px auto 0}
+.spg svg{width:100%;display:block;overflow:visible}
+.spt,.spv{fill:none;stroke-width:14;stroke-linecap:round}
+.spt{stroke:color-mix(in srgb,var(--n2) 16%,transparent)}
+.spv{filter:drop-shadow(0 0 8px rgba(168,85,247,.85));transition:stroke-dasharray .25s ease-out}
+.spk{fill:var(--mute);font:600 10.5px "Chakra Petch",Prompt,sans-serif;text-anchor:middle}
+.spn{position:absolute;left:0;right:0;top:34%;display:flex;flex-direction:column;align-items:center;line-height:1}
+.spn b{font:700 46px "Chakra Petch",Prompt,sans-serif;background:linear-gradient(90deg,var(--n1),var(--n2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.spn small{color:var(--mute);margin-top:4px;font-size:13px}
+.spn span{margin-top:10px;font-size:12.5px;color:var(--blue);min-height:1em}
+.spr{margin:-6px 0 12px;font-weight:600;min-height:1.3em;color:var(--ink)}
+.spcs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.spc{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.spc small{font-size:11px;color:var(--mute)}.spc b{font:700 19px "Chakra Petch",Prompt,sans-serif}.spc i{font-style:normal;font-size:10.5px;color:var(--mute)}
+.spc.dn b{color:var(--n1)}.spc.up b{color:var(--n2)}
+.btn.spgo{padding:14px 30px;font-size:16px;border-radius:999px}
+
+.c-pink{background:linear-gradient(135deg,#f472b6,#db2777)}
+.rg-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.rg-n{font:600 13px "Chakra Petch",Prompt,sans-serif;color:var(--mute);white-space:nowrap}
+.rg-bar{flex:1;height:6px;border-radius:6px;background:var(--soft);overflow:hidden}.rg-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--n1),var(--n2),var(--n3));transition:width .4s}
+.rg-q{position:relative;border-radius:18px;padding:18px 18px 18px 64px;background:linear-gradient(135deg,color-mix(in srgb,var(--n2) 22%,var(--card)),color-mix(in srgb,var(--n1) 14%,var(--card)));border:1px solid color-mix(in srgb,var(--n2) 40%,transparent);min-height:84px;display:flex;align-items:center}
+.rg-q p{margin:0;font-size:17px;font-weight:600;line-height:1.5}
+.rg-qi{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:700 24px "Chakra Petch",sans-serif;color:#fff;background:linear-gradient(135deg,#ec4899,#a855f7);box-shadow:0 0 18px -2px rgba(236,72,153,.8);animation:rgq 2.4s ease-in-out infinite}
+@keyframes rgq{50%{transform:translateY(-50%) rotate(-8deg) scale(1.06)}}
+.rg-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.rg-o{position:relative;aspect-ratio:1/0.86;border-radius:20px;border:2px solid var(--line);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--n1) 12%,var(--card)),var(--card) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:transform .15s,border-color .2s,opacity .25s,box-shadow .2s;padding:10px;color:var(--ink);font:inherit}
+.rg-o svg{width:58%;max-width:110px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));transition:transform .2s}
+.rg-o:active:not(:disabled){transform:scale(.96)}.rg-o:hover:not(:disabled) svg{transform:scale(1.06) rotate(-3deg)}
+.rg-o span{font-weight:600;font-size:14px}
+.rg-o.ok{border-color:var(--green);box-shadow:0 0 22px -4px var(--green);animation:rgPop .45s}
+.rg-o.bad{border-color:var(--red);box-shadow:0 0 18px -6px var(--red);animation:rgShake .4s}
+.rg-o.dim{opacity:.4}.rg-o.gone{opacity:.12;filter:grayscale(1)}
+@keyframes rgPop{40%{transform:scale(1.06)}}@keyframes rgShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.rg-res{margin-top:14px;text-align:center;font-size:15px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.rg-res b{font:700 18px "Chakra Petch",Prompt,sans-serif}.rg-res.ok b{color:var(--green)}.rg-res.bad b{color:var(--red)}
+.rg-en{font-weight:700;color:var(--blue)}.rg-res .ib.sm{width:34px;height:34px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.rg-end{text-align:center}.rg-end .num{font-size:40px;display:block;margin-top:4px}.rg-end p{margin:6px 0}
+.rg-stars{font-size:44px;letter-spacing:6px}.rg-stars span{color:var(--line)}.rg-stars span.on{color:#fbbf24;text-shadow:0 0 18px rgba(251,191,36,.8)}
+.rg-new{color:var(--n3);font-weight:700}
 @media (prefers-reduced-motion:reduce){.hero::before,h1.xd span,.sp-name span,.login .logo.gl{animation:none}}
 
 </style>
@@ -443,6 +484,9 @@ table.lt tfoot td b{color:var(--n3)}
 <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 18a9 9 0 1 1 15 0M12 13.5l4-4.5"/><circle cx="12" cy="14" r="1.6"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.8.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
 <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
@@ -921,6 +965,51 @@ const D = {
 'สมุดส่วนตัว':['My diary','个人记录'],
 'ใบลาที่อนุมัติ':['Approved leave','已批准请假'],
 'ตารางวันลา':['Leave table','请假表'],
+'เร็วมาก':['Very fast','非常快'],
+'เร็ว · ดู 4K / เล่นเกมได้':['Fast · 4K and gaming','快 · 可看 4K/玩游戏'],
+'ดี · ดูวิดีโอ HD ได้':['Good · HD video','良好 · 可看高清视频'],
+'พอใช้ · ดูวิดีโอ SD ได้':['Fair · SD video','一般 · 可看标清视频'],
+'ช้า · พอแชท/ข้อความ':['Slow · OK for chat','较慢 · 可聊天'],
+'ทดสอบไม่สำเร็จ ลองใหม่อีกครั้ง หรือตรวจสอบสัญญาณเน็ต':['Test failed. Try again or check your signal.','测试失败，请重试或检查信号。'],
+'ไม่ได้เชื่อมต่ออินเทอร์เน็ต':['No internet connection','未连接网络'],
+'ทดสอบกับเซิร์ฟเวอร์ Cloudflare ที่ใกล้ที่สุด ผลจริงขึ้นกับสัญญาณและช่วงเวลา':['Tested against the nearest Cloudflare server. Results vary with signal and time of day.','使用最近的 Cloudflare 服务器测试，结果随信号和时段变化。'],
+'ล้างประวัติ':['Clear history','清除记录'],
+'ยังไม่มีผลทดสอบ':['No results yet','暂无测试结果'],
+'ประวัติการทดสอบ':['Test history','测试记录'],
+'เครื่องเปิดโหมดประหยัดอินเทอร์เน็ตอยู่':['Data Saver is on for this device','此设备已开启省流量模式'],
+'สัญญาณ':['Signal','信号'],
+'สาย LAN':['Ethernet','有线网络'],
+'เน็ตมือถือ':['Mobile data','移动数据'],
+'ใช้เน็ตประมาณ 50–150 MB':['Uses about 50–150 MB','约消耗 50–150 MB'],
+'ใช้เน็ตประมาณ 10–25 MB':['Uses about 10–25 MB','约消耗 10–25 MB'],
+'ใช้เน็ตไป':['Data used','已用流量'],
+'กำลังทดสอบอัปโหลด':['Testing upload','正在测上传'],
+'กำลังทดสอบดาวน์โหลด':['Testing download','正在测下载'],
+'กำลังวัด Ping':['Measuring ping','正在测延迟'],
+'ทดสอบอีกครั้ง':['Test again','再测一次'],
+'เริ่มทดสอบ':['Start test','开始测试'],
+'อัปโหลด':['Upload','上传'],
+'ดาวน์โหลด':['Download','下载'],
+'ละเอียด':['Full','完整'],
+'ประหยัดเน็ต':['Data saver','省流量'],
+'ทดสอบความเร็วเน็ต':['Internet speed test','网速测试'],
+'เทสเน็ต':['Speed test','测网速'],
+'หยุดทดสอบ':['Stop test','停止测试'],
+'โหลดเกมไม่ได้ ลองใหม่อีกครั้ง':['Could not load the game. Try again.','无法加载游戏，请重试。'],
+'ตอบถูกได้ 10 คะแนน · ถูกติดกันได้โบนัสเพิ่ม · ไม่ใช้ตัวช่วยได้อีก 5':['10 points per correct answer · streak bonus · +5 without a hint','答对得 10 分 · 连对有奖励 · 不用提示再加 5 分'],
+'ทำสถิติใหม่!':['New record!','新纪录！'],
+'ไม่เป็นไร ลองใหม่อีกครั้ง':['No worries, try again','没关系，再试一次'],
+'ดีแล้ว ลองอีกรอบนะ':['Nice, try another round','不错，再来一轮'],
+'เก่งมาก!':['Great job!','很棒！'],
+'สุดยอด! เซียนปริศนา':['Amazing! Riddle master','太棒了！猜谜高手'],
+'เล่นอีกรอบ':['Play again','再玩一次'],
+'ตัดตัวเลือก (เหลือ':['50/50 (left','去掉两个（剩'],
+'ดูผล':['See result','查看结果'],
+'เฉลย:':['Answer:','答案：'],
+'ยังไม่ใช่':['Not quite','不对哦'],
+'อะไรเอ่ย? อ่านปริศนาแล้วเลือกภาพที่ถูก มีคำศัพท์อังกฤษให้ด้วย':['Read the riddle and pick the right picture, with English words','读谜语选出正确的图片，附英文单词'],
+'เกมทายปริศนา':['Riddle game','猜谜游戏'],
+'ทายปริศนา':['Riddles','猜谜'],
 'รวม':['Total','合计'],
 'แชท':['Chat','聊天'],
 'โดย':['by','由'],
@@ -1414,7 +1503,7 @@ function render(){
   if(view==='money'&&!PIN.ok) view='home';
   if(!isTeam()&&!PERSONAL_VIEWS.includes(view)) view='home';
   const qv=$('#qIn')?$('#qIn').value:'',qf=document.activeElement&&document.activeElement.id==='qIn';
-  const V={exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
+  const V={exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,speed:vSpeed,riddle:vRiddle,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
   main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view);
@@ -1483,7 +1572,7 @@ function vHome(){
   const teamApps=[['go','tasks','ส่งงาน/มอบหมาย','clip','c-indigo',myOpen()],['go','ot','ขอ OT','clock','c-amber',0],['go','leave','ยื่นลา','plane','c-violet',0],['go','chat','แชท','chat','c-blue',unread()],['go','team','ตารางกะ','cal','c-teal',swW],['go','posts','ประกาศ','mega','c-red',0]];
   if(isLead()) teamApps.push(['go','approve','อนุมัติ','check','c-green',pa]);
   if(isAdmin()) teamApps.push(['go','members','สมาชิก','users','c-slate',pendU]);
-  const learn=[['go','game','เกมทายคำ','spark','c-indigo',0],['go','exam','ข้อสอบอังกฤษ','check','c-amber',0],['go','stories','นิทาน','clip','c-green',0],['go','free','คำศัพท์วันนี้','globe','c-blue',0]];
+  const learn=[['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','speed','เทสเน็ต','gauge','c-teal',0],['go','game','เกมทายคำ','spark','c-indigo',0],['go','exam','ข้อสอบอังกฤษ','check','c-amber',0],['go','stories','นิทาน','clip','c-green',0],['go','free','คำศัพท์วันนี้','globe','c-blue',0]];
   const p=team?posts()[0]:null, mine=T.tasks.filter(t=>t.assignee===me.uid&&t.status!=='done').sort((a,b)=>String(a.due).localeCompare(String(b.due)));
   return `<header class="hero"><div class="toprow"><span class="av">${initial(me.name)}</span><div class="who"><small>สวัสดีครับ</small><b>${esc(me.name)}</b><span class="tag"><i></i>${team?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div>
   <button class="ib" data-act="lang" aria-label="ภาษา" style="font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button>${team?`<button class="ib" data-act="go" data-v="${isLead()?'approve':'tasks'}" aria-label="การแจ้งเตือน">${ic('bell')}${(isLead()?pa:myOpen())?`<span class="dot">${isLead()?pa:myOpen()}</span>`:''}</button>`:''}</div></header>
@@ -1644,6 +1733,76 @@ function reqView(col,title,btn,newAct){
    +(hist.length?`<section class="card"><h2>ประวัติทีม</h2>${hist.slice(0,30).map(x=>reqRow(x,col,false)).join('')}</section>`:'');
 }
 const vLeave = () => reqView('leaves','ลางาน','ยื่นลา','leaveNew').replace('<section class="card">',`<button class="card lt-link" data-act="go" data-v="leavetab">${ic('cal')}<span><b>ตารางวันลา</b><small>ดูจำนวนวันลาแยกเดือนและประเภท</small></span>${ic('r')}</button><section class="card">`);
+
+/* ===== speed test (Cloudflare edge) ===== */
+const SPD_DN='https://speed.cloudflare.com/__down',SPD_UP='https://speed.cloudflare.com/__up';
+const SP={run:false,phase:'',ping:null,jit:null,dn:null,up:null,used:0,err:'',mode:'quick',ctl:null};
+const spHist=()=>{ try{ return JSON.parse(localStorage.getItem('speedHist')||'[]'); }catch(e){ return []; } };
+const spNet=()=>{ const c=navigator.connection||{}; const t=c.type==='cellular'?'เน็ตมือถือ':c.type==='wifi'?'Wi-Fi':c.type==='ethernet'?'สาย LAN':''; return {t,eff:c.effectiveType?String(c.effectiveType).toUpperCase():'',save:!!c.saveData}; };
+const spFmt=v=>v==null?'–':v>=100?v.toFixed(0):v>=10?v.toFixed(1):v.toFixed(2);
+const spPos=v=>{ const st=[0,1,5,10,25,50,100,250,500,1000]; if(!(v>0)) return 0; if(v>=1000) return 1; let i=st.findIndex(x=>x>v)-1; return (i+(v-st[i])/(st[i+1]-st[i]))/(st.length-1); };
+const spRate=v=>v==null?'':v<3?'ช้า · พอแชท/ข้อความ':v<10?'พอใช้ · ดูวิดีโอ SD ได้':v<25?'ดี · ดูวิดีโอ HD ได้':v<100?'เร็ว · ดู 4K / เล่นเกมได้':'เร็วมาก';
+function spGauge(){ const A=270,R=88,C=2*Math.PI*R*A/360;
+  return `<div class="spg"><svg viewBox="0 0 220 200" aria-hidden="true"><defs><linearGradient id="spgr" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#a855f7"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+  <circle cx="110" cy="110" r="${R}" class="spt" stroke-dasharray="${C} 999" transform="rotate(135 110 110)"/>
+  <circle cx="110" cy="110" r="${R}" class="spv" id="spArc" style="opacity:${!SP.run&&SP.dn>0?1:0}" stroke="url(#spgr)" stroke-dasharray="${SP.run?0:(spPos(SP.dn)*C).toFixed(1)} 999" data-c="${C}" transform="rotate(135 110 110)"/>
+  ${[0,5,25,100,500].map(v=>{ const a=(135+spPos(v)*A)*Math.PI/180,x=110+(R-22)*Math.cos(a),y=110+(R-22)*Math.sin(a); return `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" class="spk">${v}</text>`; }).join('')}</svg>
+  <div class="spn"><b id="spNum">${SP.run?'0':spFmt(SP.dn)}</b><small>Mbps</small><span id="spPh">${SP.run?SP.phase:SP.dn!=null?'ดาวน์โหลด':''}</span></div></div>`; }
+function spSet(v,ph){ const n=document.getElementById('spNum'),a=document.getElementById('spArc'),p=document.getElementById('spPh');
+  if(n) n.textContent=spFmt(v); if(a){ a.setAttribute('stroke-dasharray',(spPos(v)*a.dataset.c).toFixed(1)+' 999'); a.style.opacity=v>0?1:0; } if(p&&ph) p.textContent=tr(ph); }
+function spCards(){ const c=(k,l,v,u)=>`<div class="spc ${k}"><small>${l}</small><b id="sp_${k}">${v}</b><i>${u}</i></div>`;
+  return `<div class="spcs">${c('dn','ดาวน์โหลด',spFmt(SP.dn),'Mbps')}${c('up','อัปโหลด',spFmt(SP.up),'Mbps')}${c('ping','Ping',SP.ping==null?'–':Math.round(SP.ping),'ms')}${c('jit','Jitter',SP.jit==null?'–':Math.round(SP.jit),'ms')}</div>`; }
+function vSpeed(){
+  const n=spNet(),h=spHist();
+  const info=[n.t,n.eff&&('สัญญาณ '+n.eff)].filter(Boolean).join(' · ');
+  return head('ทดสอบความเร็วเน็ต',`<div class="chips" style="margin-top:12px"><button class="chip ${SP.mode==='quick'?'on':''}" data-act="spMode" data-m="quick" ${SP.run?'disabled':''}>ประหยัดเน็ต</button><button class="chip ${SP.mode==='full'?'on':''}" data-act="spMode" data-m="full" ${SP.run?'disabled':''}>ละเอียด</button></div>`)
+  +`<section class="card spbox">${spGauge()}
+    <p class="spr" id="spRate">${SP.run?'':escR(tr(spRate(SP.dn)))}</p>
+    ${spCards()}
+    <div class="acts" style="justify-content:center;margin-top:14px">${SP.run?`<button class="btn ghost" data-act="spStop">${ic('x')} หยุดทดสอบ</button>`:`<button class="btn spgo" data-act="spGo">${ic('play')} ${SP.dn==null?'เริ่มทดสอบ':'ทดสอบอีกครั้ง'}</button>`}</div>
+    ${SP.err?`<p class="note" style="color:var(--red);text-align:center">${escR(SP.err)}</p>`:''}
+    <p class="note" style="text-align:center">${info?escR(info)+' · ':''}<span id="spUsedW" ${SP.used?'':'hidden'}>ใช้เน็ตไป <span id="spUsed">${(SP.used/1e6).toFixed(1)}</span> MB · </span>${SP.mode==='quick'?'ใช้เน็ตประมาณ 10–25 MB':'ใช้เน็ตประมาณ 50–150 MB'}</p>
+    ${n.save?'<p class="note" style="text-align:center">เครื่องเปิดโหมดประหยัดอินเทอร์เน็ตอยู่</p>':''}</section>
+  <section class="card"><h2>ประวัติการทดสอบ</h2>${h.length?h.map(r=>`<div class="row"><span class="bub">${ic('gauge')}</span><span class="t"><b>↓ ${spFmt(r.dn)} · ↑ ${spFmt(r.up)} Mbps</b><small>${new Date(r.at).toLocaleString(LANG==='zh'?'zh-CN':LANG==='en'?'en-GB':'th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · Ping ${Math.round(r.ping)} ms${r.net?' · '+escR(r.net):''}</small></span></div>`).join('')+'<div class="acts"><button class="btn ghost sm" data-act="arm" data-go="spClear">ล้างประวัติ</button></div>':'<div class="empty">ยังไม่มีผลทดสอบ</div>'}
+  <p class="note">ทดสอบกับเซิร์ฟเวอร์ Cloudflare ที่ใกล้ที่สุด ผลจริงขึ้นกับสัญญาณและช่วงเวลา</p></section>`;
+}
+function spUsed(){ const w=document.getElementById('spUsedW'),u=document.getElementById('spUsed'); if(w) w.hidden=false; if(u) u.textContent=(SP.used/1e6).toFixed(1); }
+async function spPing(sig){ const t=[];
+  for(let i=0;i<11&&!sig.aborted;i++){ const a=performance.now(); const r=await fetch(SPD_DN+'?bytes=0&r='+Math.random(),{cache:'no-store',signal:sig}); await r.arrayBuffer(); const d=performance.now()-a; if(i) t.push(d); }
+  if(!t.length) throw new Error('ping');
+  const s=t.slice().sort((a,b)=>a-b),med=s[Math.floor(s.length/2)],jit=t.slice(1).reduce((x,v,i)=>x+Math.abs(v-t[i]),0)/Math.max(1,t.length-1);
+  return {ping:med,jit}; }
+function spMeter(ph,set){ let tot=0,base=0,t0=performance.now(),w0=null; const win=[];
+  const tick=()=>{ const now=performance.now(); win.push([now,tot]); while(win.length>2&&now-win[0][0]>1500) win.shift();
+    const [ta,ba]=win[0],v=now-ta>150?(tot-ba)*8/((now-ta)/1000)/1e6:0; set(v); };
+  return {add:n=>{ tot+=n; SP.used+=n; }, tot:()=>tot, iv:setInterval(()=>{ tick(); spUsed(); },200), warm:()=>{ base=tot; w0=performance.now(); }, final:()=>{ const s=w0||t0,b=w0?base:0,dt=(performance.now()-s)/1000; return dt>0.3?(tot-b)*8/dt/1e6:0; } }; }
+async function spDown(sig,cfg){ const m=spMeter('ดาวน์โหลด',v=>spSet(v,'กำลังทดสอบดาวน์โหลด')); const end=performance.now()+cfg.dur; let stop=false;
+  setTimeout(()=>m.warm(),cfg.warm);
+  const lane=async()=>{ while(!stop&&!sig.aborted&&performance.now()<end&&m.tot()<cfg.cap){
+      const r=await fetch(`${SPD_DN}?bytes=${cfg.chunk}&r=${Math.random()}`,{cache:'no-store',signal:sig}); const rd=r.body.getReader();
+      while(true){ const {done,value}=await rd.read(); if(done) break; m.add(value.length); if(performance.now()>=end||m.tot()>=cfg.cap||sig.aborted){ stop=true; try{ await rd.cancel(); }catch(e){} break; } } } };
+  try{ await Promise.all(Array.from({length:cfg.lanes},lane)); } finally{ clearInterval(m.iv); }
+  return m.final(); }
+async function spPost(blob,sig,onp){ try{ const r=await fetch(SPD_UP+'?r='+Math.random(),{method:'POST',body:blob,cache:'no-store',signal:sig}); await r.arrayBuffer(); onp(blob.size); }catch(e){ if(!sig.aborted) throw e; } }
+async function spUp(sig,cfg){ const m=spMeter('อัปโหลด',v=>spSet(v,'กำลังทดสอบอัปโหลด')); const end=performance.now()+cfg.udur,blob=new Blob([new Uint8Array(cfg.uchunk)]);
+  setTimeout(()=>m.warm(),cfg.warm); const ac=new AbortController(),stopAll=()=>ac.abort(); sig.addEventListener('abort',stopAll,{once:true});
+  const tm=setTimeout(stopAll,cfg.udur+1500);
+  const lane=async()=>{ while(!ac.signal.aborted&&performance.now()<end&&m.tot()<cfg.ucap) await spPost(blob,ac.signal,n=>m.add(n)); };
+  try{ await Promise.all(Array.from({length:cfg.ulanes},lane)); } finally{ clearInterval(m.iv); clearTimeout(tm); }
+  return m.final(); }
+async function spGo(){
+  if(SP.run) return; if(!navigator.onLine){ toast('ไม่ได้เชื่อมต่ออินเทอร์เน็ต','err'); return; }
+  const cfg=SP.mode==='quick'?{dur:5000,warm:1200,cap:12e6,chunk:4e6,lanes:3,udur:4000,ucap:5e6,uchunk:5e5,ulanes:2}:{dur:10000,warm:2000,cap:100e6,chunk:25e6,lanes:4,udur:8000,ucap:40e6,uchunk:2e6,ulanes:3};
+  Object.assign(SP,{run:true,phase:'กำลังวัด Ping',ping:null,jit:null,dn:null,up:null,used:0,err:'',ctl:new AbortController()}); render();
+  const sig=SP.ctl.signal,set=(k,v)=>{ const e=document.getElementById('sp_'+k); if(e) e.textContent=v; };
+  try{
+    const p=await spPing(sig); SP.ping=p.ping; SP.jit=p.jit; set('ping',Math.round(p.ping)); set('jit',Math.round(p.jit));
+    SP.phase='กำลังทดสอบดาวน์โหลด'; SP.dn=await spDown(sig,cfg); set('dn',spFmt(SP.dn));
+    if(!sig.aborted){ SP.phase='กำลังทดสอบอัปโหลด'; spSet(0,SP.phase); SP.up=await spUp(sig,cfg); set('up',spFmt(SP.up)); }
+    if(!sig.aborted){ const n=spNet(); const h=spHist(); h.unshift({at:Date.now(),dn:SP.dn,up:SP.up,ping:SP.ping,net:[n.t,n.eff].filter(Boolean).join(' ')}); try{ localStorage.setItem('speedHist',JSON.stringify(h.slice(0,10))); }catch(e){} }
+  }catch(e){ if(!sig.aborted) SP.err=tr('ทดสอบไม่สำเร็จ ลองใหม่อีกครั้ง หรือตรวจสอบสัญญาณเน็ต'); }
+  SP.run=false; SP.ctl=null; if(view==='speed'){ render(); spSet(SP.dn||0,'ดาวน์โหลด'); }
+}
 /* leave table */
 const LT={y:new Date().getFullYear(),src:''};
 function ovDays(from,to,a,b){ const s=from>a?from:a,e=to<b?to:b; return e<s?0:Math.round((parse(e)-parse(s))/864e5)+1; }
@@ -1746,6 +1905,7 @@ function vFree(){
   return `<header class="hero sm"><div class="toprow"><h1>ยามว่าง</h1></div></header>
   ${dwCard()}
   <section class="card">
+  <button class="row" data-act="go" data-v="riddle"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-pink">${ic('bulb')}</span></span><span class="t"><b>เกมทายปริศนา</b><small>อะไรเอ่ย? อ่านปริศนาแล้วเลือกภาพที่ถูก มีคำศัพท์อังกฤษให้ด้วย</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="game"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-indigo">${ic('spark')}</span></span><span class="t"><b>เกมทายคำศัพท์</b><small>ทายคำภาษาอังกฤษจากคำแปลไทย กว่า 300 คำ</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="exam"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-amber">${ic('check')}</span></span><span class="t"><b>ข้อสอบภาษาอังกฤษ</b><small>TOEIC · IELTS · ทั่วไป อย่างละ 3 ระดับ มีเฉลยภาษาไทย</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="stories"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-green">${ic('clip')}</span></span><span class="t"><b>อ่านนิทานภาษาอังกฤษ</b><small>นิทานอีสป มีคำอ่านและคำแปลทุกคำ แตะคำเพื่อฟังเสียง</small></span>${ic('r')}</button></section>
@@ -1784,6 +1944,34 @@ function vGame(){
   <div class="acts"><button class="btn ghost" data-act="ghint" ${G.lives<=1?'disabled':''}>ใบ้ (−1 ชีวิต)</button><button class="btn ghost" data-act="gskip">ข้ามคำนี้</button></div>`}</section>${board()}`;
 }
 
+
+/* riddle game ("อะไรเอ่ย") */
+const RG={q:[],i:0,pick:null,score:0,streak:0,ok:0,hints:3,hid:[],best:+(ls.get('rg-best')||0),done:false,loading:false};
+const rgIcon=n=>`<svg viewBox="0 0 32 32" aria-hidden="true">${(window.RID&&RID.icons[n])||''}</svg>`;
+function rgNew(){ const it=RID.items.slice(); for(let i=it.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [it[i],it[j]]=[it[j],it[i]]; }
+  RG.q=it.slice(0,10).map(x=>{ const o=RID.items.filter(y=>y.i!==x.i).sort(()=>Math.random()-.5).slice(0,3).concat([x]).sort(()=>Math.random()-.5); return {x,o}; });
+  Object.assign(RG,{i:0,pick:null,score:0,streak:0,ok:0,hints:3,hid:[],done:false}); }
+function vRiddle(){
+  const hd=`<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="free" aria-label="กลับ">${ic('l')}</button><h1>ทายปริศนา</h1></div></header>`;
+  if(!window.RID){ if(!RG.loading){ RG.loading=true; loadScript('riddles.js').then(()=>{ RG.loading=false; if(view==='riddle') render(); }).catch(()=>{ RG.loading=false; toast('โหลดเกมไม่ได้ ลองใหม่อีกครั้ง','err'); }); } return hd+`<section class="card">${skel(3)}</section>`; }
+  if(!RG.q.length) rgNew();
+  const st=`<section class="card stats"><div><b>${RG.score}</b><span>คะแนน</span></div><div><b>${RG.streak}</b><span>ถูกติดกัน</span></div><div><b>${RG.best}</b><span>สถิติสูงสุด</span></div></section>`;
+  if(RG.done){ const star=RG.ok>=9?3:RG.ok>=6?2:RG.ok>=3?1:0;
+    return hd+st+`<section class="card rg-end"><div class="rg-stars">${[1,2,3].map(i=>`<span class="${i<=star?'on':''}">★</span>`).join('')}</div>
+    <b class="num">${RG.ok} / 10</b><p>${RG.ok>=9?'สุดยอด! เซียนปริศนา':RG.ok>=6?'เก่งมาก!':RG.ok>=3?'ดีแล้ว ลองอีกรอบนะ':'ไม่เป็นไร ลองใหม่อีกครั้ง'}</p>
+    ${RG.score>=RG.best&&RG.score>0?'<p class="rg-new">ทำสถิติใหม่!</p>':''}<div class="acts" style="justify-content:center"><button class="btn" data-act="rgAgain">${ic('play')} เล่นอีกรอบ</button></div></section>`; }
+  const {x,o}=RG.q[RG.i],ans=RG.pick!=null,th=LANG==='th';
+  return hd+st+`<section class="card rg">
+    <div class="rg-top"><span class="rg-n">ข้อ ${RG.i+1} / 10</span><span class="rg-bar"><i style="width:${(RG.i+(ans?1:0))*10}%"></i></span></div>
+    <div class="rg-q"><span class="rg-qi">?</span><p>${esc(th?x.th:x.en)}</p></div>
+    <div class="rg-opts">${o.map((y,k)=>{ const cls=ans?(y.i===x.i?'ok':k===RG.pick?'bad':'dim'):RG.hid.includes(k)?'gone':'';
+      return `<button class="rg-o ${cls}" data-act="rgPick" data-k="${k}" ${ans||RG.hid.includes(k)?'disabled':''} aria-label="${esc(th?y.ath:y.aen)}">${rgIcon(y.i)}${ans?`<span>${esc(th?y.ath:y.aen)}</span>`:''}</button>`; }).join('')}</div>
+    ${ans?`<div class="rg-res ${o[RG.pick].i===x.i?'ok':'bad'}"><b>${o[RG.pick].i===x.i?'ถูกต้อง!':'ยังไม่ใช่'}</b> เฉลย: ${esc(x.ath)} · <span class="rg-en">${esc(x.aen)}</span>
+      <button class="ib sm" data-act="say" data-t="${esc(x.aen)}" aria-label="ฟังเสียง">${ic('vol')}</button></div>
+      <div class="acts" style="justify-content:center"><button class="btn" data-act="rgNext">${RG.i<9?'ข้อถัดไป':'ดูผล'} ${ic('r')}</button></div>`
+    :`<div class="acts" style="justify-content:center"><button class="btn ghost" data-act="rgHint" ${RG.hints&&!RG.hid.length?'':'disabled'}>${ic('bulb')} ตัดตัวเลือก (เหลือ ${RG.hints})</button></div>`}</section>
+    <p class="note" style="margin:0 18px">ตอบถูกได้ 10 คะแนน · ถูกติดกันได้โบนัสเพิ่ม · ไม่ใช้ตัวช่วยได้อีก 5</p>`;
+}
 /* English fables reader */
 const SR={read:ls.get('s-rd')!=='0',mean:ls.get('s-mn')!=='0',id:null};
 const artOf = k => ''+(LEI.art[k]||'')+'';
@@ -2052,7 +2240,7 @@ document.addEventListener('visibilitychange',()=>{
 
 /* ================= personal vs team ================= */
 const isTeam = () => !!T.me && T.me.role!=='pending';
-const PERSONAL_VIEWS = ['home','leavetab','money','free','game','stories','story','exam','quiz','more'];
+const PERSONAL_VIEWS = ['home','leavetab','speed','riddle','money','free','game','stories','story','exam','quiz','more'];
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function appBtn([a,v,l,i,c,b,sub]){
   return `<button class="app" data-act="${a}" data-v="${esc(v)}" data-k="${esc(v)}" data-type="${esc(v)}"${sub?` data-sub="${sub}"`:''}><span class="ic ${c}">${ic(i)}</span><span class="al">${l}</span>${b?`<span class="dot">${b>99?'99+':b}</span>`:''}</button>`;
@@ -2406,7 +2594,7 @@ function vMore(){
   const me=T.me,pa=pendingAppr().length;
   const items=isTeam()?[['go','team','cal','ตารางกะ/ทีม',0],['go','leave','plane','ลางาน',0],['go','ot','clock','ขออนุมัติ OT',0],['go','posts','mega','ประกาศ',0]]:[];
   if(isLead()) items.push(['go','approve','check','รออนุมัติ',pa],['go','members','users',isAdmin()?'จัดการสมาชิก':'สมาชิกทีม',isAdmin()?T.users.filter(u=>u.role==='pending'&&u.mode!=='personal').length:0]);
-  items.push(['theme','','moon','โหมดกลางคืน',0],['lang','','globe','ภาษา',0],['mset','','gear','ตั้งค่าเงินเดือน & OT',0],['pinChange','','wallet',M.pin?'เปลี่ยน PIN เงินเดือน':'ตั้ง PIN เงินเดือน',0],['backup','','dl','สำรอง/กู้คืนข้อมูลเงิน',0],['install','','dl','ติดตั้งแอปลงมือถือ',0],['profile','','users','แก้ชื่อที่แสดง',0]);
+  items.push(['go','speed','gauge','ทดสอบความเร็วเน็ต',0],['theme','','moon','โหมดกลางคืน',0],['lang','','globe','ภาษา',0],['mset','','gear','ตั้งค่าเงินเดือน & OT',0],['pinChange','','wallet',M.pin?'เปลี่ยน PIN เงินเดือน':'ตั้ง PIN เงินเดือน',0],['backup','','dl','สำรอง/กู้คืนข้อมูลเงิน',0],['install','','dl','ติดตั้งแอปลงมือถือ',0],['profile','','users','แก้ชื่อที่แสดง',0]);
   return `<header class="hero sm"><div class="toprow"><span class="av">${initial(me.name)}</span><div class="who"><b>${esc(me.name)}</b><small>${esc(me.email)}</small><span class="tag"><i></i>${isTeam()?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div></div></header>
   ${demoBanner()}<section class="card">${items.map(([a,v,i,l,b])=>`<button class="row" data-act="${a}" data-v="${v}"><span class="bub">${ic(i)}</span><span class="t"><b>${l}</b></span>${b?`<span class="st rejected">${b}</span>`:''}${a==='theme'?`<span class="sw ${applyTheme()?'on':''}" role="switch" aria-checked="${applyTheme()}"></span>`:ic('r')}</button>`).join('')}</section>
   <section class="card"><button class="row" data-act="logout"><span class="bub out">${ic('out2')}</span><span class="t"><b>${DEMO?'สลับผู้ใช้ (โหมดทดลอง)':'ออกจากระบบ'}</b></span></button></section>`;
@@ -2442,6 +2630,7 @@ $('#sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') closeSheet()
 
 /* actions */
 const ARMED={
+  spClear:()=>{ try{ localStorage.removeItem('speedHist'); }catch(e){} render(); },
   taskDel:d=>{ const imgs=curImgs.slice(); run(Promise.all(imgs.map(i=>api.del('taskImages',i.id))).then(()=>api.del('tasks',d.id))).then(ok=>{ if(ok){ closeSheet(); toast('ลบงานแล้ว'); } }); },
   reqDel:d=>run(api.del(d.col,d.id)).then(ok=>ok&&toast('ยกเลิกคำขอแล้ว')),
   postDel:d=>run(api.del('posts',d.id)),
@@ -2451,6 +2640,15 @@ const ARMED={
   mClear:()=>{ M.work={}; M.tx=[]; delete M.sample; mSave(); toast('ล้างข้อมูลตัวอย่างแล้ว'); }
 };
 const ACT={
+  rgPick:d=>{ if(RG.pick!=null) return; const k=+d.k,{x,o}=RG.q[RG.i]; RG.pick=k;
+    if(o[k].i===x.i){ RG.ok++; RG.streak++; RG.score+=10+Math.min(RG.streak-1,5)*2+(RG.hid.length?0:5); try{ navigator.vibrate&&navigator.vibrate(20); }catch(e){} } else { RG.streak=0; try{ navigator.vibrate&&navigator.vibrate([40,40,40]); }catch(e){} }
+    if(RG.score>RG.best){ RG.best=RG.score; ls.set('rg-best',RG.best); } render(); },
+  rgNext:()=>{ if(RG.i<9){ RG.i++; RG.pick=null; RG.hid=[]; } else RG.done=true; render(); scrollTo(0,0); },
+  rgHint:()=>{ if(!RG.hints||RG.hid.length) return; const {x,o}=RG.q[RG.i]; RG.hid=o.map((y,k)=>y.i===x.i?-1:k).filter(k=>k>=0).sort(()=>Math.random()-.5).slice(0,2); RG.hints--; render(); },
+  rgAgain:()=>{ rgNew(); render(); scrollTo(0,0); },
+  spGo:()=>spGo(),
+  spStop:()=>{ if(SP.ctl) SP.ctl.abort(); },
+  spMode:d=>{ if(!SP.run){ SP.mode=d.m; render(); } },
   ltY:d=>{ LT.y+=+d.d; render(); },
   ltSrc:d=>{ LT.src=d.s; render(); },
   ltUnlock:()=>gate(()=>render()),
