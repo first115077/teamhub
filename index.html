@@ -638,7 +638,8 @@ details.mg2[open]{border-color:color-mix(in srgb,var(--n2) 45%,transparent)}deta
 
 .joinf{display:flex;gap:8px}.joinf input{flex:1;font:700 22px "Chakra Petch",sans-serif;letter-spacing:6px;text-align:center}
 .pgame .pgh{display:flex;gap:14px;align-items:center}.pge{font-size:38px;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:var(--soft);flex:none}
-.pgame small{color:var(--mute)}.pgame.c4 .pge{box-shadow:0 0 18px -6px #ef4444}.pgame.quiz .pge{box-shadow:0 0 18px -6px #facc15}.pgame.draw .pge{box-shadow:0 0 18px -6px #ec4899}
+.pgame small{color:var(--mute)}.pgame .acts{display:grid;grid-template-columns:1fr;gap:8px}.pgame .acts .btn{width:100%;justify-content:center}#joinIn::placeholder{letter-spacing:0;font-size:16px}
+.pg-c4 .pge{box-shadow:0 0 18px -6px #ef4444}.pg-quiz .pge{box-shadow:0 0 18px -6px #facc15}.pg-draw .pge,.pg-solo .pge{box-shadow:0 0 18px -6px #ec4899}
 .rcode{margin-left:auto;font:700 16px "Chakra Petch",sans-serif;letter-spacing:3px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
 .lobby{text-align:center}.bigcode{font:700 52px "Chakra Petch",sans-serif;letter-spacing:12px;margin:6px 0 14px;background:linear-gradient(90deg,var(--n1),var(--n2),var(--n3));-webkit-background-clip:text;background-clip:text;color:transparent}
 .waitdots{display:flex;gap:8px;justify-content:center;margin:18px 0 4px}.waitdots i{width:12px;height:12px;border-radius:50%;background:var(--n2);animation:wd 1.2s infinite}.waitdots i:nth-child(2){animation-delay:.2s}.waitdots i:nth-child(3){animation-delay:.4s}
@@ -3332,9 +3333,9 @@ function vParty(){
   if(deepRoom&&T.me){ const c=deepRoom; deepRoom=''; setTimeout(()=>roomJoin(c),50); }
   return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="free" aria-label="กลับ">${ic('l')}</button><h1>เล่นกับเพื่อน</h1></div></header>
   <section class="card"><h2>มีรหัสห้องจากเพื่อน?</h2><form class="joinf" id="joinF"><input id="joinIn" maxlength="5" placeholder="รหัส 5 ตัว" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase"><button class="btn" type="submit">เข้าห้อง</button></form></section>
-  ${Object.entries(GM).map(([k,g])=>`<section class="card pgame ${k}"><div class="pgh"><span class="pge">${g.e}</span><div><h2 style="margin:0">${g.n}</h2><small>${g.d}</small></div></div>
+  ${Object.entries(GM).map(([k,g])=>`<section class="card pgame pg-${k}"><div class="pgh"><span class="pge">${g.e}</span><div><h2 style="margin:0">${g.n}</h2><small>${g.d}</small></div></div>
   <div class="acts"><button class="btn" data-act="roomNew" data-g="${k}">${ic('users')} สร้างห้องออนไลน์</button>${k==='c4'?`<button class="btn ghost" data-act="go" data-v="c4local">เล่น 2 คนเครื่องเดียว</button>`:''}</div></section>`).join('')}
-  <section class="card pgame draw"><div class="pgh"><span class="pge">✏️</span><div><h2 style="margin:0">วาดตามคำบอก (เล่นคนเดียว)</h2><small>5 รูป จำภาพแล้ววาด ให้คะแนนความเหมือนเต็ม 10</small></div></div><div class="acts"><button class="btn" data-act="go" data-v="draw">เริ่มวาด</button></div></section>
+  <section class="card pgame pg-solo"><div class="pgh"><span class="pge">✏️</span><div><h2 style="margin:0">วาดตามคำบอก (เล่นคนเดียว)</h2><small>5 รูป จำภาพแล้ววาด ให้คะแนนความเหมือนเต็ม 10</small></div></div><div class="acts"><button class="btn" data-act="go" data-v="draw">เริ่มวาด</button></div></section>
   <p class="note" style="margin:0 18px">สร้างห้องแล้วส่งรหัสหรือลิงก์ให้เพื่อน เพื่อนต้องสมัครใช้ Team XD ก่อน (สมัครส่วนตัวก็เล่นได้)</p>`;
 }
 function roomHead(d){
