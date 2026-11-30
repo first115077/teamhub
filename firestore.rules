@@ -230,6 +230,61 @@ service cloud.firestore {
                     && d().uid == request.auth.uid && isImg(d().data, 900000);
     }
 
+    // XP / streak (one doc per user, used for the weekly XP ranking)
+    match /xp/{id} {
+      allow read: if signedIn() && exists(userDoc(request.auth.uid));
+      allow create, update: if signedIn() && exists(userDoc(request.auth.uid)) && id == request.auth.uid && d().uid == request.auth.uid
+                    && d().xp is int && d().xp >= 0 && d().xp <= 100000000
+                    && d().wkxp is int && d().wkxp >= 0 && d().streak is int && d().best is int
+                    && str(d().wk, 12) && str(d().last, 12) && str(d().name, 40) && str(d().team, 40);
+    }
+
+    // Machines (QR repair requests + PM schedule)
+    function machOk() {
+      return str(d().name, 60) && d().name.size() > 0 && str(d().code, 30) && str(d().loc, 60)
+          && d().pm is int && d().pm >= 0 && d().pm <= 365 && str(d().lastPM, 10) && str(d().note, 300)
+          && (!('img' in d()) || d().img == '' || isImg(d().img, 900000));
+    }
+    match /machines/{id} {
+      allow read: if active() && (isAdmin() || myTeam(resource.data.team));
+      allow create: if (isAdmin() || (isLead() && myTeam(d().team))) && machOk() && d().by == request.auth.uid;
+      allow update: if ((isAdmin() || (isLead() && myTeam(resource.data.team))) && d().team == resource.data.team && machOk())
+                    || (active() && myTeam(resource.data.team) && onlyChanges(['lastPM', 'pmBy', 'pmByName'])
+                        && str(d().lastPM, 10) && d().pmBy == request.auth.uid && str(d().pmByName, 40));
+      allow delete: if isAdmin() || (isLead() && myTeam(resource.data.team));
+    }
+
+    // Repair requests: anyone in the team reports; a technician takes the job and closes it
+    match /repairs/{id} {
+      allow read: if active() && (isAdmin() || myTeam(resource.data.team));
+      allow create: if active() && (isAdmin() || myTeam(d().team)) && d().by == request.auth.uid && d().status == 'open'
+                    && str(d().mid, 40) && str(d().mname, 60) && str(d().problem, 500) && d().problem.size() > 0
+                    && d().prio in ['normal', 'urgent'] && str(d().byName, 40) && !('tech' in d())
+                    && (!('img' in d()) || isImg(d().img, 900000));
+      allow update: if active() && (isAdmin() || myTeam(resource.data.team))
+                    && onlyChanges(['status', 'tech', 'techName', 'startedAt', 'doneAt', 'fix', 'parts'])
+                    && ((resource.data.status == 'open' && d().status == 'doing' && d().tech == request.auth.uid && str(d().techName, 40))
+                        || (resource.data.status == 'doing' && d().status == 'done' && (resource.data.tech == request.auth.uid || isLead())
+                            && str(d().fix, 500) && d().fix.size() > 0 && str(d().get('parts', ''), 300))
+                        || (isLead() && d().status in ['open', 'doing', 'done']));
+      allow delete: if isAdmin() || (isLead() && myTeam(resource.data.team))
+                    || (active() && resource.data.by == request.auth.uid && resource.data.status == 'open');
+    }
+
+    // Machine knowledge: parts and repair guides written by the team
+    match /mnotes/{id} {
+      allow read: if active() && (isAdmin() || myTeam(resource.data.team));
+      allow create: if active() && (isAdmin() || myTeam(d().team)) && d().by == request.auth.uid
+                    && d().kind in ['part', 'guide'] && str(d().title, 100) && d().title.size() > 0 && str(d().body, 2000)
+                    && str(d().where, 100) && str(d().mid, 40) && str(d().byName, 40)
+                    && (d().img == '' || isImg(d().img, 900000));
+      allow update: if active() && (isAdmin() || (myTeam(resource.data.team) && (resource.data.by == request.auth.uid || isLead())))
+                    && onlyChanges(['title', 'body', 'where', 'img', 'updatedAt'])
+                    && str(d().title, 100) && d().title.size() > 0 && str(d().body, 2000) && str(d().where, 100)
+                    && (d().img == '' || isImg(d().img, 900000));
+      allow delete: if isAdmin() || (active() && myTeam(resource.data.team) && (resource.data.by == request.auth.uid || isLead()));
+    }
+
     // Personal pay data: owner only (admins cannot see it)
     match /money/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;

@@ -1,4 +1,4 @@
-const CACHE = 'teamhub-v22';
+const CACHE = 'teamhub-v23';
 const CORE = ['./', './index.html', './install.html', './leisure.js', './exams.js', './riddles.js', './chinese.js', './logo-gamer.svg', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

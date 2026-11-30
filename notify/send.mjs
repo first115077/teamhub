@@ -29,6 +29,9 @@ const T = {
   chat: { th: 'ข้อความใหม่', en: 'New message', zh: '新消息' },
   chatN: { th: 'ข้อความใหม่ {n} ข้อความ', en: '{n} new messages', zh: '{n} 条新消息' },
   post: { th: 'ประกาศใหม่', en: 'New announcement', zh: '新公告' },
+  rep: { th: 'แจ้งซ่อมใหม่', en: 'New repair request', zh: '新报修' },
+  repU: { th: '🚨 แจ้งซ่อมด่วน', en: '🚨 Urgent repair', zh: '🚨 紧急报修' },
+  repDone: { th: 'ซ่อมเสร็จแล้ว', en: 'Repair finished', zh: '维修完成' },
   photo: { th: 'รูปภาพ', en: 'Photo', zh: '图片' },
   days: { th: 'วัน', en: 'days', zh: '天' },
   hours: { th: 'ชม.', en: 'h', zh: '小时' },
@@ -68,6 +71,13 @@ for (const [col, req] of [['leaves', 'leaveReq'], ['ots', 'otReq']]) {
       add(x.uid, l => t(k, l), () => L ? `${x.type} ${x.from}` : String(x.date || ''), L ? 'leave' : 'ot', col + x.id);
     }
 }
+
+for (const x of await since('repairs', 'createdAt'))
+  for (const u of active.filter(u => u.team === x.team || u.role === 'admin')) if (u.id !== x.by)
+    add(u.id, l => t(x.prio === 'urgent' ? 'repU' : 'rep', l), () => clip(`${x.mname}: ${x.problem}`), 'repair', 'rep-' + x.id);
+for (const x of await since('repairs', 'doneAt'))
+  if (x.by && x.tech !== x.by)
+    add(x.by, l => t('repDone', l), () => clip(`${x.mname} · ${x.techName || ''}`), 'repair', 'rep-' + x.id);
 
 // chat: one notification per person per room
 const chat = await since('chat', 'createdAt');
