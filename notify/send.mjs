@@ -1,7 +1,9 @@
 // Sends phone notifications for Team XD while the app is closed.
 // Runs every few minutes from GitHub Actions (.github/workflows/notify.yml).
 // Needs the repository secret FIREBASE_SA (Firebase service-account JSON).
-import admin from 'firebase-admin';
+import { initializeApp, cert } from 'firebase-admin/app';
+import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+import { getMessaging } from 'firebase-admin/messaging';
 
 // Problems are reported as GitHub annotations (visible on the run page) without printing any secret content.
 const fail = msg => { console.log('::error title=notify::' + String(msg).replace(/\r?\n/g, ' ')); process.exit(1); };
@@ -13,8 +15,8 @@ try { sa = JSON.parse(SA); } catch (e) { fail(`FIREBASE_SA is not valid JSON (le
 const missing = ['project_id', 'private_key', 'client_email'].filter(k => !sa[k]);
 if (missing.length) fail('FIREBASE_SA is missing: ' + missing.join(', ') + '. Use the file from Project settings > Service accounts > Generate new private key.');
 console.log('project:', sa.project_id);
-try { admin.initializeApp({ credential: admin.credential.cert(sa) }); } catch (e) { fail('Could not read the private key in FIREBASE_SA: ' + (e.code || e.message)); }
-const db = admin.firestore();
+try { initializeApp({ credential: cert(sa) }); } catch (e) { fail('Could not read the private key in FIREBASE_SA: ' + (e.code || e.message)); }
+const db = getFirestore();
 const now = Date.now();
 const MAX_GAP = 60 * 60 * 1000; // after a long pause, only look back one hour
 
@@ -105,7 +107,7 @@ for (const m of out) {
   if (!tk || !Array.isArray(tk.list) || !tk.list.length) continue;
   const lang = ['th', 'en', 'zh'].includes(tk.lang) ? tk.lang : 'th';
   const data = { title: m.title(lang), body: m.body(lang), v: m.v, tag: m.tag };
-  const res = await admin.messaging().sendEach(tk.list.map(token => ({ token, data, webpush: { headers: { Urgency: 'high', TTL: '86400' } } })));
+  const res = await getMessaging().sendEach(tk.list.map(token => ({ token, data, webpush: { headers: { Urgency: 'high', TTL: '86400' } } })));
   const bad = [];
   res.responses.forEach((r, i) => {
     if (r.success) sent++;
@@ -114,8 +116,14 @@ for (const m of out) {
   if (bad.length) {
     dropped += bad.length;
     tk.list = tk.list.filter(x => !bad.includes(x));
-    await db.doc('tokens/' + m.to).update({ list: admin.firestore.FieldValue.arrayRemove(...bad) });
+    await db.doc('tokens/' + m.to).update({ list: FieldValue.arrayRemove(...bad) });
   }
 }
+// tidy up: party-game rooms older than two days
+let removedRooms = 0;
+try {
+  const old = await db.collection('rooms').where('createdAt', '<', now - 2 * 864e5).limit(100).get();
+  for (const d of old.docs) { await d.ref.delete(); removedRooms++; }
+} catch (e) { console.log('::warning title=notify::room cleanup skipped: ' + (e.code || e.message)); }
 await metaRef.set({ last: now, sent, at: new Date(now).toISOString() });
-console.log(`::notice title=notify::events=${out.length} sent=${sent} removedTokens=${dropped}`);
+console.log(`::notice title=notify::events=${out.length} sent=${sent} removedTokens=${dropped} oldRooms=${removedRooms}`);

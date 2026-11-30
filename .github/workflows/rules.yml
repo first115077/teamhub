@@ -1,0 +1,34 @@
+name: Publish Firestore rules
+
+# Publishes firestore.rules to Firebase whenever it changes on main,
+# so nobody has to copy the rules into the Firebase console by hand.
+# Needs the repository secret FIREBASE_SA (the same one the notifications use).
+on:
+  push:
+    branches: [main]
+    paths: ['firestore.rules']
+  workflow_dispatch:
+
+concurrency:
+  group: rules
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: notify
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: node rules.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}

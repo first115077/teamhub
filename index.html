@@ -103,6 +103,7 @@ textarea{min-height:88px;resize:vertical}
 .seg input:checked+span,.chip.on{background:var(--blue);color:#fff}
 .seg input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 4px;scrollbar-width:none}
+.audbar{display:grid;grid-template-columns:1.45fr 1fr;gap:10px;margin-top:12px}.audbar .btn{justify-content:center;gap:8px;min-height:48px;font-size:16px;white-space:nowrap;padding-left:10px;padding-right:10px}.audbar .btn .i{width:22px;height:22px}
 .chips .chip{flex:none}
 .hero .chip{background:rgba(255,255,255,.15);color:#fff}.hero .chip.on{background:#fff;color:#1d4ed8}
 .hero .chips{padding:12px 0 0;position:relative;z-index:1}
@@ -634,6 +635,40 @@ details.mg2[open]{border-color:color-mix(in srgb,var(--n2) 45%,transparent)}deta
 .qact .ib.sm.on{border-color:#fbbf24}.qact .lnk{margin-left:auto;font-size:13px}.qhr{border:0;border-top:1px dashed var(--line);margin:14px 0}
 .qtc.heal .qm{color:#f472b6}.qtc.work .qm{color:var(--amber)}
 .qread .ruby{gap:12px 4px}.qread .wd .en{font:600 22px Georgia,"Times New Roman",serif}
+
+.joinf{display:flex;gap:8px}.joinf input{flex:1;font:700 22px "Chakra Petch",sans-serif;letter-spacing:6px;text-align:center}
+.pgame .pgh{display:flex;gap:14px;align-items:center}.pge{font-size:38px;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:var(--soft);flex:none}
+.pgame small{color:var(--mute)}.pgame.c4 .pge{box-shadow:0 0 18px -6px #ef4444}.pgame.quiz .pge{box-shadow:0 0 18px -6px #facc15}.pgame.draw .pge{box-shadow:0 0 18px -6px #ec4899}
+.rcode{margin-left:auto;font:700 16px "Chakra Petch",sans-serif;letter-spacing:3px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.lobby{text-align:center}.bigcode{font:700 52px "Chakra Petch",sans-serif;letter-spacing:12px;margin:6px 0 14px;background:linear-gradient(90deg,var(--n1),var(--n2),var(--n3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.waitdots{display:flex;gap:8px;justify-content:center;margin:18px 0 4px}.waitdots i{width:12px;height:12px;border-radius:50%;background:var(--n2);animation:wd 1.2s infinite}.waitdots i:nth-child(2){animation-delay:.2s}.waitdots i:nth-child(3){animation-delay:.4s}
+@keyframes wd{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.rvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.rpl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:14px;border:1px solid transparent;text-align:center}
+.rpl b{font-size:13.5px}.rpl span:last-child{font:700 15px "Chakra Petch",sans-serif}.rpl.me{border-color:var(--n1);box-shadow:0 0 16px -6px var(--n1)}.rpl.p1 span:last-child{color:#f87171}.rpl.p2 span:last-child{color:#facc15}
+.vs{font:700 22px "Chakra Petch",sans-serif;color:var(--n3);text-shadow:0 0 12px var(--n3)}
+.c4w{display:flex;flex-direction:column;align-items:center}.c4msg{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:12px}.c4msg i{width:18px;height:18px;border-radius:50%}
+.c4{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px;border-radius:18px;background:linear-gradient(180deg,#1e3a8a,#1e1b4b);box-shadow:0 0 30px -10px #3b82f6;width:min(100%,380px)}
+.c4col{display:flex;flex-direction:column;gap:4px;border:0;background:none;padding:2px;border-radius:12px;cursor:pointer}.c4col:not(:disabled):hover{background:rgba(255,255,255,.08)}.c4col:disabled{cursor:default}
+.c4c{aspect-ratio:1;border-radius:50%;background:#0b0a18;box-shadow:inset 0 2px 4px rgba(0,0,0,.6);display:block;position:relative;overflow:visible}
+.c4c i,.c4msg i{display:block;width:100%;height:100%;border-radius:50%}
+i.d1{background:radial-gradient(circle at 35% 30%,#fca5a5,#ef4444 55%,#991b1b);box-shadow:0 0 10px -2px #ef4444}i.d2{background:radial-gradient(circle at 35% 30%,#fef08a,#facc15 55%,#a16207);box-shadow:0 0 10px -2px #facc15}
+.c4c i.drop{animation:c4d .35s cubic-bezier(.4,0,.6,1.4)}@keyframes c4d{from{transform:translateY(calc(-1 * (var(--r) + 1) * 115%))}}
+.c4c i.win{animation:c4w 1s infinite;outline:3px solid #fff}@keyframes c4w{50%{filter:brightness(1.6)}}
+.qzt{margin-left:auto;font:700 18px "Chakra Petch",sans-serif;color:var(--n3)}.qb.qzb{height:8px;margin:6px 0 14px}.qb.qzb em{transition:width .1s linear;background:linear-gradient(90deg,var(--n3),var(--n2))}
+.qzq{text-align:center;padding:18px 10px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}.qzq b{display:block;font:700 30px "Chakra Petch",Prompt,sans-serif}.qzq small{color:var(--mute)}
+.qzo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.qzo button{min-height:62px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 16px inherit;padding:8px;cursor:pointer}
+.qzo button.ok{border-color:var(--green);box-shadow:0 0 16px -4px var(--green)}.qzo button.bad{border-color:var(--red)}.qzend{text-align:center}.qzend p{font:700 20px "Chakra Petch",Prompt,sans-serif;margin:6px 0}
+.dwp{display:flex;align-items:center;gap:6px;font-size:18px;margin-bottom:6px}.dwp b{color:var(--n1);font-size:22px}.dwt{margin-left:auto;font:700 18px "Chakra Petch",sans-serif;color:var(--n3)}
+.memo{position:relative;display:grid;place-items:center;padding:16px;border-radius:20px;background:#fffdf7;margin:10px auto;width:min(100%,320px);aspect-ratio:1}.memo svg{width:82%;height:82%}
+.memo span{position:absolute;right:12px;top:8px;font:700 34px "Chakra Petch",sans-serif;color:#7c3aed}
+.dcv{display:block;width:min(100%,380px);aspect-ratio:1;margin:6px auto 10px;border-radius:18px;background:#fffdf7;touch-action:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--n2) 50%,transparent),0 0 24px -8px var(--n2);cursor:crosshair}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.cmp>div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:16px;background:#fffdf7}.cmp svg,.cmp img{width:100%;max-width:150px;aspect-ratio:1;object-fit:contain}.cmp small{color:#555}
+.dsc{text-align:center}.dsc p{margin:4px 0 10px}.sc10{font:700 30px "Chakra Petch",sans-serif}.sc10 small{font-size:14px;color:var(--mute)}.sc10.hi{color:var(--green)}.sc10.mid{color:var(--amber)}.sc10.lo{color:var(--red)}
+.dgal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}.dgal>div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border-radius:10px;background:#fffdf7;position:relative}
+.dgal img{width:100%;aspect-ratio:1}.dgal span svg{width:22px;height:22px;position:absolute;top:2px;right:2px}.dgal .sc10{font-size:14px}.dgal .sc10 small{display:none}
+.bat{display:grid;grid-template-columns:44px 1fr 1fr;gap:8px;align-items:center;margin:10px 0}.bat .bp svg{width:40px;height:40px}.bat>div{display:flex;flex-direction:column;align-items:center;background:#fffdf7;border-radius:12px;padding:6px}
+.bat img{width:100%;max-width:120px;aspect-ratio:1}.bat>div>small{color:#555;display:flex;align-items:baseline;gap:4px;white-space:nowrap}.bat .sc10{font-size:16px;white-space:nowrap}
+.dwintro{text-align:center}
 @media (prefers-reduced-motion:reduce){.hero::before,h1.xd span,.sp-name span,.login .logo.gl{animation:none}}
 
 </style>
@@ -654,6 +689,7 @@ details.mg2[open]{border-color:color-mix(in srgb,var(--n2) 45%,transparent)}deta
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></symbol>
 <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></symbol>
 <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
@@ -1500,6 +1536,7 @@ const D = {
 'ก่อนหน้า':['Previous','上一条'],
 'แชร์เป็นรูป':['Share as image','分享为图片'],
 '🔊 ฟังทั้งประโยค':['🔊 Play sentence','🔊 播放整句'],
+'ฟังทั้งประโยค':['Play sentence','播放整句'],
 '☆ เก็บไว้':['☆ Save','☆ 收藏'],
 '⭐ ที่ชอบ':['⭐ Favourites','⭐ 收藏'],
 '🛠️ การทำงาน':['🛠️ Work','🛠️ 工作'],
@@ -1507,6 +1544,61 @@ const D = {
 '💗 ฮีลใจ':['💗 Healing','💗 治愈'],
 'คำคมภาษาอังกฤษ':['English quotes','英文名言'],
 'คำคมวันนี้':['Quote of the day','今日名言'],
+'5 รูป จำภาพแล้ววาด ให้คะแนนความเหมือนเต็ม 10':['5 pictures: memorise, then draw. Scored out of 10 for likeness','5 张图：先记住再画，按相似度满分 10 分'],
+'5 รูปต่อรอบ แอปเทียบรูปทรงที่คุณวาดกับต้นแบบ แล้วให้คะแนนความเหมือนเต็ม 10':['5 pictures per round. The app compares your shape with the original and scores the likeness out of 10','每轮 5 张图，应用会把你画的形状和原图对比，按相似度满分 10 分'],
+'คัดลอกรหัส':['Copy code','复制房间码'],
+'คำศัพท์อังกฤษ 10 ข้อ ตอบถูกและเร็วได้คะแนนมาก':['10 English words. Right and fast scores more','10 道英文单词题，答得对又快得分高'],
+'คุณชนะ!':['You win!','你赢了！'],
+'คุณตอบครบแล้ว':["You've answered them all",'你已答完'],
+'คุณวาดครบแล้ว':["You've drawn them all",'你已画完'],
+'จำภาพ 3 วินาที แล้ววาดใน 20 วินาที':['Memorise for 3 seconds, then draw in 20 seconds','记住 3 秒，然后在 20 秒内画出'],
+'จำภาพ 3 วินาทีแล้ววาดแข่งกัน 3 รูป ใครเหมือนกว่าชนะ':['Memorise for 3 seconds and race to draw 3 pictures. Closest match wins','记住 3 秒后比赛画 3 张图，画得更像的人赢'],
+'จำภาพนี้ไว้ แล้ววาดให้เหมือนที่สุด':['Memorise this picture, then draw it as closely as you can','记住这张图，然后尽量画得一样'],
+'ดูผลรวม':['See results','查看总成绩'],
+'ตาคุณ หยอดเหรียญได้เลย':['Your turn, drop a disc','轮到你了，投下棋子'],
+'ผู้เล่น 1':['Player 1','玩家 1'],
+'ผู้เล่น 2':['Player 2','玩家 2'],
+'ฝึกอีกนิดก็เก่ง!':['A little more practice and you\'ll nail it!','再练练就厉害了！'],
+'พอได้ ลองให้รูปทรงใกล้ขึ้น':['Not bad. Try to get the shape closer','还可以，试着让形状更接近'],
+'พื้นที่วาดรูป':['Drawing area','画图区域'],
+'ภาพทั้งหมด':['All pictures','全部图片'],
+'ภาษาอังกฤษคือคำไหน?':['Which is the English word?','英文是哪个词？'],
+'มีรหัสห้องจากเพื่อน?':['Got a room code from a friend?','有朋友的房间码？'],
+'ยังไม่ค่อยเหมือน ลองดูรูปทรงหลักให้ดี':['Not very close yet. Look at the main shape','还不太像，注意主要形状'],
+'ยังไม่ได้เข้าห้อง':['Not in a room yet','尚未进入房间'],
+'รหัส 5 ตัว':['5-character code','5 位房间码'],
+'รหัสห้องต้องมี 5 ตัว':['The room code must be 5 characters','房间码必须是 5 位'],
+'รอเพื่อนเข้าห้อง… หน้านี้จะเริ่มเกมให้อัตโนมัติ':['Waiting for your friend to join… the game starts automatically','等待朋友加入…游戏会自动开始'],
+'รอเพื่อนเดิน…':["Waiting for your friend's move…",'等待对方落子…'],
+'รอเพื่อน…':['Waiting for friend…','等待朋友…'],
+'รูปต่อไป':['Next picture','下一张'],
+'วาดตามคำบอก':['Draw it','看图画画'],
+'วาดตามคำบอก (เล่นคนเดียว)':['Draw it (solo)','看图画画（单人）'],
+'วาดเก่งมาก!':['Great drawing!','画得真棒！'],
+'ศิลปินตัวจริง! 🎨':['A true artist! 🎨','真正的艺术家！🎨'],
+'สร้างห้องออนไลน์':['Create an online room','创建在线房间'],
+'สร้างห้องแล้วส่งรหัสหรือลิงก์ให้เพื่อน เพื่อนต้องสมัครใช้ Team XD ก่อน (สมัครส่วนตัวก็เล่นได้)':['Create a room and send the code or link to a friend. Your friend needs a Team XD account first (a personal account is fine)','创建房间后把房间码或链接发给朋友。朋友需要先注册 Team XD（个人账号即可）'],
+'ส่งคำชวน':['Send invite','发送邀请'],
+'ส่งรหัสนี้ให้เพื่อน':['Send this code to your friend','把这个房间码发给朋友'],
+'หยอดเหรียญให้เรียงกัน 4 ช่อง แนวไหนก็ได้ ใครครบก่อนชนะ':['Drop discs to get 4 in a row in any direction. First to 4 wins','投下棋子连成 4 个，任何方向都可以，先连成者赢'],
+'ห้องนี้ถูกปิดแล้ว':['This room has been closed','房间已关闭'],
+'ห้องนี้มีผู้เล่นครบแล้ว':['This room is already full','房间已满'],
+'ออกจากห้อง':['Leave room','离开房间'],
+'เข้าห้อง':['Join','进入房间'],
+'เพื่อนชนะ':['Your friend wins','对方赢了'],
+'เริ่มวาด':['Start drawing','开始画'],
+'เรียง 4':['Four in a row','四子连珠'],
+'เล่น 2 คนเครื่องเดียว':['2 players, one phone','两人同一台手机'],
+'เล่นกับเพื่อน':['Play with friends','和朋友玩'],
+'เล่นอีกตา':['Play again','再来一局'],
+'เวลาวาด':['Drawing time','画图时间'],
+'เสมอ!':["It's a draw!",'平局！'],
+'เหมือนดีเลย 👍':['Nice likeness 👍','画得挺像 👍'],
+'เหมือนมาก! สุดยอด 🎉':['Spot on! Amazing 🎉','非常像！太棒了 🎉'],
+'แข่งตอบศัพท์':['Word battle','单词对战'],
+'แข่งวาดรูป':['Drawing battle','画画对战'],
+'แปลว่าอะไร?':['What does it mean?','是什么意思？'],
+'ไม่พบห้องนี้ ตรวจรหัสอีกครั้ง':['Room not found. Check the code','找不到房间，请检查房间码'],
 'รวม':['Total','合计'],
 'แชท':['Chat','聊天'],
 'โดย':['by','由'],
@@ -1881,19 +1973,20 @@ function demoSeed(){
 }
 const Demo = {
   key:'teamhub-demo', d:null, ls:[],
-  init(){ try{ this.d=JSON.parse(ls.get(this.key)); }catch(e){} if(!this.d||!this.d.users) this.d=demoSeed();
+  init(){ try{ this.d=JSON.parse(ls.get(this.key)); }catch(e){} const fresh=!this.d||!this.d.users; if(fresh) this.d=demoSeed(); try{ this.meId=fresh?null:sessionStorage.getItem('demo-me'); }catch(e){} if(this.meId==null) this.meId=this.d.me;
     try{ this.bc=new BroadcastChannel('teamhub'); this.bc.onmessage=()=>{ try{ this.d=JSON.parse(ls.get(this.key))||this.d; }catch(e){} this.emit(); }; }catch(e){} },
+  sync(){ try{ const x=JSON.parse(ls.get(this.key)); if(x&&x.users) this.d=x; }catch(e){} },
   persist(){ ls.set(this.key,JSON.stringify(this.d)); try{ this.bc&&this.bc.postMessage(1); }catch(e){} },
   emit(){ this.ls.slice().forEach(l=>{ if(this.ls.includes(l)) l(); }); },
-  start(cb){ this.init(); const f=()=>{ const u=this.d.users.find(x=>x.id===this.d.me); cb(u?{uid:u.id,...u}:null); }; this.ls.push(f); f(); },
-  login(id){ this.d.me=id; this.persist(); this.emit(); },
-  logout(){ this.d.me=null; this.persist(); this.emit(); return Promise.resolve(); },
+  start(cb){ this.init(); const f=()=>{ const u=this.d.users.find(x=>x.id===this.meId); cb(u?{uid:u.id,...u}:null); }; this.ls.push(f); f(); },
+  login(id){ this.meId=id; try{ sessionStorage.setItem('demo-me',id); }catch(e){} this.d.me=id; this.persist(); this.emit(); },
+  logout(){ this.meId=null; try{ sessionStorage.removeItem('demo-me'); }catch(e){} this.d.me=null; this.persist(); this.emit(); return Promise.resolve(); },
   watch(col,f,cb){ const l=()=>cb((this.d[col]||[]).filter(r=>f.every(x=>r[x[0]]===x[2])).map(r=>({...r}))); this.ls.push(l); setTimeout(l,0); return ()=>{ this.ls=this.ls.filter(x=>x!==l); }; },
-  add(col,o){ const id=uid(); (this.d[col]=this.d[col]||[]).push({id,...o}); this.persist(); this.emit(); return Promise.resolve({id}); },
-  set(col,id,o){ const a=this.d[col]=this.d[col]||[],i=a.findIndex(x=>x.id===id),r={id,...JSON.parse(JSON.stringify(o))}; if(i<0) a.push(r); else a[i]=r; this.persist(); this.emit(); return Promise.resolve(); },
+  add(col,o){ this.sync(); const id=uid(); (this.d[col]=this.d[col]||[]).push({id,...o}); this.persist(); this.emit(); return Promise.resolve({id}); },
+  set(col,id,o){ this.sync(); const a=this.d[col]=this.d[col]||[],i=a.findIndex(x=>x.id===id),r={id,...JSON.parse(JSON.stringify(o))}; if(i<0) a.push(r); else a[i]=r; this.persist(); this.emit(); return Promise.resolve(); },
   get(col,id){ const r=(this.d[col]||[]).find(x=>x.id===id); return Promise.resolve(r?JSON.parse(JSON.stringify(r)):null); },
-  upd(col,id,o){ const r=(this.d[col]||[]).find(x=>x.id===id); if(r) Object.entries(o).forEach(([k,v])=>{ const ks=k.split('.'); if(ks.length===2){ r[ks[0]]={...(r[ks[0]]||{}),[ks[1]]:v}; } else r[k]=v; }); this.persist(); this.emit(); return Promise.resolve(); },
-  del(col,id){ this.d[col]=(this.d[col]||[]).filter(x=>x.id!==id); this.persist(); this.emit(); return Promise.resolve(); },
+  upd(col,id,o){ this.sync(); const r=(this.d[col]||[]).find(x=>x.id===id); if(r) Object.entries(o).forEach(([k,v])=>{ const ks=k.split('.'); if(ks.length===2){ r[ks[0]]={...(r[ks[0]]||{}),[ks[1]]:v}; } else r[k]=v; }); this.persist(); this.emit(); return Promise.resolve(); },
+  del(col,id){ this.sync(); this.d[col]=(this.d[col]||[]).filter(x=>x.id!==id); this.persist(); this.emit(); return Promise.resolve(); },
   reset(){ this.d=demoSeed(); this.persist(); this.emit(); },
   saveMoney(){}, loadMoney(){ return Promise.resolve(null); }
 };
@@ -1939,7 +2032,8 @@ const FB = {
 
 /* ---------- app state ---------- */
 const T = {away:[],swaps:[],scores:[],rscores:[],xps:[],settings:{},machines:[],repairs:[],loaded:{},me:null,booted:false,users:[],tasks:[],leaves:[],ots:[],posts:{},chat:{}};
-let deepM=''; let view=(()=>{ try{ const q=new URLSearchParams(location.search),v=q.get('v'),m=q.get('m');
+let deepM='',deepRoom=''; let view=(()=>{ try{ const q=new URLSearchParams(location.search),v=q.get('v'),m=q.get('m'),rm=q.get('room');
+  if(rm&&/^[A-Z0-9]{5}$/.test(rm.toUpperCase())){ deepRoom=rm.toUpperCase(); history.replaceState(null,'',location.pathname); return 'party'; }
   if(m&&/^[A-Za-z0-9_-]{1,40}$/.test(m)){ deepM=m; history.replaceState(null,'',location.pathname); return 'machine'; }
   if(v&&/^[a-z0-9]+$/.test(v)){ history.replaceState(null,'',location.pathname); return v; } }catch(e){} return 'home'; })(), msub='wallet', cyc=null, taskF=null, taskS='all', room=null, hide=ls.get('hide')==='1', deferred=null, authMode='in';
 let subs=[], subKey='', moneyLoaded=false, seenTasks=null;
@@ -2074,10 +2168,10 @@ function render(){
   if(view==='money'&&!PIN.ok) view='home';
   if(!isTeam()&&!PERSONAL_VIEWS.includes(view)) view='home';
   const qv=$('#qIn')?$('#qIn').value:'',qf=document.activeElement&&document.activeElement.id==='qIn';
-  const V={exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,quotes:vQuotes,quote:vQuote,g2048:v2048,planner:vPlanner,repair:vRepair,machine:vMachine,speed:vSpeed,riddle:vRiddle,match:vMatch,dash:vDash,zh:vZh,zhgame:vZhGame,zhlesson:vZhLesson,zhstory:vZhStory,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
+  const V={exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,party:vParty,room:vRoom,c4local:vC4Local,draw:vDraw,quotes:vQuotes,quote:vQuote,g2048:v2048,planner:vPlanner,repair:vRepair,machine:vMachine,speed:vSpeed,riddle:vRiddle,match:vMatch,dash:vDash,zh:vZh,zhgame:vZhGame,zhlesson:vZhLesson,zhstory:vZhStory,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
-  main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view);
+  main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view); try{ if(view==='draw'||view==='room') drawAfter(); }catch(e){}
   if(render.lastView!==view){ main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); }
   const qi=$('#qIn'); if(qi&&qv){ qi.value=qv; } if(qi&&qf) qi.focus();
   nav.hidden=false;
@@ -2143,7 +2237,7 @@ function vHome(){
   const teamApps=[['go','repair','แจ้งซ่อม','wrench','c-red',T.repairs.filter(r=>r.status==='open').length],['go','tasks','ส่งงาน/มอบหมาย','clip','c-indigo',myOpen()],['go','ot','ขอ OT','clock','c-amber',0],['go','leave','ยื่นลา','plane','c-violet',0],['go','chat','แชท','chat','c-blue',unread()],['go','team','ตารางกะ','cal','c-teal',swW],['go','posts','ประกาศ','mega','c-red',0]];
   if(isLead()) teamApps.push(['go','approve','อนุมัติ','check','c-green',pa],['go','dash','แดชบอร์ด','chart','c-indigo',0]);
   if(isAdmin()) teamApps.push(['go','members','สมาชิก','users','c-slate',pendU]);
-  const learn=[['go','g2048','2048','grid','c-amber',0],['go','zh','ภาษาจีน','chat','c-red',0],['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','match','จับคู่คำ','swap','c-violet',0],['go','speed','เทสเน็ต','gauge','c-teal',0],['go','game','เกมทายคำ','spark','c-indigo',0],['go','exam','ข้อสอบอังกฤษ','check','c-amber',0],['go','stories','นิทาน','clip','c-green',0],['go','free','คำศัพท์วันนี้','globe','c-blue',0]];
+  const learn=[['go','party','เล่นกับเพื่อน','users','c-violet',0],['go','draw','วาดตามคำบอก','img','c-pink',0],['go','g2048','2048','grid','c-amber',0],['go','zh','ภาษาจีน','chat','c-red',0],['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','match','จับคู่คำ','swap','c-violet',0],['go','speed','เทสเน็ต','gauge','c-teal',0],['go','game','เกมทายคำ','spark','c-indigo',0],['go','exam','ข้อสอบอังกฤษ','check','c-amber',0],['go','stories','นิทาน','clip','c-green',0],['go','free','คำศัพท์วันนี้','globe','c-blue',0]];
   const p=team?posts()[0]:null, mine=T.tasks.filter(t=>t.assignee===me.uid&&t.status!=='done').sort((a,b)=>String(a.due).localeCompare(String(b.due)));
   return `<header class="hero"><div class="toprow">${av(userOf(me.uid)||me)}<div class="who"><small>สวัสดีครับ</small><b>${esc(me.name)}</b><span class="tag"><i></i>${team?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div>
   <button class="ib" data-act="lang" aria-label="ภาษา" style="font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button>${team?`<button class="ib" data-act="go" data-v="${isLead()?'approve':'tasks'}" aria-label="การแจ้งเตือน">${ic('bell')}${(isLead()?pa:myOpen())?`<span class="dot">${isLead()?pa:myOpen()}</span>`:''}</button>`:''}</div></header>
@@ -2602,6 +2696,8 @@ function vFree(){
   return `<header class="hero sm"><div class="toprow"><h1>ยามว่าง</h1></div></header>
   ${xpCard(true)}${quoteDaily()}${dwCard()}
   <section class="card">
+  <button class="row" data-act="go" data-v="party"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-violet">${ic('users')}</span></span><span class="t"><b>เล่นกับเพื่อน</b><small>เรียง 4 · แข่งตอบศัพท์ · แข่งวาดรูป สร้างห้องแล้วส่งรหัสให้เพื่อน</small></span>${ic('r')}</button>
+  <button class="row" data-act="go" data-v="draw"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-pink">${ic('img')}</span></span><span class="t"><b>วาดตามคำบอก</b><small>จำภาพแล้ววาดให้เหมือน แอปให้คะแนนความเหมือนเต็ม 10</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="quotes"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-pink">${ic('spark')}</span></span><span class="t"><b>คำคมภาษาอังกฤษ</b><small>ฮีลใจ กำลังใจ การทำงาน มีคำอ่านและคำแปลทุกคำ แชร์เป็นรูปได้</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="g2048"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-amber">${ic('grid')}</span></span><span class="t"><b>2048</b><small>ปัดรวมตัวเลขให้ถึง 2048 เกมฝึกสมองสุดฮิต</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="zh"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-red">${ic('chat')}</span></span><span class="t"><b>ภาษาจีน: ฝึกพูดและนิทาน</b><small>ประโยคใช้จริง 64 ประโยค นิทานสุภาษิตจีน 6 เรื่อง มีพินอินและคำแปล</small></span>${ic('r')}</button>
@@ -2766,7 +2862,7 @@ function vZhStory(){
     return `<div class="zs"><button class="zsp" data-act="zhSay" data-t="${esc(txt)}" aria-label="ฟังประโยคนี้">${ic('play')}</button><div class="ruby zr ${ZS.read?'':'no-rd'} ${ZS.mean?'':'no-mn'} ${ZS.thr?'':'no-th'}">${ss.map(([h,p,m,tr])=>p?`<button class="wd" data-act="zhSay" data-t="${esc(h)}"><span class="rd">${esc(p)}</span><span class="th">${esc(tr||'')}</span><span class="en zhT">${esc(h)}</span><span class="mn">${esc(m)}</span></button>`:`<span class="wd pu"><span class="rd">&nbsp;</span><span class="th">&nbsp;</span><span class="en zhT">${esc(h)}</span><span class="mn">&nbsp;</span></span>`).join('')}</div></div>`; }).join('');
   return hd0(esc(x.zh))+`<section class="card"><div class="art">${ZH.art[x.art]||''}</div>
   <div class="zid"><b class="zhT">${esc(x.zh)}</b><span>${esc(x.py)}</span>${ZS.thr&&x.tr?`<em>${esc(x.tr)}</em>`:''}<small>${esc(zhL(x))}</small></div>
-  <div class="chips" style="padding:0;margin-top:8px"><button class="chip ${ZS.read?'on':''}" data-act="zhRead">พินอิน</button><button class="chip ${ZS.thr?'on':''}" data-act="zhThr">คำอ่านไทย</button><button class="chip ${ZS.mean?'on':''}" data-act="zhMean">คำแปล</button><button class="chip ${ZS.slow?'on':''}" data-act="zhSlow">เสียงช้า</button><button class="chip" data-act="zhSay" data-t="${esc(full)}">ฟังทั้งเรื่อง</button><button class="chip" data-act="shush">หยุดเสียง</button></div></section>
+  <div class="chips" style="padding:0;margin-top:8px"><button class="chip ${ZS.read?'on':''}" data-act="zhRead">พินอิน</button><button class="chip ${ZS.thr?'on':''}" data-act="zhThr">คำอ่านไทย</button><button class="chip ${ZS.mean?'on':''}" data-act="zhMean">คำแปล</button><button class="chip ${ZS.slow?'on':''}" data-act="zhSlow">เสียงช้า</button></div><div class="audbar"><button class="btn" data-act="zhSay" data-t="${esc(full)}">${ic('vol')} ฟังทั้งเรื่อง</button><button class="btn ghost" data-act="shush">${ic('stop')} หยุดเสียง</button></div></section>
   <section class="card" id="sbody"><div class="rdnow">${L3('อ่านแล้ว','Read','已读')} <b id="rdNow">${rdPct('zh-'+x.id)}%</b></div>${body}</section>
   <section class="card moral"><h3>สำนวนนี้หมายถึง</h3><p style="margin:0 0 8px">${esc(x.idiom)}</p><h3>นิทานเรื่องนี้สอนให้รู้ว่า</h3><p style="margin:0">${esc(x.moral)}</p></section>`;
 }
@@ -3176,7 +3272,7 @@ function vQuote(){
   return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="quotes" aria-label="กลับ">${ic('l')}</button><h1>${QCAT.find(c=>c[0]===q.c)[1]}</h1></div></header>
   <section class="card qread"><div class="ruby ${QT.rd?'':'no-rd'} ${QT.mn?'':'no-mn'}">${toks}</div>${q.by?`<small class="qby">— ${esc(q.by)}</small>`:''}
   <p class="qth big">${esc(q.th)}</p>
-  <div class="chips" style="padding:0;margin-top:10px"><button class="chip ${QT.rd?'on':''}" data-act="qRd">คำอ่าน</button><button class="chip ${QT.mn?'on':''}" data-act="qMn">คำแปล</button><button class="chip" data-act="sayQ" data-i="${QT.i}">🔊 ฟังทั้งประโยค</button><button class="chip ${f?'on':''}" data-act="qFav" data-i="${QT.i}">${f?'⭐ ที่ชอบ':'☆ เก็บไว้'}</button><button class="chip" data-act="qShare" data-i="${QT.i}">แชร์เป็นรูป</button></div></section>
+  <div class="chips" style="padding:0;margin-top:10px"><button class="chip ${QT.rd?'on':''}" data-act="qRd">คำอ่าน</button><button class="chip ${QT.mn?'on':''}" data-act="qMn">คำแปล</button></div><div class="audbar"><button class="btn" data-act="sayQ" data-i="${QT.i}">${ic('vol')} ฟังทั้งประโยค</button><button class="btn ghost" data-act="qFav" data-i="${QT.i}">${f?'⭐ ที่ชอบ':'☆ เก็บไว้'}</button></div><button class="btn ghost full" style="margin-top:10px" data-act="qShare" data-i="${QT.i}">${ic('img')} แชร์เป็นรูป</button></section>
   <div class="acts" style="margin:0 14px"><button class="btn ghost" data-act="qNav" data-d="-1">${ic('l')} ก่อนหน้า</button><button class="btn" data-act="qNav" data-d="1">ถัดไป ${ic('r')}</button></div>`;
 }
 async function qShare(i){
@@ -3198,6 +3294,209 @@ async function qShare(i){
   try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],text:q.en}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='quote.jpg'; document.body.appendChild(a); a.click(); a.remove(); toast(L3('บันทึกรูปแล้ว','Image saved','图片已保存'),'ok');
 }
+
+/* ===================== party games: rooms, Connect Four, word battle, drawing ===================== */
+const rng=seed=>()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+const rpick=(r,arr,n)=>{ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a.slice(0,n); };
+const GM={c4:{n:'เรียง 4',e:'🔴',d:'หยอดเหรียญให้เรียงกัน 4 ช่อง แนวไหนก็ได้ ใครครบก่อนชนะ'},quiz:{n:'แข่งตอบศัพท์',e:'⚡',d:'คำศัพท์อังกฤษ 10 ข้อ ตอบถูกและเร็วได้คะแนนมาก'},draw:{n:'แข่งวาดรูป',e:'🎨',d:'จำภาพ 3 วินาทีแล้ววาดแข่งกัน 3 รูป ใครเหมือนกว่าชนะ'}};
+const ROOM={code:null,un:null,d:null,ok:false,award:''};
+const roomMe=()=>{ const d=ROOM.d; return d&&T.me?(d.host===T.me.uid?1:d.guest===T.me.uid?2:0):0; };
+function needParty(v){ if(window.PARTY) return ''; if(!needParty.l){ needParty.l=1; loadScript('party.js').then(()=>{ needParty.l=0; if(view===v) render(); }).catch(()=>{ needParty.l=0; toast('โหลดเกมไม่ได้ ลองใหม่อีกครั้ง','err'); }); } return `<section class="card">${skel(3)}</section>`; }
+function gInit(game,start){
+  if(game==='c4') return {b:'0'.repeat(42),turn:start||1,start:start||1,win:0,line:'',last:-1};
+  if(game==='quiz') return {q1:0,q2:0,s1:0,s2:0,ok1:0,ok2:0};
+  return {sc1:[],sc2:[],im1:[],im2:[]};
+}
+async function roomCreate(game){
+  if(!T.me) return; const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let code='';
+  for(let t=0;t<6;t++){ code=[...Array(5)].map(()=>A[Math.floor(Math.random()*A.length)]).join(''); try{ if(!(await api.get('rooms',code))) break; }catch(e){ break; } }
+  const doc={code,game,host:T.me.uid,hostName:T.me.name,guest:'',guestName:'',status:'wait',seed:Math.floor(Math.random()*1e9),w1:0,w2:0,createdAt:Date.now(),at:Date.now(),...gInit(game,1)};
+  if(await run(api.set('rooms',code,doc))) roomOpen(code);
+}
+function roomOpen(code){
+  if(ROOM.un) ROOM.un(); ROOM.code=code; ROOM.d=null; ROOM.ok=false; QZ.i=-1; DW.key='';
+  ROOM.un=api.watch('rooms',[['code','==',code]],r=>{ ROOM.d=r[0]||null; ROOM.ok=true; if(view==='room') rr(); });
+  ACT.go({v:'room'});
+}
+async function roomJoin(code){
+  code=String(code||'').trim().toUpperCase(); if(!/^[A-Z0-9]{5}$/.test(code)){ toast('รหัสห้องต้องมี 5 ตัว','err'); return; }
+  let d=null; try{ d=await api.get('rooms',code); }catch(e){}
+  if(!d){ toast('ไม่พบห้องนี้ ตรวจรหัสอีกครั้ง','err'); return; }
+  if(d.host===T.me.uid||d.guest===T.me.uid) return roomOpen(code);
+  if(d.guest){ toast('ห้องนี้มีผู้เล่นครบแล้ว','err'); return; }
+  if(await run(api.upd('rooms',code,{guest:T.me.uid,guestName:T.me.name,status:'play',at:Date.now()}))) roomOpen(code);
+}
+function roomLeave(){ const d=ROOM.d; if(d&&d.status==='wait'&&roomMe()===1) api.del('rooms',d.code).catch(()=>{}); if(ROOM.un) ROOM.un(); ROOM.un=null; ROOM.code=null; ROOM.d=null; clearInterval(QZ.tm); clearInterval(DW.tm); ACT.go({v:'party'}); }
+const roomURL=c=>location.origin+location.pathname.replace(/[^/]*$/,'')+'?room='+c;
+function vParty(){
+  if(deepRoom&&T.me){ const c=deepRoom; deepRoom=''; setTimeout(()=>roomJoin(c),50); }
+  return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="free" aria-label="กลับ">${ic('l')}</button><h1>เล่นกับเพื่อน</h1></div></header>
+  <section class="card"><h2>มีรหัสห้องจากเพื่อน?</h2><form class="joinf" id="joinF"><input id="joinIn" maxlength="5" placeholder="รหัส 5 ตัว" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase"><button class="btn" type="submit">เข้าห้อง</button></form></section>
+  ${Object.entries(GM).map(([k,g])=>`<section class="card pgame ${k}"><div class="pgh"><span class="pge">${g.e}</span><div><h2 style="margin:0">${g.n}</h2><small>${g.d}</small></div></div>
+  <div class="acts"><button class="btn" data-act="roomNew" data-g="${k}">${ic('users')} สร้างห้องออนไลน์</button>${k==='c4'?`<button class="btn ghost" data-act="go" data-v="c4local">เล่น 2 คนเครื่องเดียว</button>`:''}</div></section>`).join('')}
+  <section class="card pgame draw"><div class="pgh"><span class="pge">✏️</span><div><h2 style="margin:0">วาดตามคำบอก (เล่นคนเดียว)</h2><small>5 รูป จำภาพแล้ววาด ให้คะแนนความเหมือนเต็ม 10</small></div></div><div class="acts"><button class="btn" data-act="go" data-v="draw">เริ่มวาด</button></div></section>
+  <p class="note" style="margin:0 18px">สร้างห้องแล้วส่งรหัสหรือลิงก์ให้เพื่อน เพื่อนต้องสมัครใช้ Team XD ก่อน (สมัครส่วนตัวก็เล่นได้)</p>`;
+}
+function roomHead(d){
+  const me=roomMe(),p=(n)=>{ const id=n===1?d.host:d.guest,name=n===1?d.hostName:d.guestName,u=userOf(id)||{name};
+    return `<div class="rpl p${n} ${me===n?'me':''}">${id?av(u,'sm'):'<span class="av sm off">?</span>'}<b>${id?esc(nm(id,name)):tr('รอเพื่อน…')}</b><span>${d.game==='c4'?'🏆 '+num(d['w'+n]):d.game==='quiz'?num(d['s'+n])+' '+tr('คะแนน'):(d['sc'+n]||[]).reduce((a,b)=>a+b,0).toFixed(1)}</span></div>`; };
+  return `<section class="card rvs">${p(1)}<span class="vs">VS</span>${p(2)}</section>`;
+}
+function vRoom(){
+  const hd=t=>`<header class="hero sm"><div class="toprow"><button class="ib" data-act="roomLeave" aria-label="ออกจากห้อง">${ic('l')}</button><h1>${t}</h1>${ROOM.d?`<span class="rcode">${esc(ROOM.d.code)}</span>`:''}</div></header>`;
+  if(!ROOM.code) return hd(tr('เล่นกับเพื่อน'))+`<section class="card"><div class="empty">ยังไม่ได้เข้าห้อง</div></section>`;
+  if(!ROOM.d) return hd(tr('เล่นกับเพื่อน'))+`<section class="card"><div class="empty">${ROOM.ok?tr('ห้องนี้ถูกปิดแล้ว'):skel(2)}</div></section>`;
+  const d=ROOM.d,g=GM[d.game]; if(d.game==='draw'||d.game==='quiz'){ const w=needParty('room'); if(d.game==='draw'&&w) return hd(g.e+' '+tr(g.n))+w; }
+  if(d.status==='wait') return hd(g.e+' '+tr(g.n))+`<section class="card lobby"><p>ส่งรหัสนี้ให้เพื่อน</p><div class="bigcode">${esc(d.code)}</div>
+    <div class="acts" style="justify-content:center"><button class="btn" data-act="roomShare">${ic('send')} ส่งคำชวน</button><button class="btn ghost" data-act="roomCopy">คัดลอกรหัส</button></div>
+    <div class="waitdots"><i></i><i></i><i></i></div><p class="note">รอเพื่อนเข้าห้อง… หน้านี้จะเริ่มเกมให้อัตโนมัติ</p></section>`;
+  return hd(g.e+' '+tr(g.n))+roomHead(d)+(d.game==='c4'?c4View(d,true):d.game==='quiz'?quizView(d):drawBattleView(d));
+}
+function roomAward(win,key){ if(ROOM.award===key) return; ROOM.award=key; addXP(win?15:5,'party'); }
+
+/* ---- Connect Four ---- */
+function c4Drop(b,c){ for(let r=5;r>=0;r--) if(b[r*7+c]==='0') return r*7+c; return -1; }
+function c4Line(b,i){ const p=b[i],r0=Math.floor(i/7),c0=i%7;
+  for(const [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){ const L=[i];
+    for(const s of [1,-1]){ let r=r0+dr*s,c=c0+dc*s; while(r>=0&&r<6&&c>=0&&c<7&&b[r*7+c]===p){ L.push(r*7+c); r+=dr*s; c+=dc*s; } }
+    if(L.length>=4) return L; } return null; }
+function c4Play(st,col,p){ const i=c4Drop(st.b,col); if(i<0) return null; const b=st.b.slice(0,i)+p+st.b.slice(i+1),L=c4Line(b,i);
+  return {b,last:i,turn:3-p,win:L?p:(b.includes('0')?0:3),line:L?L.join(','):''}; }
+function c4Board(st,canPlay){
+  const line=new Set((st.line||'').split(',').filter(Boolean).map(Number));
+  let h='<div class="c4">'; for(let c=0;c<7;c++){ h+=`<button class="c4col" data-act="c4Col" data-c="${c}" ${canPlay?'':'disabled'} aria-label="${L3('คอลัมน์','Column','列')} ${c+1}">`;
+    for(let r=0;r<6;r++){ const i=r*7+c,v=st.b[i]; h+=`<span class="c4c">${v!=='0'?`<i class="d${v} ${i===st.last?'drop':''} ${line.has(i)?'win':''}" style="--r:${r}"></i>`:''}</span>`; } h+='</button>'; }
+  return h+'</div>';
+}
+function c4View(d,online){
+  const me=online?roomMe():d.turn,my=d.turn===me&&!d.win;
+  let msg; if(d.win===3) msg=tr('เสมอ!'); else if(d.win) msg=online?(d.win===me?'🎉 '+tr('คุณชนะ!'):tr('เพื่อนชนะ')):L3(`ผู้เล่น ${d.win} ชนะ! 🎉`,`Player ${d.win} wins! 🎉`,`玩家 ${d.win} 获胜！🎉`);
+  else msg=online?(my?tr('ตาคุณ หยอดเหรียญได้เลย'):tr('รอเพื่อนเดิน…')):L3(`ตาผู้เล่น ${d.turn}`,`Player ${d.turn}'s turn`,`玩家 ${d.turn} 的回合`);
+  if(online&&d.win){ roomAward(d.win===me,'c4'+d.code+d.b); }
+  return `<section class="card c4w"><div class="c4msg t${d.win?d.win:d.turn}">${d.win&&d.win!==3?'':`<i class="d${d.turn}"></i>`}${msg}</div>${c4Board(d,online?my:!d.win)}
+  ${d.win?`<div class="acts" style="justify-content:center;margin-top:12px"><button class="btn" data-act="${online?'roomAgain':'c4lNew'}">${ic('play')} ${tr('เล่นอีกตา')}</button></div>`:''}</section>`;
+}
+let C4L={b:'0'.repeat(42),turn:1,start:1,win:0,line:'',last:-1,w1:0,w2:0};
+function vC4Local(){
+  return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="party" aria-label="กลับ">${ic('l')}</button><h1>🔴 ${tr('เรียง 4')}</h1></div></header>
+  <section class="card rvs"><div class="rpl p1 ${C4L.turn===1&&!C4L.win?'me':''}"><span class="av sm">1</span><b>${tr('ผู้เล่น 1')}</b><span>🏆 ${C4L.w1}</span></div><span class="vs">VS</span><div class="rpl p2 ${C4L.turn===2&&!C4L.win?'me':''}"><span class="av sm">2</span><b>${tr('ผู้เล่น 2')}</b><span>🏆 ${C4L.w2}</span></div></section>${c4View(C4L,false)}`;
+}
+
+/* ---- word battle ---- */
+const QZ={i:-1,qs:null,seed:null,t0:0,tm:null,pick:null,lock:false};
+function quizQs(seed){ const r=rng(seed),W=LEI.words,P=rpick(r,W,10);
+  return P.map((w,k)=>{ const o=rpick(r,W.filter(x=>x.w!==w.w&&x.c===w.c).concat(W.filter(x=>x.w!==w.w)).slice(0,80),3).concat([w]); const op=rpick(r,o,4); return {w,en:k%2===0,op}; }); }
+function quizView(d){
+  const me=roomMe(),op=3-me,mine=num(d['q'+me]),his=num(d['q'+op]);
+  if(QZ.seed!==d.seed){ QZ.seed=d.seed; QZ.qs=quizQs(d.seed); QZ.i=-1; }
+  if(mine>=10){ clearInterval(QZ.tm);
+    if(his<10) return `<section class="card qzend"><h2>${tr('คุณตอบครบแล้ว')}</h2><p>${num(d['s'+me])} ${tr('คะแนน')} · ${tr('ถูก')} ${num(d['ok'+me])}/10</p><div class="waitdots"><i></i><i></i><i></i></div><p class="note">${L3(`รอเพื่อนตอบ (ข้อ ${his}/10)`,`Waiting for your friend (${his}/10)`,`等待对方（${his}/10）`)}</p></section>`;
+    const a=num(d['s'+me]),b=num(d['s'+op]),win=a>b; roomAward(win,'qz'+d.code+d.seed);
+    return `<section class="card qzend"><div class="rg-stars"><span class="${win?'on':''}">★</span></div><h2>${a===b?tr('เสมอ!'):win?'🎉 '+tr('คุณชนะ!'):tr('เพื่อนชนะ')}</h2><p>${a} : ${b}</p>
+    <div class="acts" style="justify-content:center"><button class="btn" data-act="roomAgain">${ic('play')} ${tr('เล่นอีกตา')}</button></div></section>`; }
+  if(QZ.i!==mine){ QZ.i=mine; QZ.pick=null; QZ.lock=false; QZ.t0=Date.now(); clearInterval(QZ.tm); QZ.tm=setInterval(()=>{ const left=10-(Date.now()-QZ.t0)/1000,b=$('#qzBar'),n=$('#qzNum'); if(b) b.style.width=Math.max(0,left*10)+'%'; if(n) n.textContent=Math.max(0,Math.ceil(left)); if(left<=0&&!QZ.lock) quizAnswer(-1); if(view!=='room') clearInterval(QZ.tm); },100); }
+  const q=QZ.qs[mine],left=Math.max(0,10-(Date.now()-QZ.t0)/1000);
+  return `<section class="card qz"><div class="rg-top"><span class="rg-n">${tr('ข้อ')} ${mine+1} / 10</span><span class="qzt"><b id="qzNum">${Math.ceil(left)}</b>s</span></div><span class="qb qzb"><em id="qzBar" style="width:${left*10}%"></em></span>
+  <div class="qzq">${q.en?`<b>${esc(q.w.w)}</b><small>${tr('แปลว่าอะไร?')}</small>`:`<b>${esc(q.w.th)}</b><small>${tr('ภาษาอังกฤษคือคำไหน?')}</small>`}</div>
+  <div class="qzo">${q.op.map((o,k)=>{ const cls=QZ.pick==null?'':o.w===q.w.w?'ok':k===QZ.pick?'bad':''; return `<button class="${cls}" data-act="qzPick" data-k="${k}" ${QZ.pick!=null?'disabled':''}>${esc(q.en?o.th:o.w)}</button>`; }).join('')}</div>
+  <p class="note">${L3(`เพื่อนอยู่ข้อ ${Math.min(his+1,10)}/10`,`Friend is on ${Math.min(his+1,10)}/10`,`对方在第 ${Math.min(his+1,10)}/10 题`)}</p></section>`;
+}
+function quizAnswer(k){
+  if(QZ.lock||!ROOM.d) return; QZ.lock=true; QZ.pick=k; const d=ROOM.d,me=roomMe(),q=QZ.qs[QZ.i],ok=k>=0&&q.op[k].w===q.w.w,left=Math.max(0,10-(Date.now()-QZ.t0)/1000),pts=ok?100+Math.round(left*10):0;
+  clearInterval(QZ.tm); try{ navigator.vibrate&&navigator.vibrate(ok?20:[30,30,30]); }catch(e){} if(ok) say(q.w.w); render();
+  setTimeout(()=>{ api.upd('rooms',d.code,{['q'+me]:QZ.i+1,['s'+me]:num(d['s'+me])+pts,['ok'+me]:num(d['ok'+me])+(ok?1:0),at:Date.now()}).catch(()=>{}); },900);
+}
+
+/* ---- drawing (solo + battle) ---- */
+const DW={mode:'solo',ids:[],i:0,phase:'idle',strokes:[],cur:null,t0:0,tm:null,res:[],key:'',best:+(ls.get('dw-best')||0)};
+const DRAW_MS=20000,MEMO_MS=3000;
+const prName=p=>LANG==='th'?p.th:LANG==='en'?p.en:p.zh;
+const prOf=id=>PARTY.prompts.find(p=>p.i===id);
+const pIcon=id=>`<svg viewBox="0 0 32 32" aria-hidden="true">${PARTY.icons[id]||''}</svg>`;
+function bits(b64){ if(!bits.c) bits.c={}; if(bits.c[b64]) return bits.c[b64]; const s=atob(b64),N=96,a=new Uint8Array(N*N); for(let i=0;i<N*N;i++) a[i]=(s.charCodeAt(i>>3)>>(i&7))&1; return bits.c[b64]=a; }
+function dtOf(src){ const N=96,INF=1e9,d=new Float32Array(N*N); for(let i=0;i<N*N;i++) d[i]=src[i]?0:INF;
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){ const i=y*N+x; let v=d[i]; if(x>0) v=Math.min(v,d[i-1]+1); if(y>0){ v=Math.min(v,d[i-N]+1); if(x>0) v=Math.min(v,d[i-N-1]+1.41); if(x<N-1) v=Math.min(v,d[i-N+1]+1.41); } d[i]=v; }
+  for(let y=N-1;y>=0;y--) for(let x=N-1;x>=0;x--){ const i=y*N+x; let v=d[i]; if(x<N-1) v=Math.min(v,d[i+1]+1); if(y<N-1){ v=Math.min(v,d[i+N]+1); if(x<N-1) v=Math.min(v,d[i+N+1]+1.41); if(x>0) v=Math.min(v,d[i+N-1]+1.41); } d[i]=v; }
+  return d; }
+function drawScore(strokes,pr){
+  const pts=strokes.flat(); if(pts.length<3) return 0;
+  let x0=1,y0=1,x1=0,y1=0; pts.forEach(([x,y])=>{ x0=Math.min(x0,x); y0=Math.min(y0,y); x1=Math.max(x1,x); y1=Math.max(y1,y); });
+  const w=x1-x0,h=y1-y0,m=Math.max(w,h); if(m<.06) return 0;
+  const N=96,k=88/m,ox=(N-w*k)/2,oy=(N-h*k)/2,c=document.createElement('canvas'); c.width=c.height=N; const g=c.getContext('2d');
+  g.lineWidth=2.2; g.lineCap=g.lineJoin='round'; g.strokeStyle='#000';
+  strokes.forEach(st=>{ g.beginPath(); st.forEach(([x,y],j)=>{ const X=ox+(x-x0)*k,Y=oy+(y-y0)*k; if(j) g.lineTo(X,Y); else { g.moveTo(X,Y); g.lineTo(X+.01,Y); } }); g.stroke(); });
+  const a=g.getImageData(0,0,N,N).data,D=new Uint8Array(N*N); let nd=0; for(let i=0;i<N*N;i++) if(a[i*4+3]>60){ D[i]=1; nd++; }
+  const E=bits(pr.e),B=bits(pr.b),dE=dtOf(E),dB=dtOf(B),dD=dtOf(D); let sp=0,sr=0,nb=0,ne=0;
+  for(let i=0;i<N*N;i++){ if(D[i]) sp+=.5*dE[i]+.5*dB[i]; if(B[i]){ sr+=dD[i]; nb++; } if(E[i]) ne++; }
+  const dist=(sp/Math.max(1,nd)+sr/Math.max(1,nb))/2,ratio=nd/Math.max(1,ne);   // shape distance (px on a 96px grid) and ink density
+  const base=10*(1-(dist-2)/9),dens=ratio>4.5?Math.pow(4.5/ratio,.8):1;          // heavy scribbling is penalised
+  return Math.round(Math.max(0,Math.min(10,base*dens))*10)/10;
+}
+function drawThumb(strokes){ const S=120,c=document.createElement('canvas'); c.width=c.height=S; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,S,S); g.lineWidth=3; g.lineCap=g.lineJoin='round'; g.strokeStyle='#4c1d95';
+  strokes.forEach(st=>{ g.beginPath(); st.forEach(([x,y],j)=>{ if(j) g.lineTo(x*S,y*S); else g.moveTo(x*S,y*S); }); g.stroke(); }); return c.toDataURL('image/jpeg',.6); }
+function drawStart(mode,ids){ Object.assign(DW,{mode,ids,i:0,res:[],strokes:[],cur:null}); drawPrompt(); }
+function drawPrompt(){ DW.phase='memo'; DW.strokes=[]; DW.t0=Date.now(); clearInterval(DW.tm);
+  DW.tm=setInterval(()=>{ const el=Date.now()-DW.t0;
+    if(DW.phase==='memo'){ const n=$('#dwMemo'); if(n) n.textContent=Math.max(1,Math.ceil((MEMO_MS-el)/1000)); if(el>=MEMO_MS){ DW.phase='draw'; DW.t0=Date.now(); render(); } }
+    else if(DW.phase==='draw'){ const left=Math.max(0,DRAW_MS-el),b=$('#dwBar'),n=$('#dwNum'); if(b) b.style.width=left/DRAW_MS*100+'%'; if(n) n.textContent=Math.ceil(left/1000); if(left<=0) drawSubmit(); }
+    if(!['draw','room'].includes(view)) clearInterval(DW.tm); },100); rr(); }
+function drawSubmit(){
+  if(DW.phase!=='draw') return; clearInterval(DW.tm); const id=DW.ids[DW.i],pr=prOf(id),sc=drawScore(DW.strokes,pr),img=drawThumb(DW.strokes);
+  DW.res.push({id,sc,img}); DW.phase='res'; try{ navigator.vibrate&&navigator.vibrate(30); }catch(e){}
+  if(DW.mode==='battle'&&ROOM.d){ const me=roomMe(),d=ROOM.d; DW.bsc[DW.i]=sc; DW.bim[DW.i]=img; api.upd('rooms',d.code,{['sc'+me]:DW.bsc.slice(0,DW.i+1),['im'+me]:DW.bim.slice(0,DW.i+1),at:Date.now()}).catch(()=>{}); }
+  if(DW.mode==='solo'&&DW.i===DW.ids.length-1){ const tot=DW.res.reduce((a,r)=>a+r.sc,0); addXP(Math.max(2,Math.round(tot/2)),'draw'); if(tot>DW.best){ DW.best=Math.round(tot*10)/10; ls.set('dw-best',DW.best); } }
+  render();
+}
+function drawNext(){ DW.i++; if(DW.i<DW.ids.length) drawPrompt(); else { DW.phase='done'; render(); } }
+const stars10=sc=>`<span class="sc10 ${sc>=8?'hi':sc>=5?'mid':'lo'}">${sc.toFixed(1)}<small>/10</small></span>`;
+function drawStage(){
+  const id=DW.ids[DW.i],pr=prOf(id),n=DW.ids.length;
+  const top=`<div class="rg-top"><span class="rg-n">${L3('รูปที่','Picture','第')} ${DW.i+1} / ${n}</span><span class="rg-bar"><i style="width:${(DW.i+(DW.phase==='res'?1:0))/n*100}%"></i></span></div>`;
+  if(DW.phase==='memo') return `<section class="card dws">${top}<div class="dwp">${L3('วาด','Draw','画')}: <b>${esc(prName(pr))}</b></div><div class="memo">${pIcon(id)}<span id="dwMemo">3</span></div><p class="note" style="text-align:center">${tr('จำภาพนี้ไว้ แล้ววาดให้เหมือนที่สุด')}</p></section>`;
+  if(DW.phase==='draw') return `<section class="card dws">${top}<div class="dwp">${L3('วาด','Draw','画')}: <b>${esc(prName(pr))}</b><span class="dwt"><b id="dwNum">${Math.ceil(DRAW_MS/1000)}</b>s</span></div><span class="qb qzb"><em id="dwBar" style="width:100%"></em></span>
+    <canvas id="dcv" class="dcv" width="600" height="600" aria-label="${tr('พื้นที่วาดรูป')}"></canvas>
+    <div class="acts"><button class="btn ghost sm" data-act="drUndo">↶ ${L3('ย้อน','Undo','撤销')}</button><button class="btn ghost sm" data-act="drClear">${L3('ล้าง','Clear','清空')}</button><button class="btn" data-act="drDone" style="margin-left:auto">${ic('check')} ${tr('ส่งรูป')}</button></div></section>`;
+  const r=DW.res[DW.res.length-1];
+  return `<section class="card dws res">${top}<div class="dwp">${esc(prName(pr))}</div><div class="cmp"><div>${pIcon(id)}<small>${L3('ต้นแบบ','Original','原图')}</small></div><div><img src="${r.img}" alt=""><small>${L3('ของคุณ','Yours','你的')}</small></div></div>
+  <div class="dsc">${stars10(r.sc)}<p>${r.sc>=9?tr('เหมือนมาก! สุดยอด 🎉'):r.sc>=7?tr('เหมือนดีเลย 👍'):r.sc>=4?tr('พอได้ ลองให้รูปทรงใกล้ขึ้น'):tr('ยังไม่ค่อยเหมือน ลองดูรูปทรงหลักให้ดี')}</p></div>
+  ${DW.mode==='solo'||DW.i<DW.ids.length-1?`<div class="acts" style="justify-content:center"><button class="btn" data-act="drNext">${DW.i<DW.ids.length-1?tr('รูปต่อไป'):tr('ดูผลรวม')} ${ic('r')}</button></div>`:''}</section>`;
+}
+function vDraw(){
+  const hd=`<header class="hero sm"><div class="toprow"><button class="ib" data-act="drQuit" aria-label="กลับ">${ic('l')}</button><h1>✏️ ${tr('วาดตามคำบอก')}</h1></div></header>`;
+  const w=needParty('draw'); if(w) return hd+w;
+  if(DW.mode!=='solo'||DW.phase==='idle'||!DW.ids.length) return hd+`<section class="card dwintro"><div class="zgs-pics">${PARTY.prompts.slice(0,6).map(p=>pIcon(p.i)).join('')}</div>
+    <h2>${tr('จำภาพ 3 วินาที แล้ววาดใน 20 วินาที')}</h2><p class="note">${tr('5 รูปต่อรอบ แอปเทียบรูปทรงที่คุณวาดกับต้นแบบ แล้วให้คะแนนความเหมือนเต็ม 10')}</p>
+    <div class="stats" style="margin:12px 0"><div><b>${DW.best||'-'}</b><span>${tr('สถิติสูงสุด')} /50</span></div><div><b>${PARTY.prompts.length}</b><span>${tr('ภาพทั้งหมด')}</span></div><div><b>20s</b><span>${tr('เวลาวาด')}</span></div></div>
+    <button class="btn full" data-act="drGo">${ic('play')} ${tr('เริ่มวาด')}</button></section>`;
+  if(DW.phase==='done'){ const tot=DW.res.reduce((a,r)=>a+r.sc,0);
+    return hd+`<section class="card rg-end"><b class="num">${tot.toFixed(1)} / ${DW.ids.length*10}</b><p>${tot>=40?tr('ศิลปินตัวจริง! 🎨'):tot>=25?tr('วาดเก่งมาก!'):tr('ฝึกอีกนิดก็เก่ง!')}</p>${tot>=DW.best&&tot>0?`<p class="rg-new">${tr('ทำสถิติใหม่!')}</p>`:''}
+    <div class="dgal">${DW.res.map(r=>`<div><img src="${r.img}" alt=""><span>${pIcon(r.id)}</span>${stars10(r.sc)}</div>`).join('')}</div>
+    <div class="acts" style="justify-content:center"><button class="btn" data-act="drGo">${ic('play')} ${tr('เล่นอีกรอบ')}</button></div></section>`; }
+  return hd+drawStage();
+}
+function drawBattleView(d){
+  const me=roomMe(),op=3-me,ids=rpick(rng(d.seed),PARTY.prompts.map(p=>p.i),3),mine=(d['sc'+me]||[]).length,his=(d['sc'+op]||[]).length;
+  const key=d.code+':'+d.seed;
+  if(DW.key!==key){ DW.key=key; Object.assign(DW,{mode:'battle',ids,i:mine,res:[],strokes:[],bsc:[...(d['sc'+me]||[])],bim:[...(d['im'+me]||[])]}); if(mine<3) drawPrompt(); else DW.phase='done'; }
+  if(DW.phase==='res'&&DW.i===2&&mine>=3) DW.phase='done';
+  if(DW.phase!=='done'&&mine<3) return drawStage();
+  if(his<3) return `<section class="card qzend"><h2>${tr('คุณวาดครบแล้ว')}</h2><p>${(d['sc'+me]||[]).reduce((a,b)=>a+b,0).toFixed(1)} / 30</p><div class="waitdots"><i></i><i></i><i></i></div><p class="note">${L3(`รอเพื่อนวาด (${his}/3)`,`Waiting for your friend (${his}/3)`,`等待对方（${his}/3）`)}</p></section>`;
+  const a=(d['sc'+me]||[]).reduce((x,y)=>x+y,0),b=(d['sc'+op]||[]).reduce((x,y)=>x+y,0),win=a>b; roomAward(win,'dw'+key);
+  return `<section class="card qzend"><h2>${Math.abs(a-b)<.05?tr('เสมอ!'):win?'🎉 '+tr('คุณชนะ!'):tr('เพื่อนชนะ')}</h2><p>${a.toFixed(1)} : ${b.toFixed(1)}</p>
+  ${ids.map((id,k)=>`<div class="bat"><span class="bp">${pIcon(id)}</span><div><img src="${safeImg((d['im'+me]||[])[k])}" alt=""><small>${L3('คุณ','You','你')} ${stars10((d['sc'+me]||[])[k]||0)}</small></div><div><img src="${safeImg((d['im'+op]||[])[k])}" alt=""><small>${L3('เพื่อน','Friend','对方')} ${stars10((d['sc'+op]||[])[k]||0)}</small></div></div>`).join('')}
+  <div class="acts" style="justify-content:center"><button class="btn" data-act="roomAgain">${ic('play')} ${tr('เล่นอีกตา')}</button></div></section>`;
+}
+function drawAfter(){
+  const c=document.getElementById('dcv'); if(!c) return; const g=c.getContext('2d'); g.fillStyle='#fffdf7'; g.fillRect(0,0,c.width,c.height);
+  g.lineWidth=9; g.lineCap=g.lineJoin='round'; g.strokeStyle='#4c1d95';
+  DW.strokes.forEach(st=>{ g.beginPath(); st.forEach(([x,y],j)=>{ if(j) g.lineTo(x*c.width,y*c.height); else { g.moveTo(x*c.width,y*c.height); g.lineTo(x*c.width+.1,y*c.height); } }); g.stroke(); });
+}
+{ const pos=(e,c)=>{ const r=c.getBoundingClientRect(); return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]; };
+  document.addEventListener('pointerdown',e=>{ const c=e.target; if(!c||c.id!=='dcv'||DW.phase!=='draw') return; e.preventDefault(); try{ c.setPointerCapture(e.pointerId); }catch(_){} DW.cur=[pos(e,c)]; DW.strokes.push(DW.cur); drawAfter(); });
+  document.addEventListener('pointermove',e=>{ if(!DW.cur) return; const c=document.getElementById('dcv'); if(!c) return; const p=pos(e,c),l=DW.cur[DW.cur.length-1]; if(Math.hypot(p[0]-l[0],p[1]-l[1])<.004) return; DW.cur.push(p);
+    const g=c.getContext('2d'); g.lineWidth=9; g.lineCap=g.lineJoin='round'; g.strokeStyle='#4c1d95'; g.beginPath(); g.moveTo(l[0]*c.width,l[1]*c.height); g.lineTo(p[0]*c.width,p[1]*c.height); g.stroke(); });
+  addEventListener('pointerup',()=>{ DW.cur=null; }); addEventListener('pointercancel',()=>{ DW.cur=null; }); }
+document.addEventListener('submit',e=>{ if(e.target.id!=='joinF') return; e.preventDefault(); roomJoin($('#joinIn').value); });
 /* English fables reader */
 const SR={read:ls.get('s-rd')!=='0',mean:ls.get('s-mn')!=='0',id:null};
 const artOf = k => ''+(LEI.art[k]||'')+'';
@@ -3212,7 +3511,7 @@ function vStory(){
     return `<button class="wd" data-act="say" data-t="${esc(k)}"><span class="rd">${esc(g[0])||'&nbsp;'}</span><span class="en">${esc(t)}</span><span class="mn">${esc(g[1])||'&nbsp;'}</span></button>`; }).join('');
   return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="stories" aria-label="กลับ">${ic('l')}</button><h1>${esc(x.en)}</h1></div></header>
   <section class="card"><div class="art">${artOf(x.art)}</div><p class="note" style="text-align:center">${esc(x.th)}</p>
-  <div class="chips" style="padding:0;margin-top:6px"><button class="chip ${SR.read?'on':''}" data-act="sread">คำอ่าน</button><button class="chip ${SR.mean?'on':''}" data-act="smean">คำแปล</button><button class="chip" data-act="say" data-t="${esc(x.text)}">ฟังทั้งเรื่อง</button><button class="chip" data-act="shush">หยุดเสียง</button></div></section>
+  <div class="chips" style="padding:0;margin-top:6px"><button class="chip ${SR.read?'on':''}" data-act="sread">คำอ่าน</button><button class="chip ${SR.mean?'on':''}" data-act="smean">คำแปล</button></div><div class="audbar"><button class="btn" data-act="say" data-t="${esc(x.text)}">${ic('vol')} ฟังทั้งเรื่อง</button><button class="btn ghost" data-act="shush">${ic('stop')} หยุดเสียง</button></div></section>
   <section class="card" id="sbody"><div class="rdnow">${L3('อ่านแล้ว','Read','已读')} <b id="rdNow">${rdPct('en-'+x.id)}%</b></div><div class="ruby ${SR.read?'':'no-rd'} ${SR.mean?'':'no-mn'}">${toks}</div></section>
   <section class="card moral"><h3>นิทานเรื่องนี้สอนให้รู้ว่า</h3><p style="margin:0">${esc(x.moral)}</p></section>`;
 }
@@ -3472,7 +3771,7 @@ document.addEventListener('visibilitychange',()=>{
 
 /* ================= personal vs team ================= */
 const isTeam = () => !!T.me && T.me.role!=='pending';
-const PERSONAL_VIEWS = ['home','quotes','quote','g2048','planner','leavetab','speed','riddle','match','zh','zhgame','zhlesson','zhstory','money','free','game','stories','story','exam','quiz','more'];
+const PERSONAL_VIEWS = ['home','party','room','c4local','draw','quotes','quote','g2048','planner','leavetab','speed','riddle','match','zh','zhgame','zhlesson','zhstory','money','free','game','stories','story','exam','quiz','more'];
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function appBtn([a,v,l,i,c,b,sub]){
   return `<button class="app" data-act="${a}" data-v="${esc(v)}" data-k="${esc(v)}" data-type="${esc(v)}"${sub?` data-sub="${sub}"`:''}><span class="ic ${c}">${ic(i)}</span><span class="al">${l}</span>${b?`<span class="dot">${b>99?'99+':b}</span>`:''}</button>`;
@@ -3951,6 +4250,25 @@ const ARMED={
   mClear:()=>{ M.work={}; M.tx=[]; delete M.sample; mSave(); toast('ล้างข้อมูลตัวอย่างแล้ว'); }
 };
 const ACT={
+  roomNew:d=>roomCreate(d.g),
+  roomLeave:()=>roomLeave(),
+  roomCopy:()=>{ const c=ROOM.d&&ROOM.d.code; if(!c) return; (navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>toast(tr('คัดลอกรหัสแล้ว'),'ok'),()=>toast(c)); },
+  roomShare:()=>{ const d=ROOM.d; if(!d) return; const g=GM[d.game],u=roomURL(d.code),t=L3(`มาเล่น ${g.n} กับฉันใน Team XD! รหัสห้อง ${d.code}`,`Play ${tr(g.n)} with me on Team XD! Room code ${d.code}`,`来 Team XD 和我玩 ${tr(g.n)}！房间号 ${d.code}`);
+    if(navigator.share) navigator.share({title:'Team XD',text:t,url:u}).catch(()=>{}); else (navigator.clipboard?navigator.clipboard.writeText(t+' '+u):Promise.reject()).then(()=>toast(tr('คัดลอกคำชวนแล้ว'),'ok'),()=>toast(u)); },
+  roomAgain:()=>{ const d=ROOM.d; if(!d) return; const st=d.game==='c4'?3-num(d.start||1):1; const o={...gInit(d.game,st),seed:Math.floor(Math.random()*1e9),status:'play',at:Date.now()};
+    if(d.game==='c4'&&d.win&&d.win!==3) o['w'+d.win]=num(d['w'+d.win]); run(api.upd('rooms',d.code,o)); },
+  c4Col:d=>{ const c=+d.c;
+    if(view==='c4local'){ if(C4L.win) return; const r=c4Play(C4L,c,C4L.turn); if(!r) return; Object.assign(C4L,r); if(r.win===1||r.win===2){ C4L['w'+r.win]++; } try{ navigator.vibrate&&navigator.vibrate(15); }catch(e){} render(); return; }
+    const R=ROOM.d,me=roomMe(); if(!R||R.win||R.turn!==me) return; const r=c4Play(R,c,me); if(!r) return; const o={...r,at:Date.now()}; if(r.win===me) o['w'+me]=num(R['w'+me])+1;
+    Object.assign(R,r); render(); run(api.upd('rooms',R.code,o)); },
+  c4lNew:()=>{ const st=3-C4L.start; C4L={...C4L,b:'0'.repeat(42),turn:st,start:st,win:0,line:'',last:-1}; render(); },
+  qzPick:d=>quizAnswer(+d.k),
+  drGo:()=>{ if(!window.PARTY) return; drawStart('solo',deckDraw('draw',PARTY.prompts.map(p=>p.i),5)); },
+  drQuit:()=>{ clearInterval(DW.tm); DW.phase='idle'; ACT.go({v:'party'}); },
+  drUndo:()=>{ DW.strokes.pop(); drawAfter(); },
+  drClear:()=>{ DW.strokes=[]; drawAfter(); },
+  drDone:()=>drawSubmit(),
+  drNext:()=>drawNext(),
   qCat:d=>{ QT.c=d.c; render(); },
   qOpen:d=>{ QT.i=+d.i; ACT.go({v:'quote'}); if(onceToday('q-'+d.i)) addXP(2,'quote'); },
   qNav:d=>{ const n=LEI.quotes.length; QT.i=(QT.i+(+d.d)+n)%n; render(); scrollTo(0,0); },

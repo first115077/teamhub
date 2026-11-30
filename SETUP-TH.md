@@ -44,7 +44,7 @@ Firebase Console → Authentication → **Settings > Authorized domains** → Ad
 
 ## หมายเหตุ
 - รูปที่แนบจะถูกย่อในมือถือก่อน (ประมาณ 100–300 KB ต่อรูป) แล้วเก็บใน Firestore จึงใช้แพ็กเกจฟรีได้ ไม่ต้องเปิด Firebase Storage
-- อัปเดตจากเวอร์ชันก่อน: วางกฎใน `firestore.rules` ใหม่อีกครั้งแล้วกด Publish
+- อัปเดตกฎ: เมื่อใส่ secret `FIREBASE_SA` แล้ว ทุกครั้งที่ `firestore.rules` เปลี่ยน GitHub Action "Publish Firestore rules" จะ publish ให้เองอัตโนมัติ (ดูผลได้ที่แท็บ Actions)
 - ข้อมูลเด้งแบบเรียลไทม์ขณะเปิดแอปอยู่ ยังไม่มี push notification ตอนปิดแอป (ต้องเพิ่ม Cloud Messaging + Cloud Functions ซึ่งใช้แพ็กเกจเสียเงิน Blaze)
 - แพ็กเกจฟรีของ Firestore อ่านได้ 50,000 ครั้ง/วัน พอสำหรับทีมหลักสิบคน
 - แก้ไฟล์แล้วอัปโหลดใหม่ ให้เปลี่ยน `CACHE = 'teamhub-v1'` ใน `sw.js` เป็น v2, v3… เพื่อให้มือถือโหลดเวอร์ชันใหม่

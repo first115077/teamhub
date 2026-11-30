@@ -1,5 +1,5 @@
 rules_version = '2';
-// Team XD security rules — copy everything into Firestore Database > Rules, then Publish
+// Team XD security rules — published automatically by .github/workflows/rules.yml when this file changes on main
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -289,6 +289,19 @@ service cloud.firestore {
     match /plan/{uid} {
       allow read, delete: if signedIn() && request.auth.uid == uid;
       allow create, update: if signedIn() && request.auth.uid == uid && str(d().json, 900000);
+    }
+
+    // Party game rooms (5-letter code). Host creates; one guest may join; only the two players update.
+    match /rooms/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && code.matches('^[A-Z0-9]{5}$') && d().code == code
+                    && d().host == request.auth.uid && d().guest == '' && d().status == 'wait'
+                    && d().game in ['c4', 'quiz', 'draw'] && str(d().hostName, 40);
+      allow update: if signedIn() && d().code == resource.data.code && d().host == resource.data.host && d().game == resource.data.game
+                    && (((request.auth.uid == resource.data.host || request.auth.uid == resource.data.guest) && d().guest == resource.data.guest)
+                        || (resource.data.guest == '' && d().guest == request.auth.uid && str(d().guestName, 40)
+                            && onlyChanges(['guest', 'guestName', 'status', 'at'])));
+      allow delete: if signedIn() && (request.auth.uid == resource.data.host || request.auth.uid == resource.data.guest);
     }
 
     // Personal pay data: owner only (admins cannot see it)
