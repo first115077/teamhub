@@ -14,19 +14,22 @@ service cloud.firestore {
     function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
     function d() { return request.resource.data; }
 
-    // Users: sign up only as pending; edit only your own name; admin sets role/team
+    // Users: sign up as pending (personal use works right away); edit your own name and personal/team request; admin sets role/team
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || active());
       allow create: if signedIn() && request.auth.uid == uid
-                    && d().keys().hasOnly(['name', 'email', 'role', 'team', 'createdAt'])
+                    && d().keys().hasOnly(['name', 'email', 'role', 'team', 'mode', 'createdAt'])
                     && d().role == 'pending' && d().team == ''
+                    && (!('mode' in d()) || d().mode in ['personal', 'team'])
                     && str(d().name, 40) && d().name.size() > 0;
       allow update: if (isAdmin()
                         && d().role in ['pending', 'staff', 'lead', 'admin']
+                        && (!('mode' in d()) || d().mode in ['personal', 'team'])
                         && str(d().team, 40) && d().team != 'all'
                         && str(d().name, 40) && d().name.size() > 0)
-                    || (signedIn() && request.auth.uid == uid && onlyChanges(['name'])
-                        && str(d().name, 40) && d().name.size() > 0);
+                    || (signedIn() && request.auth.uid == uid && onlyChanges(['name', 'mode'])
+                        && str(d().name, 40) && d().name.size() > 0
+                        && (!('mode' in d()) || d().mode in ['personal', 'team']));
       allow delete: if isAdmin();
     }
 
@@ -166,10 +169,10 @@ service cloud.firestore {
                     || (active() && resource.data.from == request.auth.uid && resource.data.status in ['wait', 'declined']);
     }
 
-    // Word game weekly scores: everyone can read, you write only your own
+    // Word game weekly scores: every signed-up user (team or personal) can read; you write only your own
     match /scores/{id} {
-      allow read: if active();
-      allow create, update: if active() && d().uid == request.auth.uid
+      allow read: if signedIn() && exists(userDoc(request.auth.uid));
+      allow create, update: if signedIn() && exists(userDoc(request.auth.uid)) && d().uid == request.auth.uid
                     && id == request.auth.uid + '_' + d().week
                     && d().score is int && d().score >= 0 && d().score <= 1000000
                     && d().words is int && d().words >= 0
