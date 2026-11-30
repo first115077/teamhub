@@ -9,4 +9,4 @@ window.FIREBASE_CONFIG = {
 };
 
 // Web Push key (Firebase console → Project settings → Cloud Messaging → Web Push certificates). Public value, safe to publish.
-window.VAPID_KEY = "";
+window.VAPID_KEY = "BAh3SlYx0tUautpLx2SebSR2b1W95q2qbRIBW3sB254s1Fb9Xe2xStqPaXV3EfRbYv1rGXGX4AH50EWiZ15M3Tw";
