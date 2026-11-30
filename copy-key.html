@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>คัดลอกกุญแจ Service account</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#07060f;color:#eeedff;font:16px/1.6 system-ui,sans-serif;padding:20px}
+.card{max-width:480px;margin:0 auto 14px;background:#12111f;border:1px solid #25233f;border-radius:20px;padding:20px}
+h1{font-size:22px;margin:0 0 6px}p{margin:6px 0}.mute{color:#9895bd;font-size:14px}
+label.btn,button{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:14px;border:0;background:linear-gradient(135deg,#0891b2,#7c3aed);color:#fff;font:600 17px system-ui,sans-serif;cursor:pointer;margin-top:12px}
+button[disabled]{opacity:.4}
+.ok{color:#34d399}.bad{color:#fb7185}
+.box{margin-top:12px;padding:12px;border-radius:12px;background:#1b1a31;font-size:14px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🔑 คัดลอกกุญแจ FIREBASE_SA</h1>
+  <p class="mute">หน้านี้อ่านไฟล์ในมือถือของคุณเท่านั้น ไม่มีการส่งข้อมูลออกไปที่ไหน (ปิดการเชื่อมต่อเน็ตของหน้านี้ไว้ทั้งหมด)</p>
+  <label class="btn">1) เลือกไฟล์ .json ที่ดาวน์โหลดจาก Firebase<input type="file" id="f" accept=".json,application/json,text/plain,*/*" hidden></label>
+  <div class="box" id="info" hidden></div>
+  <button id="copy" disabled>2) คัดลอกข้อความทั้งหมด</button>
+  <p class="mute" id="after" hidden>คัดลอกแล้ว ✓ ไปที่ GitHub → Settings → Secrets and variables → Actions → แก้ FIREBASE_SA (รูปดินสอ) แล้ววาง จากนั้นลบไฟล์ .json ทิ้งจากมือถือ</p>
+</div>
+<script>
+{
+  const f=document.getElementById('f'),info=document.getElementById('info'),btn=document.getElementById('copy'),after=document.getElementById('after');
+  let text='';
+  const show=(html)=>{ info.hidden=false; info.innerHTML=html; };
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  f.onchange=async()=>{ const file=f.files[0]; f.value=''; btn.disabled=true; after.hidden=true; text='';
+    if(!file){ return; }
+    try{
+      const t=(await file.text()).trim(); const j=JSON.parse(t);
+      const miss=['type','project_id','private_key','client_email'].filter(k=>!j[k]);
+      if(miss.length||j.type!=='service_account'){ show('<b class="bad">ไฟล์นี้ไม่ใช่กุญแจ Service account</b><br>ต้องเป็นไฟล์ที่ได้จาก Firebase → Project settings → Service accounts → Generate new private key'); return; }
+      text=t;
+      show(`<b class="ok">✓ ไฟล์ถูกต้อง</b><br>โปรเจกต์: <b>${esc(j.project_id)}</b>${j.project_id!=='teamhub-c1c81'?' <span class="bad">(ไม่ใช่ teamhub-c1c81 — ตรวจว่าเลือกโปรเจกต์ถูกไหม)</span>':''}<br>บัญชี: ${esc(j.client_email)}<br>ขนาด ${t.length} ตัวอักษร`);
+      btn.disabled=false;
+    }catch(e){ show('<b class="bad">อ่านไฟล์ไม่ได้</b><br>เลือกไฟล์ .json ที่ดาวน์โหลดมาโดยตรง (ชื่อประมาณ teamhub-c1c81-firebase-adminsdk-....json)'); }
+  };
+  btn.onclick=async()=>{ if(!text) return;
+    try{ await navigator.clipboard.writeText(text); after.hidden=false; btn.textContent='คัดลอกแล้ว ✓'; }
+    catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); after.hidden=false; btn.textContent='คัดลอกแล้ว ✓'; }catch(_){ } ta.remove(); }
+  };
+}
+</script>
+</body>
+</html>
