@@ -542,6 +542,16 @@ table.lt td b.ov{color:var(--red)}
 .poll small{color:var(--mute)}.rdb{font-size:13px}
 .av.sm{width:34px;height:34px;font-size:14px;box-shadow:0 0 0 2px var(--n1)}.av.sm.off{box-shadow:0 0 0 2px var(--line);color:var(--mute)}
 .chk{display:flex;align-items:center;gap:8px;font-weight:600}.chk input{width:20px;height:20px}
+
+.av.pic{padding:0;overflow:hidden}.av.pic img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.av.xl{width:96px;height:96px;font-size:38px}
+.avbtn{position:relative;border:0;padding:0;background:none;cursor:pointer;flex:none}.avbtn i{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#0891b2,#7c3aed);display:grid;place-items:center;color:#fff;box-shadow:0 0 0 2px #0a0918}.avbtn i svg{width:13px;height:13px}
+.pfp{display:flex;align-items:center;gap:16px;margin-bottom:6px}.pfp>div{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.pfb{cursor:pointer}
+.pic.one{width:120px;height:120px;position:relative;margin:4px 0 8px}.pic.one img{width:100%;height:100%;object-fit:cover;border-radius:12px;cursor:zoom-in}
+.postimg{display:block;width:100%;padding:0;border:0;background:none;margin:6px 0 8px;cursor:zoom-in}.postimg img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;display:block;border:1px solid var(--line)}
+.attach{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:4px 10px 4px 4px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--blue);font:600 13px inherit;cursor:zoom-in}
+.attach img{width:36px;height:36px;object-fit:cover;border-radius:7px}
+.pbadge{display:inline-flex;vertical-align:-2px;color:var(--n1)}.pbadge svg{width:15px;height:15px}
 @media (prefers-reduced-motion:reduce){.hero::before,h1.xd span,.sp-name span,.login .logo.gl{animation:none}}
 
 </style>
@@ -1213,6 +1223,20 @@ const D = {
 'เกมคำศัพท์จีน':['Chinese word game','中文词汇游戏'],
 'เกมคำศัพท์':['Word game','词汇游戏'],
 'คำอ่านไทย':['Thai reading','泰文读音'],
+'รูปประกาศ':['Announcement photo','公告图片'],
+'รูปที่แนบ':['Attached photo','已附图片'],
+'กำลังย่อรูป…':['Resizing photo…','正在压缩图片…'],
+'บันทึกรูปไม่ได้:':['Could not save the photo:','无法保存图片：'],
+'กำลังโหลดรูป…':['Loading photo…','正在加载图片…'],
+'รูปใบเสร็จ (ไม่บังคับ)':['Receipt photo (optional)','收据照片（可选）'],
+'ดูไฟล์แนบ':['View attachment','查看附件'],
+'แนบรูป เช่น ใบรับรองแพทย์ (ไม่บังคับ)':['Attach a photo, e.g. a medical certificate (optional)','附加照片，例如病假证明（可选）'],
+'แนบรูป':['Attach photo','附加照片'],
+'รูปภาพ (ไม่บังคับ)':['Photo (optional)','图片（可选）'],
+'ลบรูป':['Remove photo','删除照片'],
+'เลือกรูป':['Choose photo','选择照片'],
+'รูปโปรไฟล์และชื่อ':['Profile photo & name','头像和名字'],
+'เปลี่ยนรูปโปรไฟล์':['Change profile photo','更换头像'],
 'รวม':['Total','合计'],
 'แชท':['Chat','聊天'],
 'โดย':['by','由'],
@@ -1833,7 +1857,7 @@ function vHome(){
   if(isAdmin()) teamApps.push(['go','members','สมาชิก','users','c-slate',pendU]);
   const learn=[['go','zh','ภาษาจีน','chat','c-red',0],['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','match','จับคู่คำ','swap','c-violet',0],['go','speed','เทสเน็ต','gauge','c-teal',0],['go','game','เกมทายคำ','spark','c-indigo',0],['go','exam','ข้อสอบอังกฤษ','check','c-amber',0],['go','stories','นิทาน','clip','c-green',0],['go','free','คำศัพท์วันนี้','globe','c-blue',0]];
   const p=team?posts()[0]:null, mine=T.tasks.filter(t=>t.assignee===me.uid&&t.status!=='done').sort((a,b)=>String(a.due).localeCompare(String(b.due)));
-  return `<header class="hero"><div class="toprow"><span class="av">${initial(me.name)}</span><div class="who"><small>สวัสดีครับ</small><b>${esc(me.name)}</b><span class="tag"><i></i>${team?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div>
+  return `<header class="hero"><div class="toprow">${av(userOf(me.uid)||me)}<div class="who"><small>สวัสดีครับ</small><b>${esc(me.name)}</b><span class="tag"><i></i>${team?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div>
   <button class="ib" data-act="lang" aria-label="ภาษา" style="font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button>${team?`<button class="ib" data-act="go" data-v="${isLead()?'approve':'tasks'}" aria-label="การแจ้งเตือน">${ic('bell')}${(isLead()?pa:myOpen())?`<span class="dot">${isLead()?pa:myOpen()}</span>`:''}</button>`:''}</div></header>
   ${homeSummary()}${demoBanner()}
   ${section('ส่วนตัว','pp',personal,`<small class="lock">${ic('wallet')} ล็อกด้วย PIN</small>`)}
@@ -1871,6 +1895,25 @@ function compress(file){
     im.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error('อ่านรูปไม่ได้')); };
     im.src=u;
   });
+}
+/* one photo: compress to a given size (max side px, jpeg quality); square crop for avatars */
+function shrinkImg(file,max,q,square){
+  return new Promise((res,rej)=>{ const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{ let w=im.naturalWidth,h=im.naturalHeight,sx=0,sy=0,sw=w,sh=h;
+      if(square){ const m=Math.min(w,h); sx=(w-m)/2; sy=(h-m)/2; sw=sh=m; w=h=Math.min(max,m); } else { const k=Math.min(1,max/Math.max(w,h)); w=Math.round(w*k); h=Math.round(h*k); }
+      const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.drawImage(im,sx,sy,sw,sh,0,0,w,h); URL.revokeObjectURL(u);
+      let d=c.toDataURL('image/jpeg',q); if(d.length>600000) d=c.toDataURL('image/jpeg',.45); res(d); };
+    im.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error('อ่านรูปไม่ได้')); }; im.src=u; });
+}
+const showPic = d => { if(!safeImg(d)) return; $('#viewImg').src=d; $('#viewer').classList.add('on'); };
+const userOf = id => T.users.find(u=>u.id===id)||(T.me&&T.me.uid===id?T.me:null);
+const av = (u,cls='',st='') => { const p=u&&safeImg(u.pic); return `<span class="av ${cls} ${p?'pic':''}"${st?` style="${st}"`:''}>${p?`<img src="${p}" alt="">`:initial(u&&u.name)}</span>`; };
+/* one-photo field inside a form sheet: returns getter */
+function onePic(el,boxSel,inSel,init){
+  let cur=init||''; const box=el.querySelector(boxSel),inp=el.querySelector(inSel);
+  const draw=()=>{ box.innerHTML=cur?`<div class="pic one"><img src="${safeImg(cur)}" alt="รูปที่แนบ"><button type="button" class="rm" aria-label="ลบรูป">${ic('x')}</button></div>`:''; const rm=box.querySelector('.rm'); if(rm) rm.onclick=()=>{ cur=''; draw(); }; const im=box.querySelector('img'); if(im) im.onclick=()=>showPic(cur); };
+  inp.onchange=async()=>{ const f=inp.files[0]; inp.value=''; if(!f) return; try{ toast('กำลังย่อรูป…'); cur=await shrinkImg(f,1100,.68); draw(); }catch(e){ toast(e.message,'err'); } };
+  draw(); return ()=>cur;
 }
 function picker(el,arr){
   const box=el.querySelector('.pics.new'),inp=el.querySelector('.addpic input');
@@ -1976,7 +2019,7 @@ function reqRow(x,col,approve){
   const isL=col==='leaves';
   const what=isL?`${escR(x.type)} · ${sd(x.from)}${x.to&&x.to!==x.from?' – '+sd(x.to):''} (${num(x.days)} วัน)`:`${sd(x.date)} · ${num(x.hours)} ชม. · ${OTR[x.rate]||''}`;
   const imp=!isL&&!approve&&x.status==='approved'&&x.uid===T.me.uid;
-  return `<div class="row"><span class="bub">${ic(isL?'plane':'clock')}</span><span class="t"><b>${approve||x.uid!==T.me.uid?esc(nm(x.uid,x.name))+' · ':''}${what}</b><small>${esc(isL?x.reason:x.job)||'-'}${x.approverName?' · โดย '+esc(nm(x.approver,x.approverName)):''}</small>
+  return `<div class="row"><span class="bub">${ic(isL?'plane':'clock')}</span><span class="t"><b>${approve||x.uid!==T.me.uid?esc(nm(x.uid,x.name))+' · ':''}${what}</b><small>${esc(isL?x.reason:x.job)||'-'}${x.approverName?' · โดย '+esc(nm(x.approver,x.approverName)):''}</small>${isL&&safeImg(x.img)?`<button class="attach" data-act="leavePic" data-id="${esc(x.id)}"><img src="${safeImg(x.img)}" alt="">ดูไฟล์แนบ</button>`:''}
   ${approve?`<span class="acts" style="margin-top:8px"><button class="btn green sm" data-act="appr" data-col="${col}" data-id="${esc(x.id)}" data-st="approved">อนุมัติ</button><button class="btn ghost sm" data-act="appr" data-col="${col}" data-id="${esc(x.id)}" data-st="rejected">ไม่อนุมัติ</button></span>`:''}
   ${imp?(M.imp.includes(x.id)?'<small>ลงสมุดเงินแล้ว</small>':`<span class="acts" style="margin-top:8px"><button class="btn ghost sm" data-act="otImp" data-id="${esc(x.id)}">ลงสมุดเงิน&OT ของฉัน</button></span>`):''}
   ${!approve&&x.status==='pending'&&x.uid===T.me.uid?`<span class="acts" style="margin-top:8px"><button class="btn ghost sm" data-act="arm" data-go="reqDel" data-col="${col}" data-id="${esc(x.id)}">ยกเลิกคำขอ</button></span>`:''}</span>
@@ -2188,14 +2231,16 @@ function leaveNew(){
   sheet('ยื่นใบลา',`<form id="f"><label class="f">ประเภท</label>${radios('type',LTYPE.map(x=>[x,x]),'ลากิจ')}
   <div class="two"><div><label class="f" for="lf">ตั้งแต่</label><input id="lf" name="from" type="date" required value="${todayK()}"></div><div><label class="f" for="lt">ถึง</label><input id="lt" name="to" type="date" required value="${todayK()}"></div></div>
   <label class="f" for="lr">เหตุผล</label><textarea id="lr" name="reason" maxlength="300" required></textarea>
+  <label class="f">แนบรูป เช่น ใบรับรองแพทย์ (ไม่บังคับ)</label><div id="lpic"></div><label class="btn ghost sm" style="width:auto;display:inline-flex">${ic('img')} แนบรูป<input type="file" accept="image/*" id="lpin" hidden></label>
   <p class="note" id="ld"></p><div class="acts"><button class="btn" type="submit">ส่งใบลา</button></div></form>`,el=>{
+    const getLPic=el.querySelector('#lpin')?onePic(el,'#lpic','#lpin'):()=>'';
     const f=el.querySelector('#f'),days=()=>{ const v=Object.fromEntries(new FormData(f)); return Math.round((parse(v.to)-parse(v.from))/864e5)+1; };
     const upd=()=>{ const d=days(),t=new FormData(f).get('type'),q=quota()[t]; let m=d>0?`รวม ${d} วัน`:'วันที่สิ้นสุดต้องไม่ก่อนวันเริ่ม';
       if(d>0&&q){ const left=q-usedYear(T.me.uid,new Date().getFullYear(),true)[t]; m+=` · ${t}เหลือ ${left} วัน`+(d>left?' (เกินสิทธิ์)':''); }
       el.querySelector('#ld').textContent=tr(m); };
     f.oninput=upd; upd();
     f.onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f)),d=days(); if(d<1){ toast('วันที่สิ้นสุดต้องไม่ก่อนวันเริ่ม','err'); return; }
-      run(api.add('leaves',{uid:T.me.uid,name:T.me.name,team:T.me.team,type:v.type,from:v.from,to:v.to,days:d,reason:v.reason.trim(),status:'pending',createdAt:Date.now()})).then(ok=>{ if(ok){ closeSheet(); toast('ส่งใบลาแล้ว รอหัวหน้าอนุมัติ'); } }); };
+      run(api.add('leaves',Object.assign({uid:T.me.uid,name:T.me.name,team:T.me.team,type:v.type,from:v.from,to:v.to,days:d,reason:v.reason.trim(),status:'pending',createdAt:Date.now()},getLPic()?{img:getLPic()}:{}))).then(ok=>{ if(ok){ closeSheet(); toast('ส่งใบลาแล้ว รอหัวหน้าอนุมัติ'); } }); };
   });
 }
 function otNew(){
@@ -2224,7 +2269,7 @@ function pollBox(p){
 function vPosts(){
   const P=posts(); setTimeout(()=>markRead(P),600);
   return head('ประกาศ','',isLead()?`<button class="btn white sm" data-act="postNew">${ic('plus')} ประกาศ</button>`:'')
-   +`<section class="card">${P.length?P.map(p=>`<div class="row post" style="display:block"><b>${esc(p.title)}</b><p>${esc(p.body)}</p>${p.poll&&p.poll.length?pollBox(p):''}<small>${esc(nm(p.by,p.byName))} · ${p.team==='all'?'ทั้งบริษัท':'ทีม '+esc(p.team)} · ${ago(p.createdAt)}</small>
+   +`<section class="card">${P.length?P.map(p=>`<div class="row post" style="display:block"><b>${esc(p.title)}</b><p>${esc(p.body)}</p>${safeImg(p.img)?`<button class="postimg" data-act="postPic" data-id="${esc(p.id)}"><img src="${safeImg(p.img)}" alt="รูปประกาศ" loading="lazy"></button>`:''}${p.poll&&p.poll.length?pollBox(p):''}<small>${esc(nm(p.by,p.byName))} · ${p.team==='all'?'ทั้งบริษัท':'ทีม '+esc(p.team)} · ${ago(p.createdAt)}</small>
    ${canSeeReads(p)?(()=>{ const A=postAudience(p),r=A.filter(u=>p.rd&&p.rd[u.id]).length; return ` <button class="lnk rdb" data-act="readWho" data-id="${esc(p.id)}">👁 อ่านแล้ว ${r}/${A.length}</button>`; })():''}
    ${(isAdmin()||p.by===T.me.uid)?` <button class="lnk" data-act="arm" data-go="postDel" data-id="${esc(p.id)}">ลบ</button>`:''}</div>`).join(''):'<div class="empty">ยังไม่มีประกาศ</div>'}</section>`;
 }
@@ -2232,15 +2277,17 @@ function postNew(){
   const opts=isAdmin()?[['all','ทั้งบริษัท'],...teams().map(t=>[t,'ทีม '+t])]:[[T.me.team,'ทีม '+T.me.team]];
   sheet('ประกาศใหม่',`<form id="f"><label class="f" for="pt">หัวข้อ</label><input id="pt" name="title" required maxlength="100">
   <label class="f" for="pb">รายละเอียด</label><textarea id="pb" name="body" required maxlength="2000"></textarea>
+  <label class="f">รูปภาพ (ไม่บังคับ)</label><div id="ppic"></div><label class="btn ghost sm" style="width:auto;display:inline-flex">${ic('img')} แนบรูป<input type="file" accept="image/*" id="ppin" hidden></label>
   <label class="f">ส่งถึง</label>${radios('team',opts,opts[0][0])}
   <label class="chk" style="margin-top:12px"><input type="checkbox" id="pp"> เพิ่มโพลให้ทีมโหวต</label>
   <div id="ppo" hidden>${[1,2,3,4].map(i=>`<input name="o${i}" maxlength="60" placeholder="ตัวเลือก ${i}${i>2?' (ไม่บังคับ)':''}" style="margin-top:8px">`).join('')}</div>
   <div class="acts"><button class="btn" type="submit">ประกาศ</button></div></form>`,el=>{
     el.querySelector('#pp').onchange=e=>{ el.querySelector('#ppo').hidden=!e.target.checked; };
+    const getPic=onePic(el,'#ppic','#ppin');
     el.querySelector('#f').onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(e.target));
       const poll=el.querySelector('#pp').checked?[1,2,3,4].map(i=>(v['o'+i]||'').trim()).filter(Boolean).slice(0,4):[];
       if(el.querySelector('#pp').checked&&poll.length<2){ toast('โพลต้องมีอย่างน้อย 2 ตัวเลือก','err'); return; }
-      const doc={title:v.title.trim(),body:v.body.trim(),team:v.team,by:T.me.uid,byName:T.me.name,createdAt:Date.now()}; if(poll.length) doc.poll=poll;
+      const doc={title:v.title.trim(),body:v.body.trim(),team:v.team,by:T.me.uid,byName:T.me.name,createdAt:Date.now()}; if(poll.length) doc.poll=poll; if(getPic()) doc.img=getPic();
       run(api.add('posts',doc)).then(ok=>{ if(ok){ closeSheet(); toast('ประกาศแล้ว'); } }); };
   });
 }
@@ -2518,7 +2565,7 @@ function vTeam(){
 function vToday(team){
   const d=SH.day,ppl=teamPeople(team),off=[],dd=[],nn=[],none=[];
   ppl.forEach(u=>{ const a=awayOn(u.id,d),s=shiftOf(u,d); if(a) off.push([u,escR(a.type)]); else if(s==='O') off.push([u,'หยุด']); else if(s==='D') dd.push(u); else if(s==='N') nn.push(u); else none.push(u); });
-  const row=(u,tag,cls)=>`<div class="row"><span class="av" style="width:40px;height:40px;font-size:16px;background:var(--soft)">${initial(u.name)}</span><span class="t"><b>${esc(u.name)}${u.id===T.me.uid?' (ฉัน)':''}</b></span>${tag?`<span class="st ${cls}">${tag}</span>`:''}</div>`;
+  const row=(u,tag,cls)=>`<div class="row">${av(u,'','width:40px;height:40px;font-size:16px;background:var(--soft)')}<span class="t"><b>${esc(u.name)}${u.id===T.me.uid?' (ฉัน)':''}</b></span>${tag?`<span class="st ${cls}">${tag}</span>`:''}</div>`;
   const sec=(title,list,f)=>list.length?`<section class="card"><div class="hd"><h2>${title}</h2><b class="num">${list.length}</b></div>${list.map(f).join('')}</section>`:'';
   return `<div class="cyc" style="margin:12px 14px 0;background:var(--card);border:1px solid var(--line)"><button data-act="shDay" data-n="-1" aria-label="วันก่อน" style="color:var(--ink)">${ic('l')}</button><span style="color:var(--ink)">${d===todayK()?'วันนี้':sd(d)} · ${esc(WK[LANG][parse(d).getDay()])}</span><button data-act="shDay" data-n="1" aria-label="วันถัดไป" style="color:var(--ink)">${ic('r')}</button></div>
   ${sec('หยุด/ลา',off,([u,t])=>row(u,t,'rejected'))||`<section class="card"><div class="empty">ไม่มีใครหยุดหรือลา</div></section>`}
@@ -2832,7 +2879,8 @@ async function readSlip(file){
     const {data:{text}}=await w.recognize(file); await w.terminate(); toastProg(3,3,'กำลังอ่านสลิป');
     const r=parseSlip(text);
     if(!r.amount) toast('อ่านยอดเงินไม่เจอ กรอกเองได้เลย','err'); else toast('อ่านสลิปแล้ว ตรวจยอดก่อนบันทึก','ok');
-    txSheet('out',null,{amount:r.amount||'',date:r.date||W.day||todayK(),note:'โอนเงิน (สลิป)'});
+    let pic=''; try{ pic=await shrinkImg(file,1100,.68); }catch(e){}
+    txSheet('out',null,{amount:r.amount||'',date:r.date||W.day||todayK(),note:'โอนเงิน (สลิป)',pic});
   }catch(e){ console.warn(e); toast('อ่านสลิปไม่ได้: '+(e.message||e),'err'); }
 }
 function parseSlip(text){
@@ -2874,7 +2922,7 @@ function vWallet(){
   <div class="wtot"><span>จ่าย <b class="neg">฿${money(out).replace(/\.00$/,'')}</b></span><span>รับ <b class="pos">฿${money(inc).replace(/\.00$/,'')}</b></span><span>คงเหลือ <b class="${inc-out<0?'neg':'pos'}">฿${money(inc-out).replace(/\.00$/,'')}</b></span></div>
   <div class="cal wcal">${cells}</div></section>
   <section class="card"><div class="hd"><h2>${W.day===td?'วันนี้':sd(W.day)}</h2><button class="lnk" data-act="tx" data-type="out">+ เพิ่ม</button></div>
-  ${dayL.length?dayL.map(t=>`<button class="row" data-act="tx" data-type="${t.type}" data-id="${esc(t.id)}"><span class="bub ${t.type}" style="${t.type==='out'?`color:${CAT_COLORS[t.cat]||''}`:''}">${ic(t.type)}</span><span class="t"><b>${t.note?esc(t.note):escR(t.cat)}</b><small>${escR(t.cat)}</small></span><span class="amt ${t.type==='in'?'pos':'neg'}">${t.type==='in'?'+':'−'}${money(t.amount)}</span></button>`).join(''):'<div class="empty">ยังไม่มีรายการวันนี้</div>'}</section>
+  ${dayL.length?dayL.map(t=>`<button class="row" data-act="tx" data-type="${t.type}" data-id="${esc(t.id)}"><span class="bub ${t.type}" style="${t.type==='out'?`color:${CAT_COLORS[t.cat]||''}`:''}">${ic(t.type)}</span><span class="t"><b>${t.note?esc(t.note):escR(t.cat)}${t.pic?` <span class="pbadge">${ic('img')}</span>`:''}</b><small>${escR(t.cat)}</small></span><span class="amt ${t.type==='in'?'pos':'neg'}">${t.type==='in'?'+':'−'}${money(t.amount)}</span></button>`).join(''):'<div class="empty">ยังไม่มีรายการวันนี้</div>'}</section>
   <section class="card"><div class="hd"><h2>รายจ่ายเดือนนี้</h2><b class="num neg">฿${money(out).replace(/\.00$/,'')}</b></div>${donut(cl,out)}</section>`;
 }
 
@@ -3041,16 +3089,21 @@ function txSheet(type,id,pre){
   <label class="f" for="xa">จำนวนเงิน (฿)</label><input id="xa" name="amount" type="text" inputmode="decimal" required autocomplete="off" placeholder="เช่น 120+35" value="${t?esc(t.amount):pre.amount?esc(pre.amount):''}" style="font:600 22px Prompt"><div class="calc" id="xcalc"></div>
   <label class="f">หมวด</label><div id="xc">${cats(type)}</div>
   <div class="two"><div><label class="f" for="xd">วันที่</label><input id="xd" name="date" type="date" required value="${t?esc(t.date):esc(pre.date||W.day||todayK())}"></div><div><label class="f" for="xn">โน้ต</label><input id="xn" name="note" maxlength="80" value="${t?esc(t.note):''}"></div></div>
+  <label class="f">รูปใบเสร็จ (ไม่บังคับ)</label><div id="xpic">${t&&t.pic?'<div class="note">กำลังโหลดรูป…</div>':''}</div><label class="btn ghost sm" style="width:auto;display:inline-flex">${ic('img')} แนบรูป<input type="file" accept="image/*" id="xpin" hidden></label>
   <div class="acts">${t?`<button class="btn ghost" type="button" data-act="arm" data-go="txDel" data-id="${esc(t.id)}">ลบ</button>`:''}<button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
     const f=el.querySelector('#f');
+    let getX=onePic(el,'#xpic','#xpin',pre.pic||''),hadPic=!!(t&&t.pic);
+    if(t&&t.pic) api.get('receipts',mUid+'_'+t.id).then(r=>{ if(r&&safeImg(r.data)&&document.body.contains(f)) getX=onePic(el,'#xpic','#xpin',r.data); else if(document.body.contains(f)) el.querySelector('#xpic').innerHTML=''; }).catch(()=>{ el.querySelector('#xpic').innerHTML=''; });
     f.querySelectorAll('input[name=type]').forEach(r=>r.onchange=()=>{ el.querySelector('#xc').innerHTML=cats(r.value); });
     const xa=el.querySelector('#xa'),xc=el.querySelector('#xcalc'); const sh=()=>{ const v=xa.value,r=calcExpr(v); xc.textContent=/[+\-*x×/]/.test(v.replace(/^-/,''))&&r>0?'= '+money(r)+' ฿':''; }; xa.addEventListener('input',sh); sh();
     if(!t&&pre.note) el.querySelector('#xn').value=pre.note;
     if(!t) setTimeout(()=>{ try{ xa.focus(); }catch(e){} },60);
     f.onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f));
       const amt=calcExpr(v.amount); if(!(amt>0)){ toast('จำนวนเงินไม่ถูกต้อง','err'); shake(el.querySelector('#xa')); return; }
-      const o={type:v.type,cat:v.cat,amount:amt,date:v.date,note:v.note.trim()};
-      if(t) Object.assign(t,o); else M.tx.push({id:uid(),at:Date.now(),...o});
+      const o={type:v.type,cat:v.cat,amount:amt,date:v.date,note:v.note.trim()},pic=getX(),id=t?t.id:uid();
+      if(t) Object.assign(t,o); else M.tx.push({id,at:Date.now(),...o});
+      const tx=M.tx.find(x=>x.id===id); if(pic){ tx.pic=1; api.set('receipts',mUid+'_'+id,{uid:mUid,data:pic,at:Date.now()}).catch(e=>toast('บันทึกรูปไม่ได้: '+(e.code||e.message),'err')); }
+      else { delete tx.pic; if(hadPic) api.del('receipts',mUid+'_'+id).catch(()=>{}); }
       W.day=o.date; W.m=o.date.slice(0,7); mSave(); closeSheet(); toast('บันทึกแล้ว'); };
   });
 }
@@ -3092,21 +3145,29 @@ function vMore(){
   const items=isTeam()?[['go','team','cal','ตารางกะ/ทีม',0],['go','leave','plane','ลางาน',0],['go','ot','clock','ขออนุมัติ OT',0],['go','posts','mega','ประกาศ',0]]:[];
   if(isLead()) items.push(['go','approve','check','รออนุมัติ',pa],['go','members','users',isAdmin()?'จัดการสมาชิก':'สมาชิกทีม',isAdmin()?T.users.filter(u=>u.role==='pending'&&u.mode!=='personal').length:0]);
   if(isLead()) items.push(['go','dash','chart','แดชบอร์ดทีม',0]);
-  items.push(['notif','','bell','แจ้งเตือนในมือถือ',0],['go','speed','gauge','ทดสอบความเร็วเน็ต',0],['theme','','moon','โหมดกลางคืน',0],['lang','','globe','ภาษา',0],['mset','','gear','ตั้งค่าเงินเดือน & OT',0],['pinChange','','wallet',M.pin?'เปลี่ยน PIN เงินเดือน':'ตั้ง PIN เงินเดือน',0],['backup','','dl','สำรอง/กู้คืนข้อมูลเงิน',0],['install','','dl','ติดตั้งแอปลงมือถือ',0],['profile','','users','แก้ชื่อที่แสดง',0]);
-  return `<header class="hero sm"><div class="toprow"><span class="av">${initial(me.name)}</span><div class="who"><b>${esc(me.name)}</b><small>${esc(me.email)}</small><span class="tag"><i></i>${isTeam()?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div></div></header>
+  items.push(['notif','','bell','แจ้งเตือนในมือถือ',0],['go','speed','gauge','ทดสอบความเร็วเน็ต',0],['theme','','moon','โหมดกลางคืน',0],['lang','','globe','ภาษา',0],['mset','','gear','ตั้งค่าเงินเดือน & OT',0],['pinChange','','wallet',M.pin?'เปลี่ยน PIN เงินเดือน':'ตั้ง PIN เงินเดือน',0],['backup','','dl','สำรอง/กู้คืนข้อมูลเงิน',0],['install','','dl','ติดตั้งแอปลงมือถือ',0],['profile','','users','รูปโปรไฟล์และชื่อ',0]);
+  return `<header class="hero sm"><div class="toprow"><button class="avbtn" data-act="profile" aria-label="เปลี่ยนรูปโปรไฟล์">${av(userOf(me.uid)||me)}<i>${ic('img')}</i></button><div class="who"><b>${esc(me.name)}</b><small>${esc(me.email)}</small><span class="tag"><i></i>${isTeam()?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div></div></header>
   ${demoBanner()}<section class="card">${items.map(([a,v,i,l,b])=>`<button class="row" data-act="${a}" data-v="${v}"><span class="bub">${ic(i)}</span><span class="t"><b>${l}</b></span>${b?`<span class="st rejected">${b}</span>`:''}${a==='theme'?`<span class="sw ${applyTheme()?'on':''}" role="switch" aria-checked="${applyTheme()}"></span>`:a==='notif'?`<span class="sw ${NOTIF.on()?'on':''}" role="switch" aria-checked="${NOTIF.on()}"></span>`:ic('r')}</button>`).join('')}</section>
   <section class="card"><button class="row" data-act="logout"><span class="bub out">${ic('out2')}</span><span class="t"><b>${DEMO?'สลับผู้ใช้ (โหมดทดลอง)':'ออกจากระบบ'}</b></span></button></section>`;
 }
 function installSheet(){
   sheet('ติดตั้งเป็นแอป',`${deferred?`<button class="btn full" data-act="doInstall">${ic('dl')} ติดตั้งเลย</button>`:''}
   <h3 style="margin-top:14px">Android (Chrome)</h3><p class="note" style="margin-top:0">แตะเมนู ⋮ มุมขวาบน แล้วเลือก "เพิ่มลงในหน้าจอหลัก" หรือ "ติดตั้งแอป"</p>
-  <h3>iPhone (Safari)</h3><p class="note" style="margin-top:0">แตะปุ่มแชร์ด้านล่าง แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p>
+  <h3>iPhone / iPad (Safari)</h3><ol class="note" style="margin-top:0;padding-left:20px"><li>เปิดลิงก์ด้วย <b>Safari</b> (ถ้าเปิดจาก LINE ให้กด ⋯ แล้วเลือก "เปิดใน Safari")</li><li>แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรขึ้น) ที่แถบล่าง</li><li>เลือก <b>เพิ่มไปยังหน้าจอโฮม</b> แล้วกด <b>เพิ่ม</b></li><li>เปิดแอปจากไอคอนบนหน้าจอโฮมเสมอ การแจ้งเตือนต้องใช้ iOS 16.4 ขึ้นไป</li></ol>
+  <a class="btn ghost full" href="install.html" target="_blank" rel="noopener">${ic('ext')} เปิดหน้าแนะนำการติดตั้ง (มีรูปประกอบ)</a>
   <p class="note">ต้องเปิดจากลิงก์เว็บของแอปที่อัปโหลดขึ้นโฮสต์แล้ว (https) ถ้าเปิดจากหน้าตัวอย่างใน Claude จะติดตั้งไม่ได้</p>`);
 }
 function profileSheet(){
-  sheet('แก้ชื่อที่แสดง',`<form id="f"><label class="f" for="pn">ชื่อ</label><input id="pn" name="name" required maxlength="40" value="${esc(T.me.name)}"><div class="acts"><button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
+  const u=userOf(T.me.uid)||T.me; let pic=safeImg(u.pic)||'';
+  sheet('รูปโปรไฟล์และชื่อ',`<form id="f"><div class="pfp"><span id="pfv"></span><div><label class="btn ghost sm pfb">${ic('img')} เลือกรูป<input type="file" accept="image/*" id="pfi" hidden></label><button type="button" class="lnk" id="pfr">ลบรูป</button></div></div>
+  <label class="f" for="pn">ชื่อ</label><input id="pn" name="name" required maxlength="40" value="${esc(T.me.name)}"><div class="acts"><button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
+    const draw=()=>{ el.querySelector('#pfv').innerHTML=av({name:el.querySelector('#pn').value,pic},'xl'); el.querySelector('#pfr').hidden=!pic; };
+    el.querySelector('#pfi').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; try{ pic=await shrinkImg(f,192,.8,true); draw(); }catch(err){ toast(err.message,'err'); } };
+    el.querySelector('#pfr').onclick=()=>{ pic=''; draw(); };
+    el.querySelector('#pn').oninput=draw; draw();
     el.querySelector('#f').onsubmit=e=>{ e.preventDefault(); const n=new FormData(e.target).get('name').trim(); if(!n) return;
-      run(api.upd('users',T.me.uid,{name:n})).then(ok=>{ if(ok){ closeSheet(); toast('เปลี่ยนชื่อแล้ว'); } }); };
+      const o={name:n}; if(pic) o.pic=pic; else if(u.pic) o.pic=DEMO?'':firebase.firestore.FieldValue.delete();
+      run(api.upd('users',T.me.uid,o)).then(ok=>{ if(ok){ if(DEMO){ T.me.name=n; T.me.pic=pic; } closeSheet(); toast('บันทึกแล้ว'); } }); };
   });
 }
 
@@ -3134,15 +3195,17 @@ const ARMED={
   postDel:d=>run(api.del('posts',d.id)),
   swDel:d=>run(api.del('swaps',d.id)).then(ok=>ok&&toast('ลบแล้ว')),
   msgDel:d=>run(api.del('chat',d.id)).then(ok=>{ if(ok){ closeSheet(); toast('ลบแล้ว'); } }),
-  txDel:d=>{ M.tx=M.tx.filter(x=>x.id!==d.id); mSave(); closeSheet(); toast('ลบแล้ว'); },
+  txDel:d=>{ const x=M.tx.find(t=>t.id===d.id); if(x&&x.pic) api.del('receipts',mUid+'_'+x.id).catch(()=>{}); M.tx=M.tx.filter(t=>t.id!==d.id); mSave(); closeSheet(); toast('ลบแล้ว'); },
   mClear:()=>{ M.work={}; M.tx=[]; delete M.sample; mSave(); toast('ล้างข้อมูลตัวอย่างแล้ว'); }
 };
 const ACT={
+  postPic:d=>{ const p=posts().find(x=>x.id===d.id); if(p) showPic(p.img); },
+  leavePic:d=>{ const x=T.leaves.find(l=>l.id===d.id); if(x) showPic(x.img); },
   vote:d=>{ const p=posts().find(x=>x.id===d.id); if(!p) return; const i=+d.i; if(p.pv&&p.pv[T.me.uid]===i) return;
     p.pv={...(p.pv||{}),[T.me.uid]:i}; render(); run(api.upd('posts',p.id,{['pv.'+T.me.uid]:i})); },
   readWho:d=>{ const p=posts().find(x=>x.id===d.id); if(!p) return; const A=postAudience(p),R=A.filter(u=>p.rd&&p.rd[u.id]).sort((a,b)=>p.rd[b.id]-p.rd[a.id]),N=A.filter(u=>!(p.rd&&p.rd[u.id]));
-    sheet('คนที่อ่านประกาศ',`<p class="note" style="margin-top:0">${esc(p.title)}</p><h3>อ่านแล้ว (${R.length})</h3>${R.map(u=>`<div class="row"><span class="av sm">${initial(u.name)}</span><span class="t"><b>${esc(u.name)}</b><small>${esc(u.team||'')} · ${ago(p.rd[u.id])}</small></span></div>`).join('')||'<div class="empty">ยังไม่มีใครอ่าน</div>'}
-    <h3 style="margin-top:14px">ยังไม่อ่าน (${N.length})</h3>${N.map(u=>`<div class="row"><span class="av sm off">${initial(u.name)}</span><span class="t"><b>${esc(u.name)}</b><small>${esc(u.team||'')}</small></span></div>`).join('')||'<div class="empty">อ่านครบทุกคนแล้ว</div>'}`); },
+    sheet('คนที่อ่านประกาศ',`<p class="note" style="margin-top:0">${esc(p.title)}</p><h3>อ่านแล้ว (${R.length})</h3>${R.map(u=>`<div class="row">${av(u,'sm')}<span class="t"><b>${esc(u.name)}</b><small>${esc(u.team||'')} · ${ago(p.rd[u.id])}</small></span></div>`).join('')||'<div class="empty">ยังไม่มีใครอ่าน</div>'}
+    <h3 style="margin-top:14px">ยังไม่อ่าน (${N.length})</h3>${N.map(u=>`<div class="row">${av(u,'sm off')}<span class="t"><b>${esc(u.name)}</b><small>${esc(u.team||'')}</small></span></div>`).join('')||'<div class="empty">อ่านครบทุกคนแล้ว</div>'}`); },
   pollWho:d=>{ const p=posts().find(x=>x.id===d.id); if(!p) return; const pv=p.pv||{};
     sheet('ผลโหวต',`<p class="note" style="margin-top:0">${esc(p.title)}</p>${(p.poll||[]).map((o,i)=>{ const who=Object.keys(pv).filter(u=>pv[u]===i);
       return `<h3>${esc(o)} (${who.length})</h3><p class="note" style="margin-top:0">${who.map(u=>esc(nm(u,''))||'?').join(', ')||'-'}</p>`; }).join('')}`); },

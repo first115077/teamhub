@@ -11,6 +11,7 @@ service cloud.firestore {
     function isLead() { return active() && me().role in ['lead', 'admin']; }
     function myTeam(t) { return me().team == t; }
     function str(v, max) { return v is string && v.size() <= max; }
+    function isImg(v, max) { return v is string && v.size() < max && v.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'); }
     function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
     function d() { return request.resource.data; }
 
@@ -26,10 +27,12 @@ service cloud.firestore {
                         && d().role in ['pending', 'staff', 'lead', 'admin']
                         && (!('mode' in d()) || d().mode in ['personal', 'team'])
                         && str(d().team, 40) && d().team != 'all'
-                        && str(d().name, 40) && d().name.size() > 0)
-                    || (signedIn() && request.auth.uid == uid && onlyChanges(['name', 'mode'])
                         && str(d().name, 40) && d().name.size() > 0
-                        && (!('mode' in d()) || d().mode in ['personal', 'team']));
+                        && (!('pic' in d()) || isImg(d().pic, 80000)))
+                    || (signedIn() && request.auth.uid == uid && onlyChanges(['name', 'mode', 'pic'])
+                        && str(d().name, 40) && d().name.size() > 0
+                        && (!('mode' in d()) || d().mode in ['personal', 'team'])
+                        && (!('pic' in d()) || isImg(d().pic, 80000)));
       allow delete: if isAdmin();
     }
 
@@ -90,7 +93,8 @@ service cloud.firestore {
       allow create: if newRequest()
                     && str(d().type, 30) && str(d().reason, 300)
                     && d().days is number && d().days >= 1 && d().days <= 366
-                    && d().from is string && d().to is string;
+                    && d().from is string && d().to is string
+                    && (!('img' in d()) || isImg(d().img, 900000));
       allow update: if canDecide();
       allow delete: if isAdmin() || (resource.data.uid == request.auth.uid && resource.data.status == 'pending');
     }
@@ -112,6 +116,7 @@ service cloud.firestore {
                     && str(d().title, 100) && str(d().body, 2000)
                     && (isAdmin() || myTeam(d().team))
                     && !('rd' in d()) && !('pv' in d())
+                    && (!('img' in d()) || isImg(d().img, 900000))
                     && (!('poll' in d()) || (d().poll is list && d().poll.size() >= 2 && d().poll.size() <= 4
                         && str(d().poll[0], 60) && str(d().poll[1], 60)
                         && (d().poll.size() < 3 || str(d().poll[2], 60))
@@ -218,6 +223,13 @@ service cloud.firestore {
     }
 
     // meta/* is only written by the notification sender (service account); no client access
+    // Receipt photos for the personal money diary: owner only, id = <uid>_<entry id>
+    match /receipts/{id} {
+      allow read, delete: if signedIn() && id.matches('^' + request.auth.uid + '_[A-Za-z0-9]+$');
+      allow create, update: if signedIn() && id.matches('^' + request.auth.uid + '_[A-Za-z0-9]+$')
+                    && d().uid == request.auth.uid && isImg(d().data, 900000);
+    }
+
     // Personal pay data: owner only (admins cannot see it)
     match /money/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
