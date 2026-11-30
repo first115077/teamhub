@@ -625,6 +625,15 @@ details.mg2[open]{border-color:color-mix(in srgb,var(--n2) 45%,transparent)}deta
 .plt2{flex:1;text-align:left;background:none;border:0;color:var(--ink);font:inherit;padding:0;cursor:pointer;display:flex;flex-direction:column}
 .plt2 small{color:var(--mute);font-size:12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.plr.done .plt2 b{text-decoration:line-through;color:var(--mute)}
 .plr.hi:not(.done) .plt2 b{color:#fde68a}.pltm{font:600 12px "Chakra Petch",sans-serif;color:var(--n1)}.pltag{background:color-mix(in srgb,var(--n2) 22%,transparent);color:var(--blue);border-radius:6px;padding:0 6px}
+
+.rdb2{display:inline-block;margin-top:4px;font-size:11.5px;color:var(--n1);font-weight:600}.rdb2.done{color:var(--green)}.qb.rdq{display:block;height:4px;margin-top:4px;max-width:160px}
+.rdnow{text-align:right;font-size:12px;color:var(--mute);margin-bottom:6px}.rdnow b{color:var(--n1)}
+.qtc{position:relative;padding:4px 0}.qtx{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:500 18px/1.45 Georgia,"Times New Roman",serif;padding:0;cursor:pointer}
+.qtc.big .qtx{font-size:22px}.qm{color:var(--n2);font-size:1.2em}.qth{margin:8px 0 2px;color:var(--mute);font-size:14.5px}.qth.big{font-size:16px;color:var(--ink);margin-top:14px}
+.qby{display:block;color:var(--n1);font-style:italic;margin-top:4px}.qact{display:flex;align-items:center;gap:8px;margin-top:10px}.qact .ib.sm{font-size:17px;line-height:1;width:36px;height:36px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.qact .ib.sm.on{border-color:#fbbf24}.qact .lnk{margin-left:auto;font-size:13px}.qhr{border:0;border-top:1px dashed var(--line);margin:14px 0}
+.qtc.heal .qm{color:#f472b6}.qtc.work .qm{color:var(--amber)}
+.qread .ruby{gap:12px 4px}.qread .wd .en{font:600 22px Georgia,"Times New Roman",serif}
 @media (prefers-reduced-motion:reduce){.hero::before,h1.xd span,.sp-name span,.login .logo.gl{animation:none}}
 
 </style>
@@ -1485,6 +1494,19 @@ const D = {
 'แก้ไขงาน':['Edit task','编辑任务'],
 'บันทึกประจำวัน':['Daily note','每日记录'],
 'แพลนเนอร์':['Planner','计划'],
+'ฮีลใจ กำลังใจ การทำงาน มีคำอ่านและคำแปลทุกคำ แชร์เป็นรูปได้':['Healing, motivation and work quotes with Thai reading and meaning for every word; share as an image','治愈、励志、工作名言，每个词都有泰文读音和释义，可分享为图片'],
+'ที่ชอบ':['Favourite','收藏'],
+'ถัดไป':['Next','下一条'],
+'ก่อนหน้า':['Previous','上一条'],
+'แชร์เป็นรูป':['Share as image','分享为图片'],
+'🔊 ฟังทั้งประโยค':['🔊 Play sentence','🔊 播放整句'],
+'☆ เก็บไว้':['☆ Save','☆ 收藏'],
+'⭐ ที่ชอบ':['⭐ Favourites','⭐ 收藏'],
+'🛠️ การทำงาน':['🛠️ Work','🛠️ 工作'],
+'🔥 กำลังใจ':['🔥 Motivation','🔥 励志'],
+'💗 ฮีลใจ':['💗 Healing','💗 治愈'],
+'คำคมภาษาอังกฤษ':['English quotes','英文名言'],
+'คำคมวันนี้':['Quote of the day','今日名言'],
 'รวม':['Total','合计'],
 'แชท':['Chat','聊天'],
 'โดย':['by','由'],
@@ -2052,7 +2074,7 @@ function render(){
   if(view==='money'&&!PIN.ok) view='home';
   if(!isTeam()&&!PERSONAL_VIEWS.includes(view)) view='home';
   const qv=$('#qIn')?$('#qIn').value:'',qf=document.activeElement&&document.activeElement.id==='qIn';
-  const V={exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,g2048:v2048,planner:vPlanner,repair:vRepair,machine:vMachine,speed:vSpeed,riddle:vRiddle,match:vMatch,dash:vDash,zh:vZh,zhgame:vZhGame,zhlesson:vZhLesson,zhstory:vZhStory,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
+  const V={exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,quotes:vQuotes,quote:vQuote,g2048:v2048,planner:vPlanner,repair:vRepair,machine:vMachine,speed:vSpeed,riddle:vRiddle,match:vMatch,dash:vDash,zh:vZh,zhgame:vZhGame,zhlesson:vZhLesson,zhstory:vZhStory,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
   main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view);
@@ -2578,8 +2600,9 @@ const LEISURE=[
 ];
 function vFree(){
   return `<header class="hero sm"><div class="toprow"><h1>ยามว่าง</h1></div></header>
-  ${xpCard(true)}${dwCard()}
+  ${xpCard(true)}${quoteDaily()}${dwCard()}
   <section class="card">
+  <button class="row" data-act="go" data-v="quotes"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-pink">${ic('spark')}</span></span><span class="t"><b>คำคมภาษาอังกฤษ</b><small>ฮีลใจ กำลังใจ การทำงาน มีคำอ่านและคำแปลทุกคำ แชร์เป็นรูปได้</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="g2048"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-amber">${ic('grid')}</span></span><span class="t"><b>2048</b><small>ปัดรวมตัวเลขให้ถึง 2048 เกมฝึกสมองสุดฮิต</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="zh"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-red">${ic('chat')}</span></span><span class="t"><b>ภาษาจีน: ฝึกพูดและนิทาน</b><small>ประโยคใช้จริง 64 ประโยค นิทานสุภาษิตจีน 6 เรื่อง มีพินอินและคำแปล</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="riddle"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-pink">${ic('bulb')}</span></span><span class="t"><b>เกมทายปริศนา</b><small>อะไรเอ่ย? อ่านปริศนาแล้วเลือกภาพที่ถูก มีคำศัพท์อังกฤษให้ด้วย</small></span>${ic('r')}</button>
@@ -2597,9 +2620,8 @@ const say = t => { try{ const u=new SpeechSynthesisUtterance(t); u.lang='en-US';
 const G={cat:'all',w:null,got:new Set(),lives:6,score:0,streak:0,best:num(ls.get('g-best')),recent:[],done:false,won:false};
 const catName = c => { const x=LEI.cats[c]; return x?x[LANG==='th'?0:LANG==='en'?1:2]:''; };
 function newWord(){
-  let pool=LEI.words.filter(w=>(G.cat==='all'||w.c===G.cat)&&!G.recent.includes(w.w));
-  if(!pool.length){ G.recent=[]; pool=LEI.words.filter(w=>G.cat==='all'||w.c===G.cat); }
-  G.w=pool[Math.floor(Math.random()*pool.length)]; G.recent=[G.w.w,...G.recent].slice(0,60);
+  const pool=LEI.words.filter(w=>G.cat==='all'||w.c===G.cat),k=deckDraw('w-'+G.cat,pool.map(w=>w.w),1)[0];
+  G.w=pool.find(w=>w.w===k)||pool[0]; G.recent=[G.w.w,...G.recent].slice(0,60);
   G.got=new Set(); G.lives=6; G.done=false; G.won=false;
 }
 function gCheck(){
@@ -2626,8 +2648,8 @@ function vGame(){
 /* riddle game ("อะไรเอ่ย") */
 const RG={q:[],i:0,pick:null,score:0,streak:0,ok:0,hints:3,hid:[],best:+(ls.get('rg-best')||0),done:false,loading:false};
 const rgIcon=n=>`<svg viewBox="0 0 32 32" aria-hidden="true">${(window.RID&&RID.icons[n])||''}</svg>`;
-function rgNew(){ const it=RID.items.slice(); for(let i=it.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [it[i],it[j]]=[it[j],it[i]]; }
-  RG.q=it.slice(0,10).map(x=>{ const o=RID.items.filter(y=>y.i!==x.i).sort(()=>Math.random()-.5).slice(0,3).concat([x]).sort(()=>Math.random()-.5); return {x,o}; });
+function rgNew(){ const ids=deckDraw('rg',RID.items.map(x=>x.i),10),it=ids.map(i=>RID.items.find(x=>x.i===i));
+  RG.q=it.map(x=>{ const o=RID.items.filter(y=>y.i!==x.i).sort(()=>Math.random()-.5).slice(0,3).concat([x]).sort(()=>Math.random()-.5); return {x,o}; });
   Object.assign(RG,{i:0,pick:null,score:0,streak:0,ok:0,hints:3,hid:[],done:false}); }
 function vRiddle(){
   const hd=`<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="free" aria-label="กลับ">${ic('l')}</button><h1>ทายปริศนา</h1></div></header>`;
@@ -2652,7 +2674,7 @@ function vRiddle(){
 }
 /* picture ↔ English word memory game */
 const MG={cards:[],open:[],got:new Set(),moves:0,t0:0,t:0,iv:null,done:false,lock:false,best:+(ls.get('mg-best')||0),n:6};
-function mgNew(){ const it=RID.items.slice().sort(()=>Math.random()-.5).slice(0,MG.n);
+function mgNew(){ const it=deckDraw('mg',RID.items.map(x=>x.i),MG.n).map(i=>RID.items.find(x=>x.i===i));
   MG.cards=it.flatMap(x=>[{k:x.i,p:1,x},{k:x.i,p:0,x}]).sort(()=>Math.random()-.5);
   Object.assign(MG,{open:[],got:new Set(),moves:0,t0:0,t:0,done:false,lock:false}); clearInterval(MG.iv); MG.iv=null; }
 const mgTime=ms=>{ const s=Math.floor(ms/1000); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
@@ -2692,7 +2714,7 @@ function vZh(){
     <h2>เกมทายคำศัพท์ภาษาจีน</h2><p class="note">ดูภาพแล้วเลือกคำจีน หรือฟังเสียงแล้วเลือกภาพ รอบละ 10 ข้อ</p>
     <div class="stats" style="margin:12px 0"><div><b>${ZG.best}</b><span>สถิติสูงสุด</span></div><div><b>${ZG.played}</b><span>เล่นไปแล้ว (รอบ)</span></div><div><b>${ZH.words.length}</b><span>คำศัพท์</span></div></div>
     <button class="btn full" data-act="zgStart">${ic('play')} เริ่มเล่น</button></section>`;
-  if(ZS.tab==='story') return hd+`<section class="card">${ZH.stories.map(x=>`<button class="row" data-act="zhStory" data-id="${x.id}"><span class="thumb">${ZH.art[x.art]||''}</span><span class="t"><b class="zhT">${esc(x.zh)}</b><small>${esc(x.py)} · ${esc(zhL(x))}</small></span>${ic('r')}</button>`).join('')}</section>
+  if(ZS.tab==='story') return hd+`<section class="card">${ZH.stories.map(x=>`<button class="row" data-act="zhStory" data-id="${x.id}"><span class="thumb">${ZH.art[x.art]||''}</span><span class="t"><b class="zhT">${esc(x.zh)}</b><small>${esc(x.py)} · ${esc(zhL(x))}</small>${rdBadge('zh-'+x.id)}</span>${ic('r')}</button>`).join('')}</section>
     <p class="note" style="margin:0 18px">แตะคำเพื่อฟังเสียง · แตะ ▶ เพื่อฟังทั้งประโยค</p>`;
   const ok=zhOk(),all=ZH.lessons.reduce((n,l)=>n+l.p.length,0),done=ZH.lessons.reduce((n,l)=>n+l.p.filter((_,i)=>ok.has(l.id+':'+i)).length,0);
   return hd+`<section class="card zhsum"><div><b>${done}</b><span>/ ${all} ประโยค</span></div><p>พูดผ่าน 80% ขึ้นไปจะนับว่าผ่าน</p><span class="qb"><em style="width:${done/all*100}%"></em></span></section>
@@ -2745,13 +2767,13 @@ function vZhStory(){
   return hd0(esc(x.zh))+`<section class="card"><div class="art">${ZH.art[x.art]||''}</div>
   <div class="zid"><b class="zhT">${esc(x.zh)}</b><span>${esc(x.py)}</span>${ZS.thr&&x.tr?`<em>${esc(x.tr)}</em>`:''}<small>${esc(zhL(x))}</small></div>
   <div class="chips" style="padding:0;margin-top:8px"><button class="chip ${ZS.read?'on':''}" data-act="zhRead">พินอิน</button><button class="chip ${ZS.thr?'on':''}" data-act="zhThr">คำอ่านไทย</button><button class="chip ${ZS.mean?'on':''}" data-act="zhMean">คำแปล</button><button class="chip ${ZS.slow?'on':''}" data-act="zhSlow">เสียงช้า</button><button class="chip" data-act="zhSay" data-t="${esc(full)}">ฟังทั้งเรื่อง</button><button class="chip" data-act="shush">หยุดเสียง</button></div></section>
-  <section class="card">${body}</section>
+  <section class="card" id="sbody"><div class="rdnow">${L3('อ่านแล้ว','Read','已读')} <b id="rdNow">${rdPct('zh-'+x.id)}%</b></div>${body}</section>
   <section class="card moral"><h3>สำนวนนี้หมายถึง</h3><p style="margin:0 0 8px">${esc(x.idiom)}</p><h3>นิทานเรื่องนี้สอนให้รู้ว่า</h3><p style="margin:0">${esc(x.moral)}</p></section>`;
 }
 
 /* Chinese picture-word game */
 const ZG={q:[],i:0,pick:null,score:0,streak:0,ok:0,best:+(ls.get('zg-best')||0),played:+(ls.get('zg-n')||0),done:false};
-function zgNew(){ const W=ZH.words.slice().sort(()=>Math.random()-.5).slice(0,10);
+function zgNew(){ const W=deckDraw('zg',ZH.words.map(x=>x.i),10).map(i=>ZH.words.find(x=>x.i===i));
   ZG.q=W.map((w,k)=>({w,mode:k%2?'audio':'pic',o:ZH.words.filter(y=>y.i!==w.i).sort(()=>Math.random()-.5).slice(0,3).concat([w]).sort(()=>Math.random()-.5)}));
   Object.assign(ZG,{i:0,pick:null,score:0,streak:0,ok:0,done:false}); }
 const zgSayQ=()=>{ const q=ZG.q[ZG.i]; if(q&&q.mode==='audio') setTimeout(()=>sayZh(q.w.h),350); };
@@ -2778,6 +2800,18 @@ function vZhGame(){
 }
 
 const L3=(th,en,zh)=>LANG==='th'?th:LANG==='en'?en:(zh||en);
+/* shuffled deck per game, saved per device: every item is used once before any repeats */
+function deckDraw(key,ids,n){
+  let d=null; try{ d=JSON.parse(ls.get('deck:'+key)); }catch(e){}
+  const sig=ids.length+':'+ids.slice(0,3).join('|');
+  if(!d||d.sig!==sig||!Array.isArray(d.o)) d={sig,o:[],i:0};
+  const out=[];
+  while(out.length<Math.min(n,ids.length)){
+    if(d.i>=d.o.length){ const last=new Set(d.o.slice(-Math.min(10,Math.floor(ids.length/3)))); let o=ids.slice().sort(()=>Math.random()-.5); o=[...o.filter(x=>!last.has(x)),...o.filter(x=>last.has(x))]; d.o=o; d.i=0; }
+    const x=d.o[d.i++]; if(!out.includes(x)) out.push(x);
+  }
+  ls.set('deck:'+key,JSON.stringify(d)); return out;
+}
 /* ===== XP, levels, daily streak and badges (shared by every game and lesson) ===== */
 let XP={xp:0,last:'',streak:0,best:0,today:0,day:'',wk:'',wkxp:0,uid:''};
 const xpKey=()=>'xp:'+(T.me?T.me.uid:'');
@@ -3106,12 +3140,70 @@ function plToggle(id){
 document.addEventListener('submit',e=>{ if(e.target.id!=='plAdd') return; e.preventDefault(); const i=$('#plIn'),t=i.value.trim(); if(!t) return;
   plDay(PL.day).items.push({id:uid(),t:t.slice(0,120),time:$('#plTm').value||'',pr:'',done:false,at:Date.now()}); plSave(); render(); setTimeout(()=>{ const n=$('#plIn'); if(n) n.focus(); },30); });
 { let nt=null; document.addEventListener('input',e=>{ if(e.target.id!=='plNote') return; const v=e.target.value; clearTimeout(nt); nt=setTimeout(()=>{ plDay(PL.day).note=v.slice(0,2000); plSave(); const s=$('#plSaved'); if(s) s.textContent=tr('บันทึกแล้ว'); },600); }); }
+/* reading progress per story, per user (synced with the planner data) */
+const rdMap=()=>{ if(!PL.uid&&T.me) plLoad(); PL.d.read=PL.d.read||{}; return PL.d.read; };
+const rdPct=k=>Math.round(num((rdMap()[k]||{}).p));
+function rdBadge(k){ const p=rdPct(k); return p>=100?`<span class="rdb2 done">✓ ${L3('อ่านจบแล้ว','Finished','已读完')}</span>`:p>0?`<span class="rdb2">${L3('อ่านแล้ว','Read','已读')} ${p}%</span><span class="qb rdq"><em style="width:${p}%"></em></span>`:''; }
+let rdKey=null,rdT=null;
+function rdStart(k){ rdKey=k; const r=rdMap()[k]; if(r&&r.y>0&&r.p<100) setTimeout(()=>{ const b=$('#sbody'); if(b){ const top=b.getBoundingClientRect().top+scrollY; scrollTo({top:Math.max(0,top+b.offsetHeight*r.y-innerHeight*.5),behavior:'smooth'}); toast(L3(`อ่านต่อจากเดิม (${r.p}%)`,`Resuming at ${r.p}%`,`从 ${r.p}% 继续`)); } },350); }
+addEventListener('scroll',()=>{ if(!rdKey||!['story','zhstory'].includes(view)) return; const b=$('#sbody'); if(!b) return;
+  const r=b.getBoundingClientRect(),seen=Math.min(1,Math.max(0,(innerHeight-r.top)/Math.max(1,r.height))),cur=Math.min(1,Math.max(0,(innerHeight*.5-r.top)/Math.max(1,r.height)));
+  const m=rdMap(),o=m[rdKey]||{p:0,y:0},p=Math.round(seen*100); let ch=false;
+  if(p>o.p){ o.p=p>=97?100:p; ch=true; if(o.p===100){ toast(L3('อ่านจบแล้ว 🎉','Finished reading 🎉','读完了 🎉'),'ok'); addXP(5,'read'); } }
+  if(Math.abs(cur-o.y)>.03){ o.y=Math.round(cur*100)/100; ch=true; }
+  if(ch){ m[rdKey]=o; clearTimeout(rdT); rdT=setTimeout(plSave,800); const e=document.getElementById('rdNow'); if(e) e.textContent=o.p+'%'; } },{passive:true});
+
+/* English quotes (healing / motivation / work) with Thai reading and meaning on every word */
+const QT={c:'all',i:0,rd:ls.get('q-rd')!=='0',mn:ls.get('q-mn')!=='0'};
+const QCAT=[['all','ทั้งหมด'],['heal','💗 ฮีลใจ'],['go','🔥 กำลังใจ'],['work','🛠️ การทำงาน'],['fav','⭐ ที่ชอบ']];
+const qFav=()=>{ try{ return new Set(JSON.parse(ls.get('q-fav')||'[]')); }catch(e){ return new Set(); } };
+const qToday=()=>{ const n=Math.floor((Date.now()+7*36e5)/864e5); return (n*2654435761%4294967296)%LEI.quotes.length; };
+function qCard(i,big){ const q=LEI.quotes[i],f=qFav().has(i);
+  return `<div class="qtc ${q.c} ${big?'big':''}"><button class="qtx" data-act="qOpen" data-i="${i}"><span class="qm">“</span>${esc(q.en)}<span class="qm">”</span></button>
+  <p class="qth">${esc(q.th)}</p>${q.by?`<small class="qby">— ${esc(q.by)}</small>`:''}
+  <div class="qact"><button class="ib sm" data-act="sayQ" data-i="${i}" aria-label="ฟังเสียง">${ic('vol')}</button><button class="ib sm ${f?'on':''}" data-act="qFav" data-i="${i}" aria-label="ที่ชอบ">${f?'⭐':'☆'}</button><button class="ib sm" data-act="qShare" data-i="${i}" aria-label="แชร์เป็นรูป">${ic('img')}</button><button class="lnk" data-act="qOpen" data-i="${i}">${L3('อ่านพร้อมคำอ่าน →','Read with Thai reading →','带读音阅读 →')}</button></div></div>`; }
+function quoteDaily(){ return `<section class="card"><div class="hd"><h2>คำคมวันนี้</h2><button class="lnk" data-act="go" data-v="quotes">${L3(`ดูทั้งหมด ${LEI.quotes.length} บท →`,`All ${LEI.quotes.length} quotes →`,`全部 ${LEI.quotes.length} 条 →`)}</button></div>${qCard(qToday(),true)}</section>`; }
+function vQuotes(){
+  const fav=qFav(),L=LEI.quotes.map((q,i)=>i).filter(i=>QT.c==='all'||(QT.c==='fav'?fav.has(i):LEI.quotes[i].c===QT.c));
+  return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="free" aria-label="กลับ">${ic('l')}</button><h1>คำคมภาษาอังกฤษ</h1></div>
+  <div class="chips">${QCAT.map(([k,l])=>`<button class="chip ${QT.c===k?'on':''}" data-act="qCat" data-c="${k}">${l}</button>`).join('')}</div></header>
+  <section class="card">${L.length?L.map(i=>qCard(i)).join('<hr class="qhr">'):`<div class="empty">${L3('ยังไม่มีคำคมที่ชอบ กด ☆ เพื่อเก็บไว้','No favourites yet. Tap ☆ to save one.','还没有收藏，点 ☆ 收藏')}</div>`}</section>`;
+}
+function vQuote(){
+  const q=LEI.quotes[QT.i]||LEI.quotes[0],f=qFav().has(QT.i);
+  const toks=q.en.split(/\s+/).map(t=>{ const k=t.toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g,''); const g=LEI.gloss[k]||['',''];
+    return `<button class="wd" data-act="say" data-t="${esc(k)}"><span class="rd">${esc(g[0])||'&nbsp;'}</span><span class="en">${esc(t)}</span><span class="mn">${esc(g[1])||'&nbsp;'}</span></button>`; }).join('');
+  return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="quotes" aria-label="กลับ">${ic('l')}</button><h1>${QCAT.find(c=>c[0]===q.c)[1]}</h1></div></header>
+  <section class="card qread"><div class="ruby ${QT.rd?'':'no-rd'} ${QT.mn?'':'no-mn'}">${toks}</div>${q.by?`<small class="qby">— ${esc(q.by)}</small>`:''}
+  <p class="qth big">${esc(q.th)}</p>
+  <div class="chips" style="padding:0;margin-top:10px"><button class="chip ${QT.rd?'on':''}" data-act="qRd">คำอ่าน</button><button class="chip ${QT.mn?'on':''}" data-act="qMn">คำแปล</button><button class="chip" data-act="sayQ" data-i="${QT.i}">🔊 ฟังทั้งประโยค</button><button class="chip ${f?'on':''}" data-act="qFav" data-i="${QT.i}">${f?'⭐ ที่ชอบ':'☆ เก็บไว้'}</button><button class="chip" data-act="qShare" data-i="${QT.i}">แชร์เป็นรูป</button></div></section>
+  <div class="acts" style="margin:0 14px"><button class="btn ghost" data-act="qNav" data-d="-1">${ic('l')} ก่อนหน้า</button><button class="btn" data-act="qNav" data-d="1">ถัดไป ${ic('r')}</button></div>`;
+}
+async function qShare(i){
+  const q=LEI.quotes[i]; if(!q) return;
+  try{ await document.fonts.load('400 40px "IBM Plex Sans Thai"'); }catch(e){}
+  const W=1080,H=1080,c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+  g.fillStyle='#e9e5dc'; g.fillRect(0,0,W,H); for(let n=0;n<9000;n++){ g.fillStyle=`rgba(0,0,0,${Math.random()*.05})`; g.fillRect(Math.random()*W,Math.random()*H,1.5,1.5); }
+  const font='Georgia,"Times New Roman",serif',words=('“'+q.en+'”').split(' '),lines=[]; let size=q.en.length>70?62:q.en.length>40?72:84,line='';
+  g.font=`400 ${size}px ${font}`;
+  words.forEach(w=>{ const t=line?line+' '+w:w; if(g.measureText(t).width>W-220&&line){ lines.push(line); line=w; } else line=t; }); lines.push(line);
+  const lh=size*1.32,th=lines.length*lh,y0=(H-th)/2-60;
+  lines.forEach((l,k)=>{ const y=y0+k*lh,w=g.measureText(l).width; g.fillStyle='rgba(235,226,40,.82)'; g.fillRect(104,y-size*.86,w+20,size*1.12); g.fillStyle='#1c1b19'; g.fillText(l,114,y); });
+  let y=y0+th+30; if(q.by){ g.font=`400 ${Math.round(size*.62)}px ${font}`; g.fillText('— '+q.by,114,y+20); y+=size*.8; }
+  g.font='400 34px "IBM Plex Sans Thai",sans-serif'; g.fillStyle='#4b4a45'; const tl=[]; let t2='';
+  [...q.th].forEach(ch=>{ const t=t2+ch; if(g.measureText(t).width>W-230){ tl.push(t2); t2=ch; } else t2=t; }); tl.push(t2);
+  tl.forEach((l,k)=>g.fillText(l,114,y+60+k*48));
+  g.font='600 26px "Chakra Petch",sans-serif'; g.fillStyle='rgba(0,0,0,.35)'; g.fillText('Team XD',W-210,H-60);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)),file=new File([blob],'quote.jpg',{type:'image/jpeg'});
+  try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],text:q.en}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='quote.jpg'; document.body.appendChild(a); a.click(); a.remove(); toast(L3('บันทึกรูปแล้ว','Image saved','图片已保存'),'ok');
+}
 /* English fables reader */
 const SR={read:ls.get('s-rd')!=='0',mean:ls.get('s-mn')!=='0',id:null};
 const artOf = k => ''+(LEI.art[k]||'')+'';
 function vStories(){
   return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="free" aria-label="กลับ">${ic('l')}</button><h1>อ่านนิทานภาษาอังกฤษ</h1></div></header>
-  <section class="card">${LEI.stories.map(x=>`<button class="row" data-act="story" data-id="${x.id}"><span class="thumb">${artOf(x.art)}</span><span class="t"><b>${esc(x.en)}</b><small>${esc(x.th)}</small></span>${ic('r')}</button>`).join('')}</section>
+  <section class="card">${LEI.stories.map(x=>`<button class="row" data-act="story" data-id="${x.id}"><span class="thumb">${artOf(x.art)}</span><span class="t"><b>${esc(x.en)}</b><small>${esc(x.th)}</small>${rdBadge('en-'+x.id)}</span>${ic('r')}</button>`).join('')}</section>
   <p class="note" style="margin:0 18px">แตะคำเพื่อฟังเสียง</p>`;
 }
 function vStory(){
@@ -3121,7 +3213,7 @@ function vStory(){
   return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="stories" aria-label="กลับ">${ic('l')}</button><h1>${esc(x.en)}</h1></div></header>
   <section class="card"><div class="art">${artOf(x.art)}</div><p class="note" style="text-align:center">${esc(x.th)}</p>
   <div class="chips" style="padding:0;margin-top:6px"><button class="chip ${SR.read?'on':''}" data-act="sread">คำอ่าน</button><button class="chip ${SR.mean?'on':''}" data-act="smean">คำแปล</button><button class="chip" data-act="say" data-t="${esc(x.text)}">ฟังทั้งเรื่อง</button><button class="chip" data-act="shush">หยุดเสียง</button></div></section>
-  <section class="card"><div class="ruby ${SR.read?'':'no-rd'} ${SR.mean?'':'no-mn'}">${toks}</div></section>
+  <section class="card" id="sbody"><div class="rdnow">${L3('อ่านแล้ว','Read','已读')} <b id="rdNow">${rdPct('en-'+x.id)}%</b></div><div class="ruby ${SR.read?'':'no-rd'} ${SR.mean?'':'no-mn'}">${toks}</div></section>
   <section class="card moral"><h3>นิทานเรื่องนี้สอนให้รู้ว่า</h3><p style="margin:0">${esc(x.moral)}</p></section>`;
 }
 
@@ -3380,7 +3472,7 @@ document.addEventListener('visibilitychange',()=>{
 
 /* ================= personal vs team ================= */
 const isTeam = () => !!T.me && T.me.role!=='pending';
-const PERSONAL_VIEWS = ['home','g2048','planner','leavetab','speed','riddle','match','zh','zhgame','zhlesson','zhstory','money','free','game','stories','story','exam','quiz','more'];
+const PERSONAL_VIEWS = ['home','quotes','quote','g2048','planner','leavetab','speed','riddle','match','zh','zhgame','zhlesson','zhstory','money','free','game','stories','story','exam','quiz','more'];
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function appBtn([a,v,l,i,c,b,sub]){
   return `<button class="app" data-act="${a}" data-v="${esc(v)}" data-k="${esc(v)}" data-type="${esc(v)}"${sub?` data-sub="${sub}"`:''}><span class="ic ${c}">${ic(i)}</span><span class="al">${l}</span>${b?`<span class="dot">${b>99?'99+':b}</span>`:''}</button>`;
@@ -3534,7 +3626,8 @@ function vExam(){
 }
 function exStart(k,lv){
   EX.k=k; EX.lv=lv; EX.i=0; EX.pick=null; EX.score=0; EX.wrong=[];
-  EX.qs=shuffle(EXAMS[k].levels[lv]).map(q=>{ const ord=shuffle([0,1,2,3]); return {q:q[0],o:ord.map(i=>q[1][i]),a:ord.indexOf(q[2]),ex:q[3]}; });
+  const bank=EXAMS[k].levels[lv],pick=deckDraw('ex-'+k+'-'+lv,bank.map((_,i)=>i),10);
+  EX.qs=pick.map(i=>bank[i]).map(q=>{ const ord=shuffle([0,1,2,3]); return {q:q[0],o:ord.map(i=>q[1][i]),a:ord.indexOf(q[2]),ex:q[3]}; });
 }
 function vQuiz(){
   if(!EX.k) return vExam();
@@ -3858,6 +3951,14 @@ const ARMED={
   mClear:()=>{ M.work={}; M.tx=[]; delete M.sample; mSave(); toast('ล้างข้อมูลตัวอย่างแล้ว'); }
 };
 const ACT={
+  qCat:d=>{ QT.c=d.c; render(); },
+  qOpen:d=>{ QT.i=+d.i; ACT.go({v:'quote'}); if(onceToday('q-'+d.i)) addXP(2,'quote'); },
+  qNav:d=>{ const n=LEI.quotes.length; QT.i=(QT.i+(+d.d)+n)%n; render(); scrollTo(0,0); },
+  qFav:d=>{ const f=qFav(),i=+d.i; if(f.has(i)) f.delete(i); else { f.add(i); toast(L3('เก็บไว้ในที่ชอบแล้ว','Saved to favourites','已收藏'),'ok'); } ls.set('q-fav',JSON.stringify([...f])); render(); },
+  qShare:d=>qShare(+d.i),
+  sayQ:d=>{ const q=LEI.quotes[+d.i]; if(q) say(q.en); },
+  qRd:()=>{ QT.rd=!QT.rd; ls.set('q-rd',QT.rd?'1':'0'); render(); },
+  qMn:()=>{ QT.mn=!QT.mn; ls.set('q-mn',QT.mn?'1':'0'); render(); },
   plDay:d=>{ PL.day=d.k; render(); },
   plWk:d=>{ PL.wk=addDays(PL.wk||wk(parse(PL.day)),+d.d); PL.day=PL.wk; if(addDays(PL.wk,6)>=todayK()&&PL.wk<=todayK()) PL.day=todayK(); render(); },
   plTog:d=>plToggle(d.id),
@@ -3903,7 +4004,7 @@ const ACT={
   zgNext:()=>{ if(ZG.i<9){ ZG.i++; ZG.pick=null; render(); scrollTo(0,0); zgSayQ(); } else { ZG.done=true; ZG.played++; ls.set('zg-n',ZG.played); render(); scrollTo(0,0); } },
   zhTab:d=>{ ZS.tab=d.t; ls.set('zh-tab',d.t); render(); },
   zhLesson:d=>{ ZS.lesson=d.id; ZS.res={}; ACT.go({v:'zhlesson'}); },
-  zhStory:d=>{ ZS.story=d.id; ACT.go({v:'zhstory'}); if(onceToday('zs-'+d.id)){ addXP(10,'story'); if(onceToday('read')) ls.set('b-read',num(ls.get('b-read'))+1); } },
+  zhStory:d=>{ ZS.story=d.id; ACT.go({v:'zhstory'}); rdStart('zh-'+d.id); if(onceToday('zs-'+d.id)){ addXP(10,'story'); if(onceToday('read')) ls.set('b-read',num(ls.get('b-read'))+1); } },
   zhSay:d=>sayZh(d.t,d.s==='1'?true:undefined),
   zhSpeak:d=>zhSpeak(d.k),
   zhRead:()=>{ ZS.read=!ZS.read; ls.set('zh-rd',ZS.read?'1':'0'); render(); },
@@ -3946,7 +4047,7 @@ const ACT={
   gcat:d=>{ G.cat=d.v; newWord(); render(); },
   say:d=>say(d.t),
   shush:()=>{ try{ speechSynthesis.cancel(); }catch(e){} },
-  story:d=>{ SR.id=d.id; ACT.go({v:'story'}); if(onceToday('es-'+d.id)){ addXP(10,'story'); if(onceToday('read')) ls.set('b-read',num(ls.get('b-read'))+1); } },
+  story:d=>{ SR.id=d.id; ACT.go({v:'story'}); rdStart('en-'+d.id); if(onceToday('es-'+d.id)){ addXP(10,'story'); if(onceToday('read')) ls.set('b-read',num(ls.get('b-read'))+1); } },
   sread:()=>{ SR.read=!SR.read; ls.set('s-rd',SR.read?'1':'0'); render(); },
   smean:()=>{ SR.mean=!SR.mean; ls.set('s-mn',SR.mean?'1':'0'); render(); },
   lang:()=>sheet('ภาษา',`<div style="display:grid;gap:10px;margin-top:8px">${[['th','ไทย'],['en','English'],['zh','中文']].map(([v,l])=>`<button class="btn ${LANG===v?'':'ghost'} full" data-act="setLang" data-v="${v}">${l}</button>`).join('')}</div>`),
