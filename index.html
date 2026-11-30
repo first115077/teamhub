@@ -1549,7 +1549,7 @@ function onMe(me){
   if(me.uid!==mUid){ mUid=me.uid; PIN.ok=false; moneyLoaded=false;
     if(!ls.get(mKey())&&ls.get(MKEY)&&!DEMO){ ls.set(mKey(),ls.get(MKEY)); try{ localStorage.removeItem(MKEY); }catch(e){} }
     mLoad(); if(DEMO&&M.fresh) mSeed(); cyc=curCycle(); W.m=null; W.day=null; }
-  if(k!==subKey){ subKey=k; startSubs(); }
+  if(k!==subKey){ subKey=k; startSubs(); setTimeout(pushRegister,3000); }
   if(!moneyLoaded){ moneyLoaded=true; api.loadMoney().then(r=>{ if(r&&r.json){ try{ const d=JSON.parse(r.json); if((d.at||0)>(M.at||0)||M.fresh){ mLoad(r.json); ls.set(mKey(),r.json); rr(); } }catch(e){} } }).then(()=>{ if(ls.get('pin-reset')===me.uid){ delete M.pin; PIN.ok=false; mSave(); ls.set('pin-reset',''); toast('ล้าง PIN แล้ว ตั้งใหม่ได้ที่เมนูเงิน & OT','ok'); } }); }
   rr();
 }
@@ -1607,12 +1607,33 @@ function feedAlert(col,part,r){
 }
 async function notifToggle(){
   if(!('Notification' in window)){ toast('มือถือนี้ไม่รองรับการแจ้งเตือน ถ้าเป็น iPhone ให้ติดตั้งแอปลงหน้าจอโฮมก่อน','err'); return; }
-  if(NOTIF.on()){ ls.set('notif','0'); render(); toast('ปิดการแจ้งเตือนแล้ว'); return; }
+  if(NOTIF.on()){ await pushUnregister(); ls.set('notif','0'); render(); toast('ปิดการแจ้งเตือนแล้ว'); return; }
   const p=await Notification.requestPermission();
-  if(p==='granted'){ ls.set('notif','1'); render(); toast('เปิดการแจ้งเตือนแล้ว','ok');
+  if(p==='granted'){ ls.set('notif','1'); render(); toast('เปิดการแจ้งเตือนแล้ว','ok'); pushRegister();
     const o={body:tr('การแจ้งเตือนพร้อมใช้งานแล้ว'),icon:'icon-192.png',tag:'test'};
     try{ const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration(); if(r) r.showNotification('Team XD',o); else new Notification('Team XD',o); }catch(e){} }
   else toast('ยังไม่ได้อนุญาต เปิดได้ในตั้งค่าเว็บไซต์ของเบราว์เซอร์','err');
+}
+/* push when the app is closed: token is stored in tokens/{uid}; a GitHub Action sends the messages */
+async function pushToken(){
+  if(DEMO||!window.VAPID_KEY||!window.firebase||!navigator.serviceWorker) return null;
+  const reg=await navigator.serviceWorker.getRegistration(); if(!reg) return null;
+  if(!firebase.messaging) await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+  if(firebase.messaging.isSupported&&!(await firebase.messaging.isSupported())) return null;
+  return firebase.messaging().getToken({vapidKey:window.VAPID_KEY,serviceWorkerRegistration:reg});
+}
+async function pushRegister(){
+  if(!NOTIF.on()||!T.me||T.me.role==='pending') return;
+  try{ const tok=await pushToken(); if(!tok) return; const key=T.me.uid+'|'+LANG+'|'+tok; if(ls.get('fcmReg')===key) return;
+    const ref=FB.fs.collection('tokens').doc(T.me.uid),cur=(await ref.get()).data();
+    const list=[tok,...((cur&&cur.list)||[]).filter(t=>t!==tok)].slice(0,5);
+    await ref.set({uid:T.me.uid,list,lang:LANG,at:Date.now()}); ls.set('fcmReg',key);
+  }catch(e){ console.warn('push',e); }
+}
+async function pushUnregister(){
+  try{ const k=ls.get('fcmReg'); if(!k||DEMO||!T.me) return; const tok=k.split('|').slice(2).join('|');
+    await FB.fs.collection('tokens').doc(T.me.uid).update({list:firebase.firestore.FieldValue.arrayRemove(tok),at:Date.now()}); try{ localStorage.removeItem('fcmReg'); }catch(e){}
+  }catch(e){ console.warn('push',e); }
 }
 if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message',e=>{ const v=e.data&&e.data.go; if(v&&typeof v==='string'&&/^[a-z]+$/.test(v)){ view=v; render(); } });
 const myOpen = () => T.tasks.filter(t=>t.assignee===T.me.uid&&t.status!=='done').length;
@@ -2927,7 +2948,7 @@ const ACT={
   sread:()=>{ SR.read=!SR.read; ls.set('s-rd',SR.read?'1':'0'); render(); },
   smean:()=>{ SR.mean=!SR.mean; ls.set('s-mn',SR.mean?'1':'0'); render(); },
   lang:()=>sheet('ภาษา',`<div style="display:grid;gap:10px;margin-top:8px">${[['th','ไทย'],['en','English'],['zh','中文']].map(([v,l])=>`<button class="btn ${LANG===v?'':'ghost'} full" data-act="setLang" data-v="${v}">${l}</button>`).join('')}</div>`),
-  setLang:d=>{ LANG=d.v; ls.set('lang',d.v); document.documentElement.lang=d.v; closeSheet(); render(); },
+  setLang:d=>{ LANG=d.v; ls.set('lang',d.v); document.documentElement.lang=d.v; closeSheet(); render(); pushRegister(); },
   vclose:()=>$('#viewer').classList.remove('on'),
   eye:()=>{ hide=!hide; ls.set('hide',hide?'1':'0'); render(); },
   cyc:d=>{ cyc=shift(cyc,+d.n); render(); },
@@ -2987,7 +3008,7 @@ const ACT={
     if(EX.i+1>=EX.qs.length){ const k=`ex-${EX.k}-${EX.lv}`,b=ls.get(k); if(b==null||b===''||EX.score>num(b)) ls.set(k,String(EX.score)); } render(); },
   exNext:()=>{ EX.i++; EX.pick=null; render(); scrollTo(0,0); },
   joinTeam:d=>run(api.upd('users',T.me.uid,{mode:d.v})).then(ok=>ok&&toast(d.v==='team'?'ส่งคำขอเข้าทีมแล้ว รอแอดมินอนุมัติ':'ยกเลิกคำขอแล้ว',d.v==='team'?'ok':'info')),
-  logout:()=>{ PIN.ok=false; run(api.logout()); view='home'; moneyLoaded=false; },
+  logout:async()=>{ PIN.ok=false; await pushUnregister(); run(api.logout()); view='home'; moneyLoaded=false; },
   demoLogin:d=>{ view='home'; Demo.login(d.id); },
   demoReset:()=>{ Demo.reset(); toast('รีเซ็ตแล้ว'); },
   google:()=>run(FB.google()),

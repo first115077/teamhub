@@ -195,6 +195,15 @@ service cloud.firestore {
       allow write: if isAdmin() && id in ['leave'] && d().q is map && d().q.size() <= 10;
     }
 
+    // Push tokens for notifications when the app is closed (the GitHub Action reads them with a service account)
+    match /tokens/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid && d().uid == uid
+                    && d().list is list && d().list.size() <= 5
+                    && (!('lang' in d()) || d().lang in ['th', 'en', 'zh']);
+    }
+
+    // meta/* is only written by the notification sender (service account); no client access
     // Personal pay data: owner only (admins cannot see it)
     match /money/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;

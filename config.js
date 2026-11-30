@@ -7,3 +7,6 @@ window.FIREBASE_CONFIG = {
   messagingSenderId: "251366983760",
   appId: "1:251366983760:web:8240250a400f6231d5a955"
 };
+
+// Web Push key (Firebase console → Project settings → Cloud Messaging → Web Push certificates). Public value, safe to publish.
+window.VAPID_KEY = "";

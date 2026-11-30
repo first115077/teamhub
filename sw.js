@@ -1,4 +1,4 @@
-const CACHE = 'teamhub-v18';
+const CACHE = 'teamhub-v19';
 const CORE = ['./', './index.html', './install.html', './leisure.js', './exams.js', './riddles.js', './logo-gamer.svg', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -41,5 +41,19 @@ self.addEventListener('notificationclick', e => {
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
     for (const c of list) { if ('focus' in c) { c.postMessage({ go: v }); return c.focus(); } }
     return self.clients.openWindow('./?v=' + encodeURIComponent(v));
+  }));
+});
+
+// push messages sent by the GitHub Action (.github/workflows/notify.yml) when the app is closed
+self.addEventListener('push', e => {
+  let j = {};
+  try { j = e.data ? e.data.json() : {}; } catch (_) {}
+  const d = j.data || j.notification || j || {};
+  const title = d.title || 'Team XD', body = d.body || '', tag = d.tag || 'teamxd';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async list => {
+    if (list.some(c => c.visibilityState === 'visible')) return;           // app is on screen: it already shows the update
+    const shown = await self.registration.getNotifications({ tag });
+    if (shown.some(n => n.body === body)) return;                          // same alert already shown by the open app
+    return self.registration.showNotification(title, { body, icon: 'icon-192.png', badge: 'icon-192.png', tag, renotify: true, data: { v: d.v || 'home' } });
   }));
 });
