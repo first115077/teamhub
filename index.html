@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b2a7a">
+<meta name="theme-color" content="#07060f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: practical, friendly factory-floor tool for a small team
    IDEA: a company ID card and payslip that live in your pocket
@@ -344,6 +344,68 @@ details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:cen
 @keyframes spGlint{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1.15);opacity:1}}
 @keyframes spBar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){.sp-logo,.sp-glint,.sp-name,.sp-sub,.sp-bar i{animation:none}}
+/* ================= NEON GAMER THEME ================= */
+:root{--bg:light-dark(#f5f3ff,#07060f);--card:light-dark(#ffffff,#121120);--ink:light-dark(#17132f,#eeedff);--mute:light-dark(#6a6690,#9895bd);--line:light-dark(#e5e1fb,#25233f);--blue:light-dark(#6d28d9,#22d3ee);--soft:light-dark(#efe9fe,#1b1a31);--green:light-dark(#047857,#34d399);--red:light-dark(#be123c,#fb7185);--amber:light-dark(#b45309,#fbbf24);--violet:light-dark(#6d28d9,#c4b5fd);--teal:light-dark(#0f766e,#2dd4bf);--n1:#22d3ee;--n2:#a855f7;--n3:#ec4899}
+h1,h2,h3,.num,.big{font-family:"Chakra Petch",Prompt,"IBM Plex Sans Thai",sans-serif;letter-spacing:.2px}
+body{background:var(--bg);background-image:radial-gradient(900px 500px at 85% -5%,rgba(168,85,247,.14),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(34,211,238,.08),transparent 60%);background-attachment:fixed}
+.hero{background:#0a0918;background-image:linear-gradient(125deg,rgba(34,211,238,.22),rgba(124,58,237,.38) 45%,rgba(236,72,153,.22));background-size:160% 160%;color:#fff}
+.hero::before{inset:0;width:auto;height:auto;right:0;top:0;border-radius:0;opacity:.5;background:linear-gradient(rgba(34,211,238,.16) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(34,211,238,.16) 1px,transparent 1px) 0 0/26px 26px;-webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 95%);mask-image:linear-gradient(180deg,#000 10%,transparent 95%);animation:gridMove 18s linear infinite}
+.hero::after{left:0;right:0;bottom:0;top:auto;width:auto;height:2px;border-radius:0;opacity:1;background:linear-gradient(90deg,transparent,var(--n1),var(--n2),var(--n3),transparent);box-shadow:0 0 14px rgba(168,85,247,.9)}
+@keyframes gridMove{to{background-position:0 26px,26px 0}}
+.card{background-color:var(--card);background-image:linear-gradient(180deg,rgba(255,255,255,.035),transparent 40%);border:1px solid var(--line);box-shadow:0 14px 34px -18px rgba(10,5,40,.55)}
+.card.pay{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--n1),var(--n2),var(--n3)) border-box;box-shadow:0 0 34px -10px rgba(168,85,247,.65)}
+.stats b{font-family:"Chakra Petch",Prompt,sans-serif}
+.av{background:#0a0918;color:var(--n1);box-shadow:0 0 0 3px #0a0918,0 0 0 5px var(--n1),0 0 22px rgba(168,85,247,.9);font-family:"Chakra Petch",Prompt,sans-serif}
+.tag{background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.35)}
+.tag i{background:var(--n1);box-shadow:0 0 8px var(--n1)}
+.ib{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.btn{background:linear-gradient(135deg,#0891b2,#7c3aed);color:#fff;box-shadow:0 8px 22px -10px rgba(124,58,237,.9);border:0}
+.btn.ghost{background:color-mix(in srgb,var(--n2) 12%,transparent);color:var(--blue);border:1px solid color-mix(in srgb,var(--n2) 38%,transparent);box-shadow:none}
+.btn.white{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:0 0 16px -6px var(--n1)}
+.btn.green{background:linear-gradient(135deg,#059669,#10b981);color:#fff}.btn.red{background:linear-gradient(135deg,#be123c,#e11d48);color:#fff}
+.chip{border:1px solid transparent}.chip.on,.hero .chip.on,.seg input:checked+span{background:linear-gradient(135deg,#0891b2,#7c3aed);color:#fff;box-shadow:0 0 16px -4px rgba(34,211,238,.7)}
+.hero .chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+.cyc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.nav{background:rgba(9,8,20,.86);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-top:1px solid rgba(168,85,247,.4);box-shadow:0 -12px 34px -14px rgba(168,85,247,.7)}
+.nav button{color:rgba(226,224,255,.55)}
+.nav button.on{color:var(--n1);text-shadow:0 0 10px rgba(34,211,238,.8)}
+.nav button.on .i{filter:drop-shadow(0 0 6px var(--n1))}
+.nav button.on::before{content:"";position:absolute;top:-7px;left:28%;right:28%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--n1),var(--n2));box-shadow:0 0 12px var(--n1)}
+.nav .dot{border-color:#0a0918}
+.app .ic,.tile .ic,.join .ic{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.08),0 10px 24px -10px rgba(168,85,247,.95)}
+.app:hover .ic{transform:translateY(-2px)}
+.pill{box-shadow:0 0 16px -4px currentColor}
+.pill.pp{background:linear-gradient(135deg,#06b6d4,#10b981);color:#fff}.pill.pt{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff}.pill.pl{background:linear-gradient(135deg,#ec4899,#f59e0b);color:#fff}
+.dot{background:linear-gradient(135deg,#f43f5e,#ec4899);box-shadow:0 0 10px rgba(244,63,94,.8)}
+.toast{background:var(--card);border-color:var(--line)}
+.st{border:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.sheetIn{background:var(--card);border-top:1px solid rgba(168,85,247,.45);box-shadow:0 -20px 50px -20px rgba(168,85,247,.6)}
+input,select,textarea{background:var(--bg)}
+input:focus,select:focus,textarea:focus{border-color:var(--n2);box-shadow:0 0 0 3px color-mix(in srgb,var(--n2) 25%,transparent);outline:none}
+.wd2.sel{background:linear-gradient(135deg,#0891b2,#7c3aed);box-shadow:0 0 16px -4px var(--n1)}
+.day.today,.wd2.today{border-color:var(--n1)}
+.big{background:linear-gradient(90deg,var(--n1),var(--n2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.opt.ok{box-shadow:0 0 18px -6px var(--green)}
+#pinbox{background:#07060f;background-image:radial-gradient(600px 400px at 50% 10%,rgba(168,85,247,.35),transparent 70%),linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px);background-size:auto,26px 26px,26px 26px}
+.pinKeys button{background:rgba(255,255,255,.06);border:1px solid rgba(168,85,247,.35)}
+.pinKeys button:active{background:rgba(34,211,238,.25);box-shadow:0 0 18px var(--n1)}
+.pinDots i.on{box-shadow:0 0 10px var(--n1)}
+.pinLock{background:rgba(168,85,247,.2);box-shadow:0 0 24px -4px var(--n2)}
+/* login & splash */
+.login{background:#07060f}
+.login .hero{padding-top:calc(30px + env(safe-area-inset-top));padding-bottom:120px}
+.login .logo.gl{width:132px;height:132px;border-radius:50%;box-shadow:0 0 0 3px rgba(34,211,238,.6),0 0 40px rgba(168,85,247,.8);animation:spIn .7s cubic-bezier(.2,1.4,.4,1) both,float 4s 1s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+h1.xd{font-size:36px;letter-spacing:1px}
+h1.xd span,.sp-name span{background:linear-gradient(90deg,var(--n1),var(--n2),var(--n3));-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;display:inline-block;animation:glitch 3.5s infinite}
+@keyframes glitch{0%,92%,100%{transform:none;text-shadow:none}93%{transform:translate(-2px,1px);text-shadow:2px 0 var(--n3),-2px 0 var(--n1)}95%{transform:translate(2px,-1px);text-shadow:-2px 0 var(--n3),2px 0 var(--n1)}97%{transform:translate(-1px,0)}}
+.login .card{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,rgba(34,211,238,.7),rgba(168,85,247,.7),rgba(236,72,153,.6)) border-box}
+#splash{background:#07060f;background-image:radial-gradient(500px 360px at 50% 38%,rgba(168,85,247,.45),transparent 70%),linear-gradient(rgba(34,211,238,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.08) 1px,transparent 1px);background-size:auto,28px 28px,28px 28px}
+.sp-logo{filter:drop-shadow(0 0 28px rgba(168,85,247,.8)) drop-shadow(0 0 12px rgba(34,211,238,.6))}
+.sp-name{font-family:"Chakra Petch",Prompt,sans-serif;letter-spacing:1px}
+.sp-bar{background:rgba(255,255,255,.1);box-shadow:0 0 12px -2px var(--n2)}
+@media (prefers-reduced-motion:reduce){.hero::before,h1.xd span,.sp-name span,.login .logo.gl{animation:none}}
+
 </style>
 </head>
 <body>
@@ -520,7 +582,7 @@ const radios = (name, opts, cur) => `<div class="seg">${opts.map(([v,l]) => `<la
    Fixed UI text is written in Thai and translated phrase-by-phrase when HTML is inserted.
    Anything passed through esc() (names, task titles, notes, chat) is wrapped in markers and never translated. */
 let THEME = (()=>{ try{ return localStorage.getItem('theme')||''; }catch(e){ return ''; } })();
-function applyTheme(){ const r=document.documentElement; if(THEME) r.dataset.theme=THEME; else delete r.dataset.theme; const dark=THEME?THEME==='dark':matchMedia('(prefers-color-scheme: dark)').matches; const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=dark?'#070d1f':'#0b2a7a'; return dark; }
+function applyTheme(){ const r=document.documentElement,t=THEME||'dark'; r.dataset.theme=t; const dark=t==='dark'; const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=dark?'#07060f':'#1e1b4b'; return dark; }
 applyTheme();
 let LANG = (()=>{ try{ return localStorage.getItem('lang')||'th'; }catch(e){ return 'th'; } })();
 const D = {
@@ -1314,7 +1376,7 @@ function hideSplash(){
 function render(){
   if(T.booted) hideSplash();
   const nav=$('#nav'),comp=$('#composer'); document.documentElement.lang=LANG; $('#msgIn').placeholder=tr('พิมพ์ข้อความ…'); $('#viewImg').alt=tr('รูปขยาย');
-  if(!T.booted){ main.innerHTML=`<div class="login"><header class="hero"><img class="logo" src="icon-192.png" alt=""><h1>Team XD</h1><p>กำลังโหลด…</p></header></div>`; nav.hidden=true; comp.classList.remove('on'); return; }
+  if(!T.booted){ main.innerHTML=`<div class="login"><header class="hero"><img class="logo gl" src="logo-gamer.svg" alt=""><h1 class="xd">Team <span>XD</span></h1><p>กำลังโหลด…</p></header></div>`; nav.hidden=true; comp.classList.remove('on'); return; }
   if(!T.me){ main.innerHTML=vLogin(); nav.hidden=true; comp.classList.remove('on'); bindLogin(); return; }
   if(view==='money'&&!PIN.ok) view='home';
   if(!isTeam()&&!PERSONAL_VIEWS.includes(view)) view='home';
@@ -1346,13 +1408,13 @@ const demoBanner = () => DEMO ? `<div class="banner">โหมดทดลอง
 function vLogin(){
   if(DEMO){
     const us=Demo.d.users;
-    return `<div class="login"><header class="hero"><button class="ib" data-act="lang" aria-label="ภาษา" style="position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:2;font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button><img class="logo" src="icon-192.png" alt=""><h1>Team XD</h1><p>สั่งงาน ลางาน OT แชททีม และคำนวณเงินเดือน</p></header>
+    return `<div class="login"><header class="hero"><button class="ib" data-act="lang" aria-label="ภาษา" style="position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:2;font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button><img class="logo gl" src="logo-gamer.svg" alt=""><h1 class="xd">Team <span>XD</span></h1><p>สั่งงาน ลางาน OT แชททีม และคำนวณเงินเดือน</p></header>
     <section class="card"><h2>โหมดทดลอง</h2><p class="note" style="margin-top:4px">ยังไม่ได้ใส่ค่า Firebase เลือกผู้ใช้ตัวอย่างเพื่อลองแต่ละบทบาท (เปิดสองแท็บแล้วจะเห็นข้อมูลเด้งแบบเรียลไทม์)</p>
     ${us.map(u=>`<button class="row" data-act="demoLogin" data-id="${esc(u.id)}"><span class="av" style="width:42px;height:42px;font-size:17px;background:var(--soft)">${initial(u.name)}</span><span class="t"><b>${esc(u.name)}</b><small>${ROLE[u.role]||''}${u.team?' · '+esc(u.team):''}</small></span>${ic('r')}</button>`).join('')}
     <button class="btn ghost full" style="margin-top:10px" data-act="demoReset">รีเซ็ตข้อมูลตัวอย่าง</button></section></div>`;
   }
   const reg=authMode==='up';
-  return `<div class="login"><header class="hero"><button class="ib" data-act="lang" aria-label="ภาษา" style="position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:2;font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button><img class="logo" src="icon-192.png" alt=""><h1>Team XD</h1><p>สั่งงาน ลางาน OT แชททีม และคำนวณเงินเดือน</p></header>
+  return `<div class="login"><header class="hero"><button class="ib" data-act="lang" aria-label="ภาษา" style="position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top));z-index:2;font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button><img class="logo gl" src="logo-gamer.svg" alt=""><h1 class="xd">Team <span>XD</span></h1><p>สั่งงาน ลางาน OT แชททีม และคำนวณเงินเดือน</p></header>
   <section class="card"><button class="btn ghost full" data-act="google">${ic('google')} เข้าสู่ระบบด้วย Google</button>
   <p class="or">หรือใช้อีเมล</p>
   <form id="authF">${reg?`<label class="f" for="an">ชื่อที่แสดง</label><input id="an" name="name" required maxlength="40" autocomplete="name">`:''}
