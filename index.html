@@ -404,6 +404,22 @@ h1.xd span,.sp-name span{background:linear-gradient(90deg,var(--n1),var(--n2),va
 .sp-logo{filter:drop-shadow(0 0 28px rgba(168,85,247,.8)) drop-shadow(0 0 12px rgba(34,211,238,.6))}
 .sp-name{font-family:"Chakra Petch",Prompt,sans-serif;letter-spacing:1px}
 .sp-bar{background:rgba(255,255,255,.1);box-shadow:0 0 12px -2px var(--n2)}
+
+.lt-link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.lt-link>svg:first-child{width:26px;height:26px;color:var(--blue);flex:none}.lt-link span{flex:1}.lt-link b{display:block}.lt-link small{color:var(--mute)}
+.ltY{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:10px}.ltY b{font:600 20px "Chakra Petch",Prompt,sans-serif;min-width:90px;text-align:center}
+.ltw{overflow-x:auto;margin:4px -4px 0;-webkit-overflow-scrolling:touch}
+table.lt{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;text-align:center}
+table.lt th,table.lt td{padding:9px 6px;border-bottom:1px solid var(--line)}
+table.lt thead th{font-size:11.5px;font-weight:600;color:var(--mute);vertical-align:bottom;line-height:1.25}
+table.lt tbody th,table.lt tfoot th{text-align:left;font-weight:600;white-space:nowrap}
+table.lt tbody th small{display:block;color:var(--mute);font-weight:400;font-size:11px}
+table.lt td i{color:var(--mute);opacity:.45;font-style:normal}
+table.lt td b{color:var(--blue);font-family:"Chakra Petch",Prompt,sans-serif}
+table.lt tr.z th{color:var(--mute);font-weight:500}
+table.lt .sum{background:color-mix(in srgb,var(--n2) 10%,transparent)}
+table.lt tfoot th,table.lt tfoot td{border-bottom:0;border-top:2px solid color-mix(in srgb,var(--n2) 55%,transparent);font-weight:700}
+table.lt tfoot td b{color:var(--n3)}
 @media (prefers-reduced-motion:reduce){.hero::before,h1.xd span,.sp-name span,.login .logo.gl{animation:none}}
 
 </style>
@@ -888,6 +904,23 @@ const D = {
 'หยุด':['Off','休'],
 'ส่ง':['Send','发送'],
 'ปิด':['Close','关闭'],
+'ปีถัดไป':['Next year','下一年'],
+'ปีก่อน':['Previous year','上一年'],
+'รออนุมัติอีก':['Pending:','待批准：'],
+'ยังไม่นับในตาราง':['not counted yet','尚未计入'],
+'มาจากปุ่ม "ลงงาน/วันลา" ในปฏิทินงาน':['From "Work days / leave" in the work calendar','来自工作日历中的“出勤/请假”'],
+'จากสมุดลงงานของฉัน':['From my work diary','来自我的出勤记录'],
+'ปลดล็อก':['Unlock','解锁'],
+'ข้อมูลสมุดส่วนตัวล็อกด้วย PIN':['Your diary is locked with a PIN','个人记录已用 PIN 锁定'],
+'ดาวน์โหลด Excel รายเดือนได้ที่หน้าตารางกะ':['Monthly Excel export is on the Shifts page','每月 Excel 可在排班页面下载'],
+'นับเฉพาะใบลาที่อนุมัติแล้ว':['Approved leave only','仅统计已批准的请假'],
+'ทั้งปี':['Full year','全年'],
+'ทุกทีม':['All teams','所有团队'],
+'ดูจำนวนวันลาแยกเดือนและประเภท':['Leave days by month and type','按月份和类型查看请假天数'],
+'วันลาของฉัน':['My leave days','我的请假天数'],
+'สมุดส่วนตัว':['My diary','个人记录'],
+'ใบลาที่อนุมัติ':['Approved leave','已批准请假'],
+'ตารางวันลา':['Leave table','请假表'],
 'รวม':['Total','合计'],
 'แชท':['Chat','聊天'],
 'โดย':['by','由'],
@@ -1381,7 +1414,7 @@ function render(){
   if(view==='money'&&!PIN.ok) view='home';
   if(!isTeam()&&!PERSONAL_VIEWS.includes(view)) view='home';
   const qv=$('#qIn')?$('#qIn').value:'',qf=document.activeElement&&document.activeElement.id==='qIn';
-  const V={exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
+  const V={exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
   main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view);
@@ -1446,7 +1479,7 @@ function payCard(r){
 function vHome(){
   const me=T.me,team=isTeam(),pa=pendingAppr().length,pendU=T.users.filter(u=>u.role==='pending'&&u.mode!=='personal').length;
   const swW=T.swaps.filter(s=>(s.status==='wait'&&s.to===me.uid)||(s.status==='agreed'&&isLead()&&s.from!==me.uid)).length;
-  const personal=[['go','money','รายรับ-รายจ่าย','wallet','c-green',0,'wallet'],['quick','','จดด่วน','mic','c-amber',0],['go','money','เงินเดือน & OT','chart','c-teal',0,'sum'],['day',todayK(),'ลงงาน/วันลา','cal','c-slate',0]];
+  const personal=[['go','money','รายรับ-รายจ่าย','wallet','c-green',0,'wallet'],['quick','','จดด่วน','mic','c-amber',0],['go','money','เงินเดือน & OT','chart','c-teal',0,'sum'],['day',todayK(),'ลงงาน/วันลา','cal','c-slate',0],['go','leavetab','ตารางวันลา','plane','c-violet',0]];
   const teamApps=[['go','tasks','ส่งงาน/มอบหมาย','clip','c-indigo',myOpen()],['go','ot','ขอ OT','clock','c-amber',0],['go','leave','ยื่นลา','plane','c-violet',0],['go','chat','แชท','chat','c-blue',unread()],['go','team','ตารางกะ','cal','c-teal',swW],['go','posts','ประกาศ','mega','c-red',0]];
   if(isLead()) teamApps.push(['go','approve','อนุมัติ','check','c-green',pa]);
   if(isAdmin()) teamApps.push(['go','members','สมาชิก','users','c-slate',pendU]);
@@ -1610,7 +1643,42 @@ function reqView(col,title,btn,newAct){
    +`<section class="card"><h2>ของฉัน</h2>${!T.loaded[col]?skel(2):mine.length?mine.map(x=>reqRow(x,col,false)).join(''):'<div class="empty">ยังไม่มีคำขอ</div>'}</section>`
    +(hist.length?`<section class="card"><h2>ประวัติทีม</h2>${hist.slice(0,30).map(x=>reqRow(x,col,false)).join('')}</section>`:'');
 }
-const vLeave = () => reqView('leaves','ลางาน','ยื่นลา','leaveNew');
+const vLeave = () => reqView('leaves','ลางาน','ยื่นลา','leaveNew').replace('<section class="card">',`<button class="card lt-link" data-act="go" data-v="leavetab">${ic('cal')}<span><b>ตารางวันลา</b><small>ดูจำนวนวันลาแยกเดือนและประเภท</small></span>${ic('r')}</button><section class="card">`);
+/* leave table */
+const LT={y:new Date().getFullYear(),src:''};
+function ovDays(from,to,a,b){ const s=from>a?from:a,e=to<b?to:b; return e<s?0:Math.round((parse(e)-parse(s))/864e5)+1; }
+function ltGrid(cols,rows,first){
+  const tot=cols.map((_,i)=>rows.reduce((t,r)=>t+r.v[i],0)),c=v=>v?`<b>${+v.toFixed(1)}</b>`:'<i>·</i>';
+  return `<div class="ltw"><table class="lt"><thead><tr><th>${first}</th>${cols.map(x=>`<th>${x}</th>`).join('')}<th>รวม</th></tr></thead><tbody>
+  ${rows.map(r=>`<tr class="${r.v.some(Boolean)?'':'z'}"><th>${r.h}</th>${r.v.map(v=>`<td>${c(v)}</td>`).join('')}<td class="sum">${c(r.v.reduce((a,b)=>a+b,0))}</td></tr>`).join('')}</tbody>
+  <tfoot><tr><th>รวม</th>${tot.map(v=>`<td>${c(v)}</td>`).join('')}<td class="sum">${c(tot.reduce((a,b)=>a+b,0))}</td></tr></tfoot></table></div>`;
+}
+function vLeaveTab(){
+  const y=LT.y,team=isTeam(); if(!team) LT.src='self'; else if(!LT.src) LT.src='team';
+  const yb=`<div class="ltY"><button class="ib" data-act="ltY" data-d="-1" aria-label="ปีก่อน">${ic('l')}</button><b>${LANG==='th'?'ปี ':''}${yr(y)}</b><button class="ib" data-act="ltY" data-d="1" aria-label="ปีถัดไป">${ic('r')}</button></div>`;
+  const seg=team?`<div class="chips" style="margin-top:12px"><button class="chip ${LT.src==='team'?'on':''}" data-act="ltSrc" data-s="team">ใบลาที่อนุมัติ</button><button class="chip ${LT.src==='self'?'on':''}" data-act="ltSrc" data-s="self">สมุดส่วนตัว</button></div>`:'';
+  let body='';
+  const mon=i=>MON[LANG][i];
+  if(LT.src==='team'){
+    const ok=T.leaves.filter(l=>l.status==='approved'), pend=T.leaves.filter(l=>l.status==='pending'&&l.uid===T.me.uid);
+    const mine=ok.filter(l=>l.uid===T.me.uid);
+    const rows=MON.th.map((_,i)=>{ const a=ymd(new Date(y,i,1)),b=ymd(new Date(y,i+1,0)); return {h:mon(i),v:LTYPE.map(t=>mine.filter(l=>l.type===t).reduce((s,l)=>s+ovDays(l.from,l.to,a,b),0))}; });
+    body+=`<section class="card"><h2>วันลาของฉัน</h2>${!T.loaded.leaves?skel(3):ltGrid(LTYPE,rows,'เดือน')}${pend.length?`<p class="note">รออนุมัติอีก ${pend.reduce((s,l)=>s+num(l.days),0)} วัน (ยังไม่นับในตาราง)</p>`:''}</section>`;
+    if(isLead()){
+      const a=ymd(new Date(y,0,1)),b=ymd(new Date(y,11,31));
+      const ppl=teamMembers().slice().sort((p,q)=>String(p.team).localeCompare(String(q.team))||String(p.name).localeCompare(String(q.name)));
+      const rows2=ppl.map(u=>({h:esc(u.name)+(isAdmin()&&u.team?`<small>${esc(u.team)}</small>`:''),v:LTYPE.map(t=>ok.filter(l=>l.uid===u.id&&l.type===t).reduce((s,l)=>s+ovDays(l.from,l.to,a,b),0))}));
+      body+=`<section class="card"><h2>${isAdmin()?'ทุกทีม':'ทีม '+esc(T.me.team)} · ทั้งปี</h2>${ppl.length?ltGrid(LTYPE,rows2,'ชื่อ'):'<div class="empty">ยังไม่มีสมาชิก</div>'}<p class="note">นับเฉพาะใบลาที่อนุมัติแล้ว · ดาวน์โหลด Excel รายเดือนได้ที่หน้าตารางกะ</p></section>`;
+    }
+  } else if(!PIN.ok){
+    body+=`<section class="card"><div class="empty">${ic('wallet')}<br>ข้อมูลสมุดส่วนตัวล็อกด้วย PIN<br><br><button class="btn" data-act="ltUnlock">ปลดล็อก</button></div></section>`;
+  } else {
+    const K=[['leave','ลา (ได้เงิน)'],['unpaid','ลา/ขาด (หักเงิน)'],['hol','ทำงานวันหยุด']];
+    const rows=MON.th.map((_,i)=>{ const p=`${y}-${String(i+1).padStart(2,'0')}-`; return {h:mon(i),v:K.map(([k])=>Object.entries(M.work||{}).filter(([d,w])=>d.startsWith(p)&&w&&w.type===k).length)}; });
+    body+=`<section class="card"><h2>จากสมุดลงงานของฉัน</h2>${ltGrid(K.map(x=>x[1]),rows,'เดือน')}<p class="note">มาจากปุ่ม "ลงงาน/วันลา" ในปฏิทินงาน</p></section>`;
+  }
+  return head('ตารางวันลา',yb+seg)+body;
+}
 const vOt = () => reqView('ots','ขออนุมัติ OT','ขอ OT','otNew');
 function vApprove(){
   const p=pendingAppr().sort(byNew);
@@ -1984,7 +2052,7 @@ document.addEventListener('visibilitychange',()=>{
 
 /* ================= personal vs team ================= */
 const isTeam = () => !!T.me && T.me.role!=='pending';
-const PERSONAL_VIEWS = ['home','money','free','game','stories','story','exam','quiz','more'];
+const PERSONAL_VIEWS = ['home','leavetab','money','free','game','stories','story','exam','quiz','more'];
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function appBtn([a,v,l,i,c,b,sub]){
   return `<button class="app" data-act="${a}" data-v="${esc(v)}" data-k="${esc(v)}" data-type="${esc(v)}"${sub?` data-sub="${sub}"`:''}><span class="ic ${c}">${ic(i)}</span><span class="al">${l}</span>${b?`<span class="dot">${b>99?'99+':b}</span>`:''}</button>`;
@@ -2383,6 +2451,9 @@ const ARMED={
   mClear:()=>{ M.work={}; M.tx=[]; delete M.sample; mSave(); toast('ล้างข้อมูลตัวอย่างแล้ว'); }
 };
 const ACT={
+  ltY:d=>{ LT.y+=+d.d; render(); },
+  ltSrc:d=>{ LT.src=d.s; render(); },
+  ltUnlock:()=>gate(()=>render()),
   go:d=>{ if(d.v==='money'&&!PIN.ok) return gate(()=>ACT.go(d)); view=d.v; if(view==='money'&&d.sub) msub=d.sub; closeSheet(); try{ history.pushState({v:view},''); }catch(e){} render(); scrollTo(0,0); },
   back:()=>{ ACT.go({v:'home'}); },
   close:closeSheet,
