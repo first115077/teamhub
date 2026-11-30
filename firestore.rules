@@ -110,7 +110,21 @@ service cloud.firestore {
       allow read: if active() && (isAdmin() || resource.data.team == 'all' || myTeam(resource.data.team));
       allow create: if isLead() && d().by == request.auth.uid
                     && str(d().title, 100) && str(d().body, 2000)
-                    && (isAdmin() || myTeam(d().team));
+                    && (isAdmin() || myTeam(d().team))
+                    && !('rd' in d()) && !('pv' in d())
+                    && (!('poll' in d()) || (d().poll is list && d().poll.size() >= 2 && d().poll.size() <= 4
+                        && str(d().poll[0], 60) && str(d().poll[1], 60)
+                        && (d().poll.size() < 3 || str(d().poll[2], 60))
+                        && (d().poll.size() < 4 || str(d().poll[3], 60))));
+      // Read receipts (rd) and poll votes (pv): each member changes only their own entry
+      allow update: if active() && (isAdmin() || resource.data.team == 'all' || myTeam(resource.data.team))
+                    && onlyChanges(['rd', 'pv'])
+                    && d().get('rd', {}).diff(resource.data.get('rd', {})).affectedKeys().hasOnly([request.auth.uid])
+                    && d().get('pv', {}).diff(resource.data.get('pv', {})).affectedKeys().hasOnly([request.auth.uid])
+                    && (!(request.auth.uid in d().get('rd', {})) || d().rd[request.auth.uid] is int)
+                    && (!(request.auth.uid in d().get('pv', {}))
+                        || (d().pv[request.auth.uid] is int && d().pv[request.auth.uid] >= 0
+                            && d().pv[request.auth.uid] < resource.data.get('poll', []).size()));
       allow delete: if isAdmin() || (active() && resource.data.by == request.auth.uid);
     }
 
