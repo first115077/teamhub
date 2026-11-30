@@ -1,7 +1,7 @@
 # Third-party assets
 
 ## Fluent Emoji (Microsoft)
-The riddle-game pictures (`riddles.js`) and the characters in the fable illustrations (`leisure.js`) use Fluent Emoji Flat artwork from https://github.com/microsoft/fluentui-emoji.
+The riddle-game pictures (`riddles.js`), the characters in the fable illustrations (`leisure.js`) and the Chinese lesson pictures (`chinese.js`) use Fluent Emoji Flat artwork from https://github.com/microsoft/fluentui-emoji.
 
 MIT License
 
