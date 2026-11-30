@@ -95,6 +95,25 @@ crow:`<svg viewBox="0 0 640 360" role="img" aria-label="อีกากับโ
 <g transform="translate(450 150)"><ellipse cx="0" cy="0" rx="40" ry="26" fill="#1f2937"/><circle cx="-36" cy="-18" r="18" fill="#1f2937"/><path d="M-52 -18 l-26 6 l26 6z" fill="#f59e0b"/><circle cx="-40" cy="-22" r="3" fill="#fff"/>
 <path d="M30 -4 l40 -18 l-14 26z" fill="#111827"/><path d="M-8 22 v26 M8 22 v26" stroke="#f59e0b" stroke-width="4"/><circle cx="-80" cy="-8" r="8" fill="#8b8b8b"/></g>
 <g fill="#8b8b8b"><circle cx="520" cy="290" r="10"/><circle cx="546" cy="296" r="8"/><circle cx="500" cy="300" r="7"/></g></svg>`
+,fox:`<svg viewBox="0 0 640 360" role="img" aria-label="สุนัขจิ้งจอกกับองุ่น"><rect width="640" height="360" fill="#dff3e4"/><circle cx="90" cy="70" r="36" fill="#fff7d1"/>
+<path d="M0 290 Q320 250 640 290 V360 H0Z" fill="#8cc152"/><rect x="360" y="40" width="16" height="250" fill="#7b5230"/><path d="M300 70 H520" stroke="#7b5230" stroke-width="10" stroke-linecap="round"/>
+<g fill="#5fa046"><ellipse cx="330" cy="62" rx="26" ry="14"/><ellipse cx="420" cy="56" rx="30" ry="16"/><ellipse cx="500" cy="64" rx="26" ry="14"/></g>
+<g fill="#7e3fb8">${[[440,92],[456,92],[448,106],[432,106],[464,106],[440,120],[456,120],[448,134]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9"/>`).join('')}</g><path d="M448 80 v-10" stroke="#5fa046" stroke-width="4"/>
+<g transform="translate(250 250)"><path d="M-60 10 Q-40 -30 10 -20 Q40 -14 46 10 Q30 30 -30 30 Q-56 28 -60 10Z" fill="#e8742c"/><path d="M-60 10 q-40 -10 -56 -40 q30 10 50 20z" fill="#e8742c"/><path d="M-116 -30 q8 10 20 8" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(40 -26) rotate(-30)"><path d="M0 0 L30 -6 L46 6 L30 16 L0 14Z" fill="#e8742c"/><path d="M4 -2 L10 -26 L20 -4Z M18 -4 L28 -26 L32 -2Z" fill="#c95a1d"/><circle cx="28" cy="3" r="3" fill="#222"/><circle cx="46" cy="6" r="4" fill="#222"/></g>
+<rect x="-46" y="26" width="9" height="26" rx="4" fill="#c95a1d"/><rect x="18" y="26" width="9" height="26" rx="4" fill="#c95a1d"/></g></svg>`,
+sun:`<svg viewBox="0 0 640 360" role="img" aria-label="ลมเหนือกับดวงอาทิตย์"><rect width="640" height="360" fill="#cfe8ff"/>
+<g transform="translate(500 90)"><circle r="46" fill="#fcd34d"/>${Array.from({length:12},(_,i)=>`<path d="M0 -60 v-18" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" transform="rotate(${i*30})"/>`).join('')}<circle cx="-14" cy="-6" r="4" fill="#92400e"/><circle cx="14" cy="-6" r="4" fill="#92400e"/><path d="M-14 12 q14 12 28 0" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<g transform="translate(130 100)"><ellipse cx="0" cy="0" rx="70" ry="40" fill="#f8fafc"/><circle cx="-40" cy="-16" r="30" fill="#f8fafc"/><circle cx="24" cy="-24" r="34" fill="#f8fafc"/><circle cx="20" cy="-4" r="4" fill="#334155"/><circle cx="44" cy="-6" r="4" fill="#334155"/><ellipse cx="60" cy="12" rx="10" ry="7" fill="#334155"/>
+<path d="M82 6 q40 -6 80 6 M84 22 q50 4 90 20 M80 -10 q34 -14 70 -8" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="14 10"/></g>
+<path d="M0 290 Q320 260 640 290 V360 H0Z" fill="#9ad16b"/><path d="M200 300 Q320 280 460 300" stroke="#c9a46a" stroke-width="18" fill="none" stroke-linecap="round"/>
+<g transform="translate(330 220)"><circle cx="0" cy="-34" r="14" fill="#f1c27d"/><path d="M-12 -46 q12 -10 24 0" fill="#3d2914"/><path d="M-20 -18 Q0 -26 20 -18 L26 40 Q0 50 -26 40Z" fill="#b45309"/><path d="M0 -20 v58" stroke="#7c2d12" stroke-width="3"/><path d="M-20 -14 l-12 30 M20 -14 l14 26" stroke="#b45309" stroke-width="9" stroke-linecap="round"/><rect x="-12" y="40" width="8" height="26" fill="#334155"/><rect x="4" y="40" width="8" height="26" fill="#334155"/></g></svg>`,
+dog:`<svg viewBox="0 0 640 360" role="img" aria-label="สุนัขกับเงาในน้ำ"><rect width="640" height="200" fill="#dbeafe"/><rect y="200" width="640" height="160" fill="#60a5fa"/><path d="M0 230 q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" stroke="#bfdbfe" stroke-width="4" fill="none"/>
+<path d="M0 170 H120 V200 H0Z M520 170 H640 V200 H520Z" fill="#8cc152"/><path d="M100 176 Q320 120 540 176" stroke="#8a5a2b" stroke-width="16" fill="none"/><path d="M100 176 Q320 120 540 176" stroke="#b07a40" stroke-width="6" fill="none" stroke-dasharray="20 14"/>
+<g transform="translate(320 128)"><ellipse cx="0" cy="0" rx="40" ry="20" fill="#c08a52"/><circle cx="40" cy="-14" r="18" fill="#c08a52"/><ellipse cx="34" cy="-30" rx="7" ry="13" fill="#8a5a2b" transform="rotate(-20 34 -30)"/><circle cx="46" cy="-18" r="3" fill="#222"/><circle cx="58" cy="-10" r="4" fill="#222"/>
+<rect x="44" y="-6" width="30" height="7" rx="3.5" fill="#fff" transform="rotate(10 44 -6)"/><circle cx="74" cy="0" r="5" fill="#fff"/><circle cx="46" cy="-8" r="5" fill="#fff"/>
+<path d="M-38 -6 q-20 -14 -24 -30" stroke="#c08a52" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="-28" y="14" width="8" height="18" fill="#8a5a2b"/><rect x="20" y="14" width="8" height="18" fill="#8a5a2b"/></g>
+<g transform="translate(320 272) scale(1 -1)" opacity=".55"><ellipse cx="0" cy="0" rx="40" ry="20" fill="#7c5a3a"/><circle cx="40" cy="-14" r="18" fill="#7c5a3a"/><rect x="44" y="-6" width="38" height="9" rx="4.5" fill="#e2e8f0" transform="rotate(10 44 -6)"/><circle cx="82" cy="0" r="7" fill="#e2e8f0"/><circle cx="46" cy="-8" r="7" fill="#e2e8f0"/></g></svg>`
 };
 
 const stories = [
@@ -112,8 +131,26 @@ const stories = [
  moral:'คนโกหกจนเคยตัว แม้พูดความจริงก็ไม่มีใครเชื่อ'},
 {id:'crow', en:'The Crow and the Pot', th:'อีกากับโถน้ำ', art:'crow',
  text:`A thirsty crow found a pot with a little water at the bottom. He could not reach the water. Then he had an idea. He dropped small stones into the pot, one by one. The water rose higher and higher. At last the crow drank the water. Where there's a will, there's a way.`,
- moral:'ความพยายามอยู่ที่ไหน ความสำเร็จอยู่ที่นั่น ใช้ปัญญาแก้ปัญหา'}
+ moral:'ความพยายามอยู่ที่ไหน ความสำเร็จอยู่ที่นั่น ใช้ปัญญาแก้ปัญหา'},
+{id:'fox', en:'The Fox and the Grapes', th:'สุนัขจิ้งจอกกับองุ่นเปรี้ยว', art:'fox',
+ text:`A hungry fox saw some grapes on a high vine. The grapes looked sweet and ready to eat. He jumped up, but he could not reach them. He jumped again and again. At last he walked away and said, "Those grapes are sour anyway." It is easy to hate what you cannot have.`,
+ moral:'เมื่อทำไม่ได้ อย่าแก้ตัวด้วยการดูถูกสิ่งที่อยากได้ (องุ่นเปรี้ยว)'},
+{id:'sun', en:'The North Wind and the Sun', th:'ลมเหนือกับดวงอาทิตย์', art:'sun',
+ text:`The North Wind and the Sun had an argument. "I am stronger," said the Wind. They saw a man in a coat. "Whoever takes off his coat is the strongest," said the Sun. The Wind blew hard, but the man held his coat tightly. Then the Sun shone warmly. The man felt hot and took off his coat. Kindness works better than force.`,
+ moral:'ความอ่อนโยนได้ผลดีกว่าการใช้กำลัง'},
+{id:'dog', en:'The Dog and His Reflection', th:'สุนัขกับเงาในน้ำ', art:'dog',
+ text:`A dog had a bone in his mouth. He crossed a bridge over a river. He looked down and saw another dog with a bigger bone. He wanted that bone too, so he barked. His bone fell into the water and was gone. The other dog was only his reflection. Greedy people often lose what they have.`,
+ moral:'ความโลภทำให้เสียสิ่งที่มีอยู่แล้ว'}
 ];
-Object.assign(gloss, {by:['บาย','โดย/ทีละ'], last:['ลาสท์','สุดท้าย'], 'will':['วิล','จะ/ความตั้งใจ']});
+Object.assign(gloss, {by:['บาย','โดย/ทีละ'], last:['ลาสท์','สุดท้าย'], 'will':['วิล','จะ/ความตั้งใจ'],
+fox:['ฟ็อกซ์','สุนัขจิ้งจอก'], saw:['ซอ','เห็น(อดีต)'], some:['ซัม','บาง/จำนวนหนึ่ง'], grapes:['เกรปส์','องุ่น'], on:['ออน','บน'], high:['ไฮ','สูง'], vine:['ไวน์','เถาองุ่น'],
+looked:['ลุคท์','ดู/มองดู(อดีต)'], sweet:['สวีท','หวาน'], ready:['เรด-ดี้','พร้อม'], jumped:['จัมพ์ท','กระโดด(อดีต)'], them:['เดม','พวกมัน'], away:['อะ-เวย์','ออกไป'],
+those:['โดส','เหล่านั้น'], are:['อาร์','เป็น/อยู่'], sour:['ซาว-เออร์','เปรี้ยว'], anyway:['เอ็น-นี่-เวย์','ยังไงก็ตาม'], is:['อิส','เป็น/อยู่'], easy:['อี-ซี่','ง่าย'], hate:['เฮท','เกลียด'], what:['วอท','สิ่งที่'], cannot:['แคน-น็อท','ไม่สามารถ'],
+north:['นอร์ธ','ทิศเหนือ'], wind:['วินด์','ลม'], sun:['ซัน','ดวงอาทิตย์'], argument:['อาร์-กิว-เมนท์','การโต้เถียง'], stronger:['สตรอง-เกอร์','แข็งแรงกว่า'], they:['เดย์','พวกเขา'], man:['แมน','ผู้ชาย'], coat:['โคท','เสื้อโค้ท'],
+whoever:['ฮู-เอฟ-เวอร์','ใครก็ตามที่'], takes:['เทคส์','เอา/ทำให้'], off:['ออฟ','ออก'], strongest:['สตรอง-เกสท์','แข็งแรงที่สุด'], blew:['บลู','พัด(อดีต)'], held:['เฮลด์','จับไว้(อดีต)'], tightly:['ไทท์-ลี่','แน่น'],
+shone:['ชอน','ส่องแสง(อดีต)'], warmly:['วอร์ม-ลี่','อย่างอบอุ่น'], felt:['เฟลท์','รู้สึก(อดีต)'], hot:['ฮ็อท','ร้อน'], took:['ทุค','เอา/ถอด(อดีต)'], kindness:['ไคนด์-เนส','ความใจดี'], works:['เวิร์คส์','ได้ผล'], better:['เบท-เทอร์','ดีกว่า'], than:['แดน','กว่า'], force:['ฟอร์ส','กำลัง'],
+dog:['ด็อก','สุนัข'], bone:['โบน','กระดูก'], mouth:['เมาธ์','ปาก'], crossed:['ครอสท์','ข้าม(อดีต)'], bridge:['บริดจ์','สะพาน'], over:['โอ-เวอร์','ข้ามเหนือ'], river:['ริฟ-เวอร์','แม่น้ำ'], another:['อะ-นัด-เธอร์','อีกตัวหนึ่ง'], bigger:['บิ๊ก-เกอร์','ใหญ่กว่า'],
+wanted:['วอน-ทิด','ต้องการ(อดีต)'], that:['แดท','นั้น'], too:['ทู','ด้วย'], barked:['บาร์คท์','เห่า(อดีต)'], gone:['กอน','หายไป'], other:['อัด-เธอร์','อีก(ตัว)'], only:['โอน-ลี่','เพียงแค่'], reflection:['รี-เฟลค-ชั่น','เงาสะท้อน'],
+greedy:['กรี-ดี้','โลภ'], people:['พี-เพิ่ล','ผู้คน'], often:['ออฟ-เฟ่น','บ่อยครั้ง'], lose:['ลูส','สูญเสีย']});
 return {cats, words, gloss, stories, art};
 })();

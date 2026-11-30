@@ -224,6 +224,41 @@ textarea{min-height:88px;resize:vertical}
 .viewer.on{display:flex}
 .viewer img{max-width:100%;max-height:100%;object-fit:contain}
 .viewer button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center}
+table.shift{border-collapse:separate;border-spacing:3px;width:100%;min-width:330px}
+.shift th{font:600 13px Prompt,sans-serif;color:var(--ink);text-align:center;padding:2px 0}.shift th small{display:block;font:400 11px "IBM Plex Sans Thai",sans-serif;color:var(--mute)}
+.shift th.tdy{color:var(--blue)}.shift td.nm{font-size:13px;font-weight:600;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:4px}
+.cell{width:100%;min-width:34px;height:40px;border-radius:10px;background:var(--bg);font:600 14px Prompt,sans-serif;color:var(--mute);border:1px dashed var(--line)}
+.cell:disabled{cursor:default}
+.sd,.lg i.sd{background:color-mix(in srgb,#3b82f6 22%,var(--card));color:var(--blue);border:0}
+.sn,.lg i.sn{background:color-mix(in srgb,#7c3aed 24%,var(--card));color:var(--violet);border:0}
+.so,.lg i.so{background:color-mix(in srgb,#94a3b8 22%,var(--card));color:var(--mute);border:0}
+.sl,.lg i.sl{background:color-mix(in srgb,var(--red) 20%,var(--card));color:var(--red);border:0;font-size:12px}
+.rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px Prompt,sans-serif;background:var(--soft);color:var(--mute);flex:none}
+.rk.r1{background:linear-gradient(135deg,#fde047,#f59e0b);color:#78350f}.rk.r2{background:linear-gradient(135deg,#e5e7eb,#9ca3af);color:#1f2937}.rk.r3{background:linear-gradient(135deg,#fdba74,#c2410c);color:#fff}
+.row.lb.me{background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:12px;padding-left:6px;padding-right:6px}
+.msg{cursor:pointer;position:relative}
+.msg.mph{padding:4px 4px 6px}.msg.mph .by{padding:2px 8px}.msg.mph time{padding-right:6px}
+.mimg{display:block;padding:0;border-radius:12px;overflow:hidden;max-width:240px}.mimg img{display:block;width:100%;height:auto;max-height:300px;object-fit:cover}
+.rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.rx button{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;min-height:28px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--ink)}
+.rx button b{font:600 12px Prompt,sans-serif}.rx button.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
+.emo{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}.emo button{font-size:28px;min-height:56px;border-radius:14px;background:var(--soft)}.emo button.on{outline:3px solid var(--blue)}
+.cpic{position:relative;width:48px;height:48px;border-radius:50%;background:var(--soft);color:var(--blue);display:grid;place-items:center;flex:none;cursor:pointer}
+.cpic input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.dwW{font-size:34px;font-weight:700;color:var(--blue);margin:2px 0}
+#pinbox{position:fixed;inset:0;z-index:90;background:radial-gradient(120% 80% at 50% 20%,#1e40af,#0a2470 60%,#050b24);color:#fff;display:none;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+#pinbox.on{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}}
+.pinIn{width:min(100%,360px);text-align:center;position:relative}
+.pinX{position:absolute;top:-8px;right:0;width:44px;height:44px;border-radius:50%;color:#fff;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.pinLock{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.14);display:grid;place-items:center;margin:0 auto 10px}.pinLock .i{width:30px;height:30px}
+.pinIn h2{font-size:22px}.pinIn p{opacity:.8;margin:6px 0 0;min-height:22px}
+.pinDots{display:flex;gap:14px;justify-content:center;margin:24px 0 28px}.pinDots i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+.pinDots i.on{background:linear-gradient(135deg,#22d3ee,#a78bfa);border-color:transparent;transform:scale(1.1)}
+.pinKeys{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px;padding:0 10px}
+.pinKeys button{height:68px;border-radius:50%;width:68px;justify-self:center;background:rgba(255,255,255,.12);color:#fff;font:500 28px Prompt,sans-serif}
+.pinKeys button:active{background:rgba(255,255,255,.28)}.pinKeys button:disabled{opacity:.35}
+.pinKeys button[data-pk=f],.pinKeys button[data-pk=b]{background:none}.pinKeys small{font:500 13px "IBM Plex Sans Thai",sans-serif}
 #splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(120% 80% at 50% 30%,#1e40af 0%,#0a2470 55%,#050b24 100%);color:#fff;transition:opacity .45s ease,visibility .45s;padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom)}
 #splash.gone{opacity:0;visibility:hidden}
 .sp-logo{width:min(54vw,220px);height:auto;filter:drop-shadow(0 18px 40px rgba(34,211,238,.35));animation:spIn .7s cubic-bezier(.2,1.4,.4,1) both}
@@ -351,7 +386,7 @@ textarea{min-height:88px;resize:vertical}
   <div class="sp-bar"><i></i></div>
 </div>
 <div class="wrap" id="main"></div>
-<div class="composer" id="composer"><input id="msgIn" maxlength="1000" placeholder="พิมพ์ข้อความ…" aria-label="ข้อความ" autocomplete="off"><button id="msgSend" aria-label="ส่ง"><svg class="i"><use href="#i-send"/></svg></button></div>
+<div class="composer" id="composer"><label class="cpic" aria-label="ส่งรูป"><svg class="i"><use href="#i-img"/></svg><input type="file" accept="image/*" id="msgPic"></label><input id="msgIn" maxlength="1000" placeholder="พิมพ์ข้อความ…" aria-label="ข้อความ" autocomplete="off"><button id="msgSend" aria-label="ส่ง"><svg class="i"><use href="#i-send"/></svg></button></div>
 <nav class="nav" id="nav" hidden></nav>
 <div class="sheet" id="sheet"><div class="sheetIn" id="sheetIn" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -730,6 +765,92 @@ const D = {
 'ลบ':['Delete','删除'],
 'ชม':['hr','小时'],
 'ภาษา':['Language','语言'],
+'ตารางกะ/ทีม':['Shifts & team','排班/团队'],
+'วันนี้ใครหยุด':["Who's off",'今天谁休息'],
+'ตารางกะ':['Shifts','排班'],
+'ปฏิทินลา':['Leave calendar','请假日历'],
+'ขอแลกกะ':['Swap shift','换班'],
+'ยังไม่ได้อยู่ในทีม':['Not in a team yet','还没有加入团队'],
+'หยุด/ลา':['Off / on leave','休息/请假'],
+'ไม่มีใครหยุดหรือลา':['Nobody is off','没有人休息或请假'],
+'กะเช้า':['Day shift','早班'],
+'กะดึก':['Night shift','晚班'],
+'ยังไม่ได้ลงกะ':['No shift set','未排班'],
+'วันก่อน':['Previous day','前一天'],
+'วันถัดไป':['Next day','后一天'],
+'สัปดาห์ก่อน':['Previous week','上一周'],
+'สัปดาห์ถัดไป':['Next week','下一周'],
+'เดือนก่อน':['Previous month','上个月'],
+'เดือนถัดไป':['Next month','下个月'],
+'แตะช่องเพื่อเปลี่ยนกะ: ว่าง → เช้า → ดึก → หยุด':['Tap a cell to change: empty → day → night → off','点击格子切换：空 → 早 → 晚 → 休'],
+'แตะช่องกะของตัวเองเพื่อขอแลกกะกับเพื่อน':['Tap your own shift to ask a teammate to swap','点击自己的班次向同事申请换班'],
+'คัดลอกจากสัปดาห์ก่อน':['Copy last week','复制上周'],
+'แตะวันที่เพื่อดูว่าใครหยุด · แสดงเฉพาะใบลาที่อนุมัติแล้ว':["Tap a date to see who's off · approved leave only",'点击日期查看谁休息 · 仅显示已批准的请假'],
+'ลาในเดือนนี้':['Leave this month','本月请假'],
+'ไม่มีใครลาในเดือนนี้':['No leave this month','本月无人请假'],
+'รอเพื่อนตอบ':['Waiting for teammate','等待同事回复'],
+'รอหัวหน้าอนุมัติ':['Waiting for leader','等待组长审批'],
+'เพื่อนปฏิเสธ':['Declined','同事已拒绝'],
+'ยอมแลก':['Accept','同意'],
+'ไม่แลก':['Decline','拒绝'],
+'ลบคำขอ':['Delete request','删除申请'],
+'สลับกะวันที่':['Swap shifts on','换班日期'],
+'ขั้นตอน: ส่งคำขอ → เพื่อนกดยอมแลก → หัวหน้าอนุมัติ → ตารางกะเปลี่ยนให้อัตโนมัติ':['Steps: send request → teammate accepts → leader approves → schedule updates automatically','流程：发送申请 → 同事同意 → 组长批准 → 排班自动更新'],
+'ยังไม่มีคำขอแลกกะ':['No swap requests','暂无换班申请'],
+'ยังไม่มีเพื่อนในทีม':['No teammates yet','团队暂无其他成员'],
+'วันของฉัน':['My date','我的日期'],
+'แลกกับ':['Swap with','与谁换'],
+'วันของเพื่อน (ถ้าแลกคนละวัน)':["Teammate's date (if different)",'同事的日期（如不同天）'],
+'เช่น ติดธุระตอนเช้า':['e.g. busy in the morning','例如：早上有事'],
+'ส่งคำขอแลกกะแล้ว':['Swap request sent','换班申请已发送'],
+'ตอบรับแล้ว รอหัวหน้าอนุมัติ':['Accepted, waiting for leader','已同意，等待组长审批'],
+'ปฏิเสธแล้ว':['Declined','已拒绝'],
+'อนุมัติแล้ว ตารางกะเปลี่ยนแล้ว':['Approved, schedule updated','已批准，排班已更新'],
+'สัปดาห์ก่อนยังไม่มีตารางกะ':['Last week has no schedule','上周没有排班'],
+'คัดลอกตารางกะแล้ว':['Schedule copied','排班已复制'],
+'ส่งออก Excel':['Export to Excel','导出 Excel'],
+'สรุป OT และวันลาที่อนุมัติแล้ว':['Approved OT and leave','已批准的加班和请假'],
+'ของทุกทีม':['for all teams','所有团队'],
+'แยกรายคน พร้อมรายการละเอียด':['per person, with detail sheets','按人汇总并附明细'],
+'ดาวน์โหลด .xlsx':['Download .xlsx','下载 .xlsx'],
+'สร้างไฟล์ Excel แล้ว':['Excel file created','Excel 文件已生成'],
+'สร้างไฟล์ไม่ได้':['Could not create file','无法生成文件'],
+'อันดับสัปดาห์นี้':["This week's ranking",'本周排行'],
+'คุณอยู่อันดับ':["You're #",'你排第'],
+'ยังไม่มีใครเล่นสัปดาห์นี้ ทายถูกข้อแรกขึ้นอันดับ 1 เลย':['Nobody has played this week. Get one right to take #1!','本周还没人玩，答对一题就是第一！'],
+'รีเซ็ตทุกวันจันทร์ · คะแนนรวมทุกทีม':['Resets every Monday · all teams','每周一重置 · 所有团队'],
+'ตอบกลับด้วยอีโมจิ':['React with emoji','表情回应'],
+'ลบข้อความ (กดค้าง)':['Delete message (hold)','删除消息（长按）'],
+'ส่งรูป':['Send photo','发送图片'],
+'รูปในแชท':['Chat photo','聊天图片'],
+'คำศัพท์ประจำวัน':['Word of the day','每日单词'],
+'วันติด':['day streak','天连续'],
+'จำแล้ววันนี้':['Learned today','今天已记住'],
+'จำได้แล้ว':['Got it','记住了'],
+'เก่งมาก! จำคำใหม่ได้แล้ว':['Nice! New word learned','太棒了！又学会一个词'],
+'ใส่ PIN เพื่อดูเงินเดือน':['Enter PIN to view pay','输入 PIN 查看工资'],
+'ตั้ง PIN 6 หลัก':['Set a 6-digit PIN','设置 6 位 PIN'],
+'ยืนยัน PIN อีกครั้ง':['Confirm your PIN','再次确认 PIN'],
+'ข้อมูลเงินเดือนของคุณถูกล็อกไว้':['Your pay data is locked','你的工资数据已锁定'],
+'ใช้ปลดล็อกส่วนเงิน & OT ทุกครั้ง':['Used to unlock Pay & OT every time','每次进入工资与加班都需要'],
+'กด PIN เดิมอีกครั้ง':['Enter the same PIN again','再输入一次相同的 PIN'],
+'ใส่ผิดหลายครั้ง รอสักครู่แล้วลองใหม่':['Too many tries. Wait a moment.','错误次数过多，请稍后再试'],
+'PIN ไม่ตรงกัน ตั้งใหม่อีกครั้ง':["PINs didn't match. Try again.",'两次 PIN 不一致，请重新设置'],
+'PIN ไม่ถูกต้อง':['Wrong PIN','PIN 错误'],
+'ตั้ง PIN แล้ว':['PIN set','PIN 已设置'],
+'ลืม PIN':['Forgot PIN','忘记 PIN'],
+'โหมดทดลอง: ล้าง PIN แล้วตั้งใหม่ได้เลย':['Demo: clear the PIN and set a new one','演示模式：清除 PIN 后重新设置'],
+'เพื่อความปลอดภัย ต้องออกจากระบบแล้วเข้าสู่ระบบใหม่ด้วยบัญชีเดิม จากนั้นตั้ง PIN ใหม่ได้ ข้อมูลเงินเดือนไม่หาย':['For safety, sign out and sign back in with the same account, then set a new PIN. Your pay data stays.','为安全起见，请退出后用同一账户重新登录，再设置新 PIN，工资数据不会丢失。'],
+'ล้าง PIN':['Clear PIN','清除 PIN'],
+'ออกจากระบบและตั้ง PIN ใหม่':['Sign out and reset PIN','退出并重设 PIN'],
+'ล้าง PIN แล้ว ตั้งใหม่ได้เลย':['PIN cleared, set a new one','PIN 已清除，请重新设置'],
+'ล้าง PIN แล้ว ตั้งใหม่ได้ที่เมนูเงิน & OT':['PIN cleared. Set a new one in Pay & OT.','PIN 已清除，请在工资与加班中重新设置'],
+'เปลี่ยน PIN เงินเดือน':['Change pay PIN','更改工资 PIN'],
+'ตั้ง PIN เงินเดือน':['Set pay PIN','设置工资 PIN'],
+'กะของฉันวันนี้':['My shift today','我今天的班'],
+'ทีมหยุดวันนี้':['Team off today','今天休息人数'],
+'ลา':['Leave','请假'],
+'คน':['people','人'],
 'กดค้างไว้เพื่อยืนยัน':['Press and hold to confirm','长按确认'],
 'โหมดกลางคืน':['Night mode','夜间模式'],
 'ชั่วโมง OT รายวัน':['OT hours by day','每日加班小时'],
@@ -902,6 +1023,10 @@ function demoSeed(){
     posts:id([
       {title:'แจ้งหยุดเพิ่มเติมสิ้นปี',body:'บริษัทให้หยุดเพิ่ม 31 ธ.ค. ใครมีงานด่วนแจ้งหัวหน้าก่อนวันที่ 28',team:'all',by:'u-admin',byName:'แอดมิน HR',createdAt:t-4*H},
       {title:'ประชุมทีมซ่อมบำรุง',body:'ทุกวันจันทร์ 08:15 หน้าห้องซ่อม อาคาร 2',team:T,by:'u-lead',byName:'หัวหน้าสมชาย',createdAt:t-D}]),
+    away:id([{uid:'u-first',name:'ช่างเฟิร์ส',team:T,from:k(-9),to:k(-9),type:'ลาป่วย',createdAt:t-9*D},{uid:'u-boy',name:'ช่างบอย',team:T,from:td,to:td,type:'ลากิจ',createdAt:t-D}]),
+    swaps:id([{team:T,from:'u-boy',fromName:'ช่างบอย',to:'u-first',toName:'ช่างเฟิร์ส',d1:k(1),d2:'',note:'ติดธุระตอนเช้า',status:'wait',createdAt:t-2*H}]),
+    shifts:[(()=>{ const w=wk(new Date()); return {id:shId(T,w),team:T,week:w,s:{'u-lead':['D','D','D','D','D','O','O'],'u-first':['D','D','N','N','D','O','O'],'u-boy':['N','N','D','D','N','O','O']}}; })()],
+    scores:(()=>{ const w=wk(new Date()); return [['u-boy','ช่างบอย',T,86,7],['u-lead','หัวหน้าสมชาย',T,54,4],['u-admin','แอดมิน HR','สำนักงาน',30,2]].map(([u,n,tm,sc,wd])=>({id:u+'_'+w,uid:u,name:n,team:tm,week:w,score:sc,words:wd})); })(),
     chat:id([
       {team:'all',uid:'u-admin',name:'แอดมิน HR',text:'ห้องนี้เป็นแชทรวมทั้งบริษัทครับ',createdAt:t-D},
       {team:T,uid:'u-lead',name:'หัวหน้าสมชาย',text:'วันนี้ Line 3 ขอคนช่วย 1 คนหลังเบรก',createdAt:t-3*H},
@@ -919,6 +1044,8 @@ const Demo = {
   logout(){ this.d.me=null; this.persist(); this.emit(); return Promise.resolve(); },
   watch(col,f,cb){ const l=()=>cb((this.d[col]||[]).filter(r=>f.every(x=>r[x[0]]===x[2])).map(r=>({...r}))); this.ls.push(l); setTimeout(l,0); return ()=>{ this.ls=this.ls.filter(x=>x!==l); }; },
   add(col,o){ const id=uid(); (this.d[col]=this.d[col]||[]).push({id,...o}); this.persist(); this.emit(); return Promise.resolve({id}); },
+  set(col,id,o){ const a=this.d[col]=this.d[col]||[],i=a.findIndex(x=>x.id===id),r={id,...JSON.parse(JSON.stringify(o))}; if(i<0) a.push(r); else a[i]=r; this.persist(); this.emit(); return Promise.resolve(); },
+  get(col,id){ const r=(this.d[col]||[]).find(x=>x.id===id); return Promise.resolve(r?JSON.parse(JSON.stringify(r)):null); },
   upd(col,id,o){ const r=(this.d[col]||[]).find(x=>x.id===id); if(r) Object.assign(r,o); this.persist(); this.emit(); return Promise.resolve(); },
   del(col,id){ this.d[col]=(this.d[col]||[]).filter(x=>x.id!==id); this.persist(); this.emit(); return Promise.resolve(); },
   reset(){ this.d=demoSeed(); this.persist(); this.emit(); },
@@ -956,6 +1083,8 @@ const FB = {
   watch(col,f,cb){ let q=this.fs.collection(col); f.forEach(x=>{ q=q.where(x[0],x[1],x[2]); });
     return q.onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{ console.warn(col,e); toast('โหลดข้อมูล ('+col+') ไม่ได้: '+e.code); }); },
   add(col,o){ return this.fs.collection(col).add(o); },
+  set(col,id,o){ return this.fs.collection(col).doc(id).set(o); },
+  async get(col,id){ const d=await this.fs.collection(col).doc(id).get(); return d.exists?{id:d.id,...d.data()}:null; },
   upd(col,id,o){ return this.fs.collection(col).doc(id).update(o); },
   del(col,id){ return this.fs.collection(col).doc(id).delete(); },
   saveMoney(j){ clearTimeout(this.mt); this.mt=setTimeout(()=>{ const u=this.auth.currentUser; if(u) this.fs.collection('money').doc(u.uid).set({json:j,at:Date.now()}).catch(()=>{}); },1500); },
@@ -963,7 +1092,7 @@ const FB = {
 };
 
 /* ---------- app state ---------- */
-const T = {loaded:{},me:null,booted:false,users:[],tasks:[],leaves:[],ots:[],posts:{},chat:{}};
+const T = {away:[],swaps:[],scores:[],loaded:{},me:null,booted:false,users:[],tasks:[],leaves:[],ots:[],posts:{},chat:{}};
 let view='home', msub='sum', cyc=null, taskF=null, taskS='all', room=null, hide=ls.get('hide')==='1', deferred=null, authMode='in';
 let subs=[], subKey='', moneyLoaded=false, seenTasks=null;
 const isLead = () => T.me && (T.me.role==='lead'||T.me.role==='admin');
@@ -980,11 +1109,11 @@ function onMe(me){
   if(!me || me.role==='pending'){ subs.forEach(u=>u()); subs=[]; subKey=''; rr(); return; }
   const k=me.uid+'|'+me.role+'|'+me.team;
   if(k!==subKey){ subKey=k; startSubs(); }
-  if(!moneyLoaded){ moneyLoaded=true; api.loadMoney().then(r=>{ if(r&&r.json){ try{ const d=JSON.parse(r.json); if((d.at||0)>(M.at||0)||M.fresh){ mLoad(r.json); ls.set(MKEY,r.json); rr(); } }catch(e){} } }); }
+  if(!moneyLoaded){ moneyLoaded=true; api.loadMoney().then(r=>{ if(r&&r.json){ try{ const d=JSON.parse(r.json); if((d.at||0)>(M.at||0)||M.fresh){ mLoad(r.json); ls.set(MKEY,r.json); rr(); } }catch(e){} } }).then(()=>{ if(ls.get('pin-reset')===me.uid){ delete M.pin; PIN.ok=false; mSave(); ls.set('pin-reset',''); toast('ล้าง PIN แล้ว ตั้งใหม่ได้ที่เมนูเงิน & OT','ok'); } }); }
   rr();
 }
 function startSubs(){
-  subs.forEach(u=>u()); subs=[]; seenTasks=null; T.loaded={};
+  subs.forEach(u=>u()); subs=[]; seenTasks=null; T.loaded={}; Object.values(SH.subs).forEach(u=>u()); SH.subs={}; SH.docs={}; G.wk=null;
   const me=T.me,adm=isAdmin(),lead=me.role==='lead';
   const teamF=adm?[]:[['team','==',me.team]];
   const ownF=adm?[]:lead?[['team','==',me.team]]:[['uid','==',me.uid]];
@@ -993,6 +1122,9 @@ function startSubs(){
   subs.push(api.watch('tasks',teamF,r=>{ newTaskAlert(r); T.tasks=r; T.loaded.tasks=1; rr(); }));
   subs.push(api.watch('leaves',ownF,r=>{ T.leaves=r; T.loaded.leaves=1; rr(); }));
   subs.push(api.watch('ots',ownF,r=>{ T.ots=r; T.loaded.ots=1; rr(); }));
+  subs.push(api.watch('away',teamF,r=>{ T.away=r; rr(); }));
+  subs.push(api.watch('swaps',teamF,r=>{ T.swaps=r; rr(); }));
+  subs.push(api.watch('scores',[['week','==',weekKey()]],r=>{ T.scores=r; rr(); }));
   ['posts','chat'].forEach(col=>{
     if(adm) subs.push(api.watch(col,[],r=>{ T[col]={a:r}; T.loaded[col]=1; rr(); }));
     else { subs.push(api.watch(col,[['team','==','all']],r=>{ T[col].a=r; T.loaded[col]=1; rr(); }));
@@ -1026,7 +1158,8 @@ function render(){
   if(!T.booted){ main.innerHTML=`<div class="login"><header class="hero"><img class="logo" src="icon-192.png" alt=""><h1>Team XD</h1><p>กำลังโหลด…</p></header></div>`; nav.hidden=true; comp.classList.remove('on'); return; }
   if(!T.me){ main.innerHTML=vLogin(); nav.hidden=true; comp.classList.remove('on'); bindLogin(); return; }
   if(T.me.role==='pending'){ main.innerHTML=vPending(); nav.hidden=true; comp.classList.remove('on'); return; }
-  const V={game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
+  if(view==='money'&&!PIN.ok) view='home';
+  const V={team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
   main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view);
@@ -1085,22 +1218,24 @@ function payCard(r){
   ${r.sso?`<div class="sso">หักประกันสังคมแล้ว ${hide?'••':money(r.sso)} ฿ · ดูรายละเอียดที่ "เงิน&OT"</div>`:''}</section>`;
 }
 function vHome(){
-  const me=T.me,r=calc(cyc),pa=pendingAppr().length,pendU=T.users.filter(u=>u.role==='pending').length;
-  const tiles=[['go','chat','แชท','chat','c-blue',unread()],['go','tasks','งาน/มอบหมาย','clip','c-indigo',myOpen()],['go','leave','ลางาน','plane','c-violet',0],['go','ot','ขอ OT','clock','c-amber',0],['go','posts','ประกาศ','mega','c-red',0],['go','money','เงิน & OT','wallet','c-green',0]];
+  const me=T.me,pa=pendingAppr().length,pendU=T.users.filter(u=>u.role==='pending').length;
+  const swW=T.swaps.filter(s=>(s.status==='wait'&&s.to===me.uid)||(s.status==='agreed'&&isLead()&&s.from!==me.uid)).length;
+  const tiles=[['go','chat','แชท','chat','c-blue',unread()],['go','tasks','งาน/มอบหมาย','clip','c-indigo',myOpen()],['go','team','ตารางกะ/ทีม','cal','c-teal',swW],['go','leave','ลางาน','plane','c-violet',0],['go','ot','ขอ OT','clock','c-amber',0],['go','posts','ประกาศ','mega','c-red',0]];
   const extra=[];
   if(isLead()) extra.push(['go','approve','อนุมัติ','check','c-teal',pa]);
   if(isAdmin()) extra.push(['go','members','สมาชิก','users','c-slate',pendU]);
-  extra.push(['day',todayK(),'ลงงานวันนี้','cal','c-teal',0],['tx','in','รายรับ','in','c-green',0],['tx','out','รายจ่าย','out','c-red',0]);
+  extra.push(['go','money','เงิน & OT','wallet','c-green',0],['day',todayK(),'ลงงานวันนี้','cal','c-slate',0],['tx','in','รายรับ','in','c-green',0],['tx','out','รายจ่าย','out','c-red',0]);
   while(tiles.length<9&&extra.length) tiles.push(extra.shift());
   const p=posts()[0], mine=T.tasks.filter(t=>t.assignee===me.uid&&t.status!=='done').sort((a,b)=>String(a.due).localeCompare(String(b.due)));
   return `<header class="hero"><div class="toprow"><span class="av">${initial(me.name)}</span><div class="who"><small>สวัสดีครับ</small><b>${esc(me.name)}</b><span class="tag"><i></i>${ROLE[me.role]}${me.team?' · '+esc(me.team):''}</span></div>
   <button class="ib" data-act="lang" aria-label="ภาษา" style="font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button><button class="ib" data-act="go" data-v="${isLead()?'approve':'tasks'}" aria-label="การแจ้งเตือน">${ic('bell')}${(isLead()?pa:myOpen())?`<span class="dot">${isLead()?pa:myOpen()}</span>`:''}</button></div></header>
-  ${payCard(r)}${demoBanner()}
+  ${(()=>{ const td=todayK(),meU=T.users.find(u=>u.id===me.uid)||{...me,id:me.uid},sh=awayOn(me.uid,td)?'L':shiftOf(meU,td),offN=me.team?teamPeople(me.team).filter(u=>awayOn(u.id,td)||shiftOf(u,td)==='O').length:0;
+    return `<section class="card pay"><button class="stats" data-act="go" data-v="team" style="width:100%"><div><b class="${sh==='L'?'neg':''}">${sh==='L'?'ลา':SHIFT[sh]?SHIFT[sh].full:'-'}</b><span>กะของฉันวันนี้</span></div><div><b>${myOpen()}</b><span>งานค้าง</span></div><div><b>${offN}</b><span>ทีมหยุดวันนี้</span></div></button></section>`; })()}${demoBanner()}
   <nav class="grid">${tiles.map(([a,v,l,i,c,b])=>`<button class="tile" data-act="${a}" data-v="${esc(v)}" data-k="${esc(v)}" data-type="${esc(v)}"><span class="ic ${c}">${ic(i)}</span>${l}${b?`<span class="dot">${b}</span>`:''}</button>`).join('')}</nav>
   ${mine.length?`<section class="card"><div class="hd"><h2>งานของฉัน</h2><a href="#" data-act="go" data-v="tasks">ดูทั้งหมด</a></div>${mine.slice(0,3).map(taskRow).join('')}</section>`:''}
   <section class="card"><div class="hd"><h2>ประกาศล่าสุด</h2><a href="#" data-act="go" data-v="posts">ดูทั้งหมด</a></div>
   ${!T.loaded.posts?skel(1):p?`<div class="post"><b>${esc(p.title)}</b><p>${esc(p.body)}</p><small>${esc(nm(p.by,p.byName))} · ${p.team==='all'?'ทั้งบริษัท':'ทีม '+esc(p.team)} · ${ago(p.createdAt)}</small></div>`:'<div class="empty">ยังไม่มีประกาศ</div>'}</section>
-  <section class="card stats"><div><b>${r.days}</b><span>วันทำงาน</span></div><div><b>${r.ot15+r.ot3+r.holH}</b><span>ชม. OT/วันหยุด</span></div><div><b class="${r.left<0?'neg':'pos'}">${hide?'••':money(r.left).replace(/\.\d+$/,'')}</b><span>คงเหลือรอบนี้</span></div></section>`;
+`;
 }
 
 /* tasks */
@@ -1301,7 +1436,7 @@ function vChat(){
   const R=rooms(); if(!room||!R.find(r=>r[0]===room)) room=R[0][0];
   const L=msgs(room).slice(-200); let last='';
   const body=L.map(m=>{ const d=ymd(new Date(m.createdAt)); const s=d!==last?`<div class="sep">${d===todayK()?'วันนี้':sd(d)}</div>`:''; last=d;
-    const me=m.uid===T.me.uid; return s+`<div class="msg ${me?'me':''}">${me?'':`<div class="by">${esc(nm(m.uid,m.name))}</div>`}${esc(m.text)}<time>${hm(m.createdAt)}</time></div>`; }).join('');
+    const me=m.uid===T.me.uid,im=safeImg(m.img); return s+`<div class="msg ${me?'me':''} ${im?'mph':''}" data-act="msg" data-id="${esc(m.id)}" role="button" tabindex="0">${me?'':`<div class="by">${esc(nm(m.uid,m.name))}</div>`}${im?`<button class="mimg" data-act="mpic" data-id="${esc(m.id)}"><img src="${im}" alt="รูปในแชท" loading="lazy"></button>`:''}${m.text?esc(m.text):''}<time>${hm(m.createdAt)}</time>${reacts(m)}</div>`; }).join('');
   return head('แชท',`<div class="chips">${R.map(([v,l])=>`<button class="chip ${room===v?'on':''}" data-act="room" data-v="${esc(v)}">${escR(l)}</button>`).join('')}</div>`)
    +`<div class="msgs">${!T.loaded.chat?'<div class="sk" style="height:44px;width:60%;margin:8px 0;border-radius:16px"></div><div class="sk" style="height:44px;width:45%;margin:8px 0 8px auto;border-radius:16px"></div><div class="sk" style="height:44px;width:55%;margin:8px 0;border-radius:16px"></div>':body||'<div class="empty">ยังไม่มีข้อความ เริ่มคุยได้เลย</div>'}</div>`;
 }
@@ -1316,6 +1451,7 @@ const LEISURE=[
 ];
 function vFree(){
   return `<header class="hero sm"><div class="toprow"><h1>ยามว่าง</h1></div></header>
+  ${dwCard()}
   <section class="card">
   <button class="row" data-act="go" data-v="game"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-indigo">${ic('spark')}</span></span><span class="t"><b>เกมทายคำศัพท์</b><small>ทายคำภาษาอังกฤษจากคำแปลไทย กว่า 300 คำ</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="stories"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-green">${ic('clip')}</span></span><span class="t"><b>อ่านนิทานภาษาอังกฤษ</b><small>นิทานอีสป มีคำอ่านและคำแปลทุกคำ แตะคำเพื่อฟังเสียง</small></span>${ic('r')}</button></section>
@@ -1335,7 +1471,7 @@ function newWord(){
   G.got=new Set(); G.lives=6; G.done=false; G.won=false;
 }
 function gCheck(){
-  if([...G.w.w].every(ch=>G.got.has(ch))){ G.done=true; G.won=true; G.score+=10+G.lives*2; G.streak++; if(G.streak>G.best){ G.best=G.streak; ls.set('g-best',String(G.best)); } say(G.w.w); }
+  if([...G.w.w].every(ch=>G.got.has(ch))){ G.done=true; G.won=true; G.score+=10+G.lives*2; pushScore(10+G.lives*2); G.streak++; if(G.streak>G.best){ G.best=G.streak; ls.set('g-best',String(G.best)); } say(G.w.w); }
   else if(G.lives<=0){ G.done=true; G.won=false; G.streak=0; }
 }
 function gGuess(l){ if(!G.w||G.done||G.got.has(l)) return; G.got.add(l); if(!G.w.w.includes(l)) G.lives--; gCheck(); render(); }
@@ -1351,7 +1487,7 @@ function vGame(){
   ${G.done?`<div class="won" style="margin-top:14px"><b class="num" style="font-size:20px;color:${G.won?'var(--green)':'var(--red)'}">${G.won?'ถูกต้อง!':'เฉลย'}</b><div class="big num" style="color:var(--ink);margin:4px 0">${esc(w)}</div>
   <div class="acts"><button class="btn ghost" data-act="say" data-t="${esc(w)}">ฟังเสียง</button><button class="btn" data-act="gnext">คำถัดไป</button></div></div>`
   :`<div class="kb" style="margin-top:16px">${['qwertyuiop','asdfghjkl','zxcvbnm'].map(r=>`<div class="r">${r.split('').map(l=>`<button data-act="gk" data-l="${l}" class="${G.got.has(l)?(w.includes(l)?'hit':'miss'):''}" ${G.got.has(l)?'disabled':''} aria-label="${l}">${l}</button>`).join('')}</div>`).join('')}</div>
-  <div class="acts"><button class="btn ghost" data-act="ghint" ${G.lives<=1?'disabled':''}>ใบ้ (−1 ชีวิต)</button><button class="btn ghost" data-act="gskip">ข้ามคำนี้</button></div>`}</section>`;
+  <div class="acts"><button class="btn ghost" data-act="ghint" ${G.lives<=1?'disabled':''}>ใบ้ (−1 ชีวิต)</button><button class="btn ghost" data-act="gskip">ข้ามคำนี้</button></div>`}</section>${board()}`;
 }
 
 /* English fables reader */
@@ -1372,6 +1508,252 @@ function vStory(){
   <section class="card"><div class="ruby ${SR.read?'':'no-rd'} ${SR.mean?'':'no-mn'}">${toks}</div></section>
   <section class="card moral"><h3>นิทานเรื่องนี้สอนให้รู้ว่า</h3><p style="margin:0">${esc(x.moral)}</p></section>`;
 }
+
+
+/* ================= team: who is off, shifts, swaps, export ================= */
+const wk = d => { const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-((x.getDay()+6)%7)); return ymd(x); };
+const addDays = (k,n) => { const d=parse(k); d.setDate(d.getDate()+n); return ymd(d); };
+const SHIFT = {D:{th:'ช',en:'D',zh:'早',full:'กะเช้า',cls:'sd'},N:{th:'ด',en:'N',zh:'晚',full:'กะดึก',cls:'sn'},O:{th:'ห',en:'Off',zh:'休',full:'หยุด',cls:'so'}};
+const shLabel = c => SHIFT[c] ? SHIFT[c][LANG] : '';
+const SH = {week:null, team:null, docs:{}, subs:{}, day:null, tab:'today', calM:null, save:{}};
+const shId = (team,week) => (team+'__'+week).replace(/\//g,'_');
+function ensureShift(team,week){
+  if(!team) return; const id=shId(team,week);
+  if(SH.subs[id]) return;
+  SH.subs[id]=api.watch('shifts',[['team','==',team],['week','==',week]],r=>{ if(!SH.save[id]) SH.docs[id]=r[0]||null; SH.loaded=1; rr(); });
+}
+function shiftOf(u,date){
+  if(!u||!u.team) return ''; const w=wk(parse(date)),id=shId(u.team,w); ensureShift(u.team,w);
+  const d=SH.docs[id]; return (d&&d.s&&d.s[u.id]&&d.s[u.id][(parse(date).getDay()+6)%7])||'';
+}
+const awayOn = (uid,date) => T.away.find(a=>a.uid===uid&&a.from<=date&&a.to>=date);
+const teamPeople = team => T.users.filter(u=>u.role!=='pending'&&u.team===team).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+const curTeam = () => isAdmin() ? (SH.team||T.me.team||teams()[0]||'') : T.me.team;
+
+function vTeam(){
+  SH.week=SH.week||wk(new Date()); SH.day=SH.day||todayK(); SH.calM=SH.calM||todayK().slice(0,7);
+  const team=curTeam(),tabs=[['today','วันนี้ใครหยุด'],['shift','ตารางกะ'],['cal','ปฏิทินลา'],['swap','ขอแลกกะ']];
+  const swapsWaiting=T.swaps.filter(s=>(s.status==='wait'&&s.to===T.me.uid)||(s.status==='agreed'&&isLead()&&s.from!==T.me.uid)).length;
+  const top=`<header class="hero sm"><div class="toprow"><button class="ib" data-act="back" aria-label="กลับ">${ic('l')}</button><h1>ทีม${team?' '+esc(team):''}</h1>${isLead()?`<button class="btn white sm" data-act="xlsx">${ic('dl')} Excel</button>`:''}</div>
+  ${isAdmin()&&teams().length>1?`<div class="chips">${teams().map(t=>`<button class="chip ${team===t?'on':''}" data-act="shTeam" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}
+  <div class="chips">${tabs.map(([v,l])=>`<button class="chip ${SH.tab===v?'on':''}" data-act="shTab" data-v="${v}">${l}${v==='swap'&&swapsWaiting?` (${swapsWaiting})`:''}</button>`).join('')}</div></header>`;
+  if(!team) return top+'<section class="card"><div class="empty">ยังไม่ได้อยู่ในทีม</div></section>';
+  if(SH.tab==='shift') return top+vShift(team);
+  if(SH.tab==='cal') return top+vLeaveCal(team);
+  if(SH.tab==='swap') return top+vSwaps(team);
+  return top+vToday(team);
+}
+function vToday(team){
+  const d=SH.day,ppl=teamPeople(team),off=[],dd=[],nn=[],none=[];
+  ppl.forEach(u=>{ const a=awayOn(u.id,d),s=shiftOf(u,d); if(a) off.push([u,escR(a.type)]); else if(s==='O') off.push([u,'หยุด']); else if(s==='D') dd.push(u); else if(s==='N') nn.push(u); else none.push(u); });
+  const row=(u,tag,cls)=>`<div class="row"><span class="av" style="width:40px;height:40px;font-size:16px;background:var(--soft)">${initial(u.name)}</span><span class="t"><b>${esc(u.name)}${u.id===T.me.uid?' (ฉัน)':''}</b></span>${tag?`<span class="st ${cls}">${tag}</span>`:''}</div>`;
+  const sec=(title,list,f)=>list.length?`<section class="card"><div class="hd"><h2>${title}</h2><b class="num">${list.length}</b></div>${list.map(f).join('')}</section>`:'';
+  return `<div class="cyc" style="margin:12px 14px 0;background:var(--card);border:1px solid var(--line)"><button data-act="shDay" data-n="-1" aria-label="วันก่อน" style="color:var(--ink)">${ic('l')}</button><span style="color:var(--ink)">${d===todayK()?'วันนี้':sd(d)} · ${esc(WK[LANG][parse(d).getDay()])}</span><button data-act="shDay" data-n="1" aria-label="วันถัดไป" style="color:var(--ink)">${ic('r')}</button></div>
+  ${sec('หยุด/ลา',off,([u,t])=>row(u,t,'rejected'))||`<section class="card"><div class="empty">ไม่มีใครหยุดหรือลา</div></section>`}
+  ${sec('กะเช้า',dd,u=>row(u,shLabel('D'),'todo'))}${sec('กะดึก',nn,u=>row(u,shLabel('N'),'doing'))}${sec('ยังไม่ได้ลงกะ',none,u=>row(u,'',''))}`;
+}
+function vShift(team){
+  const w=SH.week,id=shId(team,w); ensureShift(team,w);
+  const doc=SH.docs[id],ppl=teamPeople(team),days=[0,1,2,3,4,5,6].map(i=>addDays(w,i)),td=todayK(),edit=isLead();
+  const head2=`<tr><th></th>${days.map(k=>`<th class="${k===td?'tdy':''}"><small>${esc(WK[LANG][parse(k).getDay()])}</small>${parse(k).getDate()}</th>`).join('')}</tr>`;
+  const rows=ppl.map(u=>`<tr><td class="nm">${esc(u.name)}</td>${days.map((k,i)=>{ const c=(doc&&doc.s&&doc.s[u.id]&&doc.s[u.id][i])||''; const a=awayOn(u.id,k);
+    return `<td><button class="cell ${a?'sl':SHIFT[c]?SHIFT[c].cls:''}" ${edit?`data-act="shSet" data-u="${esc(u.id)}" data-i="${i}"`:u.id===T.me.uid&&c?`data-act="swapNew" data-k="${k}"`:'disabled'} aria-label="${esc(u.name)} ${sd(k)}">${a?'ลา':shLabel(c)}</button></td>`; }).join('')}</tr>`).join('');
+  return `<div class="cyc" style="margin:12px 14px 0;background:var(--card);border:1px solid var(--line)"><button data-act="shWeek" data-n="-1" aria-label="สัปดาห์ก่อน" style="color:var(--ink)">${ic('l')}</button><span style="color:var(--ink)">${sd(days[0])} – ${sd(days[6])}</span><button data-act="shWeek" data-n="1" aria-label="สัปดาห์ถัดไป" style="color:var(--ink)">${ic('r')}</button></div>
+  <section class="card" style="padding:12px 8px"><div class="scroll"><table class="shift">${head2}${ppl.length?rows:''}</table></div>
+  ${ppl.length?'':'<div class="empty">ยังไม่มีสมาชิกในทีม</div>'}
+  <div class="lg" style="padding:0 6px"><span><i class="sd"></i>${shLabel('D')} = กะเช้า</span><span><i class="sn"></i>${shLabel('N')} = กะดึก</span><span><i class="so"></i>${shLabel('O')} = หยุด</span><span><i class="sl"></i>ลา</span></div>
+  <p class="note" style="padding:0 6px">${edit?'แตะช่องเพื่อเปลี่ยนกะ: ว่าง → เช้า → ดึก → หยุด':'แตะช่องกะของตัวเองเพื่อขอแลกกะกับเพื่อน'}</p>
+  ${edit?`<div class="acts" style="padding:0 6px"><button class="btn ghost" data-act="shCopy">คัดลอกจากสัปดาห์ก่อน</button></div>`:''}</section>`;
+}
+function vLeaveCal(team){
+  const [y,m]=SH.calM.split('-').map(Number),first=new Date(y,m-1,1),last=new Date(y,m,0),td=todayK();
+  const A=T.away.filter(a=>a.team===team); let cells=WK[LANG].map(d=>`<div class="h">${d}</div>`).join('');
+  for(let i=0;i<first.getDay();i++) cells+='<div></div>';
+  for(let d=1;d<=last.getDate();d++){ const k=ymd(new Date(y,m-1,d)),n=A.filter(a=>a.from<=k&&a.to>=k).length;
+    cells+=`<button class="day ${n?'unpaid':''} ${k===td?'today':''}" data-act="shPick" data-k="${k}">${d}${n?`<small>${n} คน</small>`:''}</button>`; }
+  const mon=LANG==='zh'?`${yr(y)}年${m}月`:MON[LANG][m-1]+' '+yr(y);
+  const inMonth=A.filter(a=>a.from<=ymd(last)&&a.to>=ymd(first)).sort((a,b)=>a.from.localeCompare(b.from));
+  return `<div class="cyc" style="margin:12px 14px 0;background:var(--card);border:1px solid var(--line)"><button data-act="shMon" data-n="-1" aria-label="เดือนก่อน" style="color:var(--ink)">${ic('l')}</button><span style="color:var(--ink)">${esc(mon)}</span><button data-act="shMon" data-n="1" aria-label="เดือนถัดไป" style="color:var(--ink)">${ic('r')}</button></div>
+  <section class="card"><div class="cal">${cells}</div><p class="note">แตะวันที่เพื่อดูว่าใครหยุด · แสดงเฉพาะใบลาที่อนุมัติแล้ว</p></section>
+  <section class="card"><h2>ลาในเดือนนี้</h2>${inMonth.length?inMonth.map(a=>`<div class="row"><span class="bub">${ic('plane')}</span><span class="t"><b>${esc(nm(a.uid,a.name))}</b><small>${escR(a.type)} · ${sd(a.from)}${a.to!==a.from?' – '+sd(a.to):''}</small></span></div>`).join(''):'<div class="empty">ไม่มีใครลาในเดือนนี้</div>'}</section>`;
+}
+const SWST = {wait:'รอเพื่อนตอบ',agreed:'รอหัวหน้าอนุมัติ',declined:'เพื่อนปฏิเสธ',approved:'อนุมัติแล้ว',rejected:'ไม่อนุมัติ'};
+const SWCLS = {wait:'pending',agreed:'doing',declined:'rejected',approved:'approved',rejected:'rejected'};
+function vSwaps(team){
+  const L=T.swaps.filter(s=>s.team===team&&(isLead()||s.from===T.me.uid||s.to===T.me.uid)).sort(byNew);
+  const card=s=>{ const dates=[s.d1,s.d2].filter((v,i,a)=>v&&a.indexOf(v)===i);
+    const btns=s.status==='wait'&&s.to===T.me.uid?`<span class="acts" style="margin-top:8px"><button class="btn green sm" data-act="swAns" data-id="${esc(s.id)}" data-st="agreed">ยอมแลก</button><button class="btn ghost sm" data-act="swAns" data-id="${esc(s.id)}" data-st="declined">ไม่แลก</button></span>`
+      :s.status==='agreed'&&isLead()&&(isAdmin()||s.from!==T.me.uid)?`<span class="acts" style="margin-top:8px"><button class="btn green sm" data-act="swOk" data-id="${esc(s.id)}">อนุมัติ</button><button class="btn ghost sm" data-act="swNo" data-id="${esc(s.id)}">ไม่อนุมัติ</button></span>`
+      :(s.from===T.me.uid&&(s.status==='wait'||s.status==='declined'))?`<span class="acts" style="margin-top:8px"><button class="btn ghost sm" data-act="arm" data-go="swDel" data-id="${esc(s.id)}">ลบคำขอ</button></span>`:'';
+    return `<div class="row"><span class="bub">${ic('swap')}</span><span class="t"><b>${esc(nm(s.from,s.fromName))} ⇄ ${esc(nm(s.to,s.toName))}</b><small>สลับกะวันที่ ${dates.map(sd).join(', ')}${s.note?' · '+esc(s.note):''}</small>${btns}</span><span class="st ${SWCLS[s.status]||'pending'}">${SWST[s.status]||''}</span></div>`; };
+  return `<section class="card"><button class="btn full" data-act="swapNew">${ic('swap')} ขอแลกกะ</button><p class="note">ขั้นตอน: ส่งคำขอ → เพื่อนกดยอมแลก → หัวหน้าอนุมัติ → ตารางกะเปลี่ยนให้อัตโนมัติ</p></section>
+  <section class="card">${L.length?L.map(card).join(''):'<div class="empty">ยังไม่มีคำขอแลกกะ</div>'}</section>`;
+}
+function swapNew(k){
+  const mates=teamPeople(T.me.team).filter(u=>u.id!==T.me.uid);
+  if(!mates.length){ toast('ยังไม่มีเพื่อนในทีม'); return; }
+  k=k||todayK();
+  sheet('ขอแลกกะ',`<form id="f"><div class="two"><div><label class="f" for="w1">วันของฉัน</label><input id="w1" name="d1" type="date" required value="${k}"></div><div><label class="f" for="w3">แลกกับ</label><select id="w3" name="to">${mates.map(u=>`<option value="${esc(u.id)}">${esc(u.name)}</option>`).join('')}</select></div></div>
+  <label class="f" for="w2">วันของเพื่อน (ถ้าแลกคนละวัน)</label><input id="w2" name="d2" type="date" value="">
+  <p class="note" id="wp"></p>
+  <label class="f" for="w4">หมายเหตุ</label><input id="w4" name="note" maxlength="120" placeholder="เช่น ติดธุระตอนเช้า">
+  <div class="acts"><button class="btn" type="submit">ส่งคำขอ</button></div></form>`,el=>{
+    const f=el.querySelector('#f');
+    const prev=()=>{ const v=Object.fromEntries(new FormData(f)),me=T.users.find(u=>u.id===T.me.uid),o=T.users.find(u=>u.id===v.to); if(!o) return;
+      const ds=[v.d1,v.d2].filter((x,i,a)=>x&&a.indexOf(x)===i);
+      el.querySelector('#wp').textContent=ds.map(d=>`${sd(d)}: ${tr(SHIFT[shiftOf(me,d)]?.full||'ยังไม่ได้ลงกะ')} ⇄ ${tr(SHIFT[shiftOf(o,d)]?.full||'ยังไม่ได้ลงกะ')}`).join(' · '); };
+    f.oninput=prev; prev();
+    f.onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f)),o=T.users.find(u=>u.id===v.to); if(!o) return;
+      run(api.add('swaps',{team:T.me.team,from:T.me.uid,fromName:T.me.name,to:o.id,toName:o.name,d1:v.d1,d2:v.d2&&v.d2!==v.d1?v.d2:'',note:v.note.trim(),status:'wait',createdAt:Date.now()})).then(ok=>{ if(ok){ closeSheet(); toast('ส่งคำขอแลกกะแล้ว','ok'); } }); };
+  });
+}
+async function applySwap(s){
+  const dates=[s.d1,s.d2].filter((v,i,a)=>v&&a.indexOf(v)===i);
+  for(const d of dates){ const w=wk(parse(d)),id=shId(s.team,w),i=(parse(d).getDay()+6)%7;
+    const cur=(await api.get('shifts',id))||{team:s.team,week:w,s:{}}; const S=JSON.parse(JSON.stringify(cur.s||{}));
+    const a=(S[s.from]||Array(7).fill(''))[i]||'',b=(S[s.to]||Array(7).fill(''))[i]||'';
+    S[s.from]=S[s.from]||Array(7).fill(''); S[s.to]=S[s.to]||Array(7).fill(''); S[s.from][i]=b; S[s.to][i]=a;
+    await api.set('shifts',id,{team:s.team,week:w,s:S}); SH.docs[id]={id,team:s.team,week:w,s:S}; }
+}
+function shCycle(uid,i){
+  const team=curTeam(),w=SH.week,id=shId(team,w),doc=SH.docs[id]||{team,week:w,s:{}};
+  const S=JSON.parse(JSON.stringify(doc.s||{})); const row=S[uid]||Array(7).fill('');
+  row[i]={'':'D',D:'N',N:'O',O:''}[row[i]||'']; S[uid]=row; SH.docs[id]={...doc,id,team,week:w,s:S}; render();
+  clearTimeout(SH.save[id]); SH.save[id]=setTimeout(()=>{ const d=SH.docs[id]; run(api.set('shifts',id,{team,week:w,s:d.s})).then(()=>{ delete SH.save[id]; }); },700);
+}
+async function shCopy(){
+  const team=curTeam(),w=SH.week,prev=addDays(w,-7),src=await api.get('shifts',shId(team,prev));
+  if(!src||!src.s){ toast('สัปดาห์ก่อนยังไม่มีตารางกะ'); return; }
+  const id=shId(team,w); SH.docs[id]={id,team,week:w,s:src.s}; render();
+  run(api.set('shifts',id,{team,week:w,s:src.s})).then(ok=>ok&&toast('คัดลอกตารางกะแล้ว','ok'));
+}
+
+/* Excel export (leaders/admins) */
+function xlsxSheet(){
+  sheet('ส่งออก Excel',`<form id="f"><label class="f" for="xm">เดือน</label><input id="xm" name="m" type="month" required value="${todayK().slice(0,7)}">
+  <p class="note">สรุป OT และวันลาที่อนุมัติแล้ว${isAdmin()?' ของทุกทีม':' ของทีม '+esc(T.me.team)} แยกรายคน พร้อมรายการละเอียด</p>
+  <div class="acts"><button class="btn" type="submit">${ic('dl')} ดาวน์โหลด .xlsx</button></div></form>`,el=>{
+    el.querySelector('#f').onsubmit=async e=>{ e.preventDefault(); const m=new FormData(e.target).get('m'); const b=e.target.querySelector('[type=submit]'); b.disabled=true;
+      try{ await buildXlsx(m); closeSheet(); toast('สร้างไฟล์ Excel แล้ว','ok'); }catch(err){ toast('สร้างไฟล์ไม่ได้: '+(err.message||err),'err'); } b.disabled=false; };
+  });
+}
+async function buildXlsx(m){
+  if(!window.XLSX) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+  const [y,mo]=m.split('-').map(Number),a=ymd(new Date(y,mo-1,1)),b=ymd(new Date(y,mo,0));
+  const ots=T.ots.filter(o=>o.status==='approved'&&o.date>=a&&o.date<=b);
+  const lvs=T.leaves.filter(l=>l.status==='approved'&&l.from<=b&&l.to>=a);
+  const ppl={}; const P=(uid,name,team)=>ppl[uid]=ppl[uid]||{name:nm(uid,name),team,wd:0,hol:0,holot:0,lt:{}};
+  ots.forEach(o=>{ P(o.uid,o.name,o.team)[o.rate]+=num(o.hours); });
+  lvs.forEach(l=>{ const s=l.from>a?l.from:a,e=l.to<b?l.to:b,n=Math.round((parse(e)-parse(s))/864e5)+1; const p=P(l.uid,l.name,l.team); p.lt[l.type]=(p.lt[l.type]||0)+n; });
+  const H=['ชื่อ','ทีม','OT วันปกติ ×1.5 (ชม.)','ทำงานวันหยุด (ชม.)','OT วันหยุด ×3 (ชม.)','รวม OT (ชม.)',...LTYPE.map(t=>t+' (วัน)'),'รวมวันลา'];
+  const rows=Object.values(ppl).sort((x,y)=>String(x.team).localeCompare(String(y.team))||String(x.name).localeCompare(String(y.name)))
+    .map(p=>{ const lt=LTYPE.map(t=>p.lt[t]||0); return [p.name,p.team,p.wd,p.hol,p.holot,p.wd+p.hol+p.holot,...lt,lt.reduce((s,v)=>s+v,0)]; });
+  const wb=XLSX.utils.book_new();
+  const s1=XLSX.utils.aoa_to_sheet([[`สรุป OT และวันลา ${m}`],[],H,...rows]); s1['!cols']=H.map((h,i)=>({wch:i<2?18:14}));
+  XLSX.utils.book_append_sheet(wb,s1,'สรุปรายคน');
+  const s2=XLSX.utils.aoa_to_sheet([['วันที่','ชื่อ','ทีม','ประเภท','ชั่วโมง','งานที่ทำ','ผู้อนุมัติ'],...ots.sort((x,y)=>x.date.localeCompare(y.date)).map(o=>[o.date,nm(o.uid,o.name),o.team,OTR[o.rate]||o.rate,num(o.hours),o.job||'',nm(o.approver,o.approverName)])]);
+  s2['!cols']=[{wch:12},{wch:18},{wch:14},{wch:18},{wch:8},{wch:30},{wch:18}]; XLSX.utils.book_append_sheet(wb,s2,'รายการ OT');
+  const s3=XLSX.utils.aoa_to_sheet([['ตั้งแต่','ถึง','ชื่อ','ทีม','ประเภท','วัน','เหตุผล','ผู้อนุมัติ'],...lvs.sort((x,y)=>x.from.localeCompare(y.from)).map(l=>[l.from,l.to,nm(l.uid,l.name),l.team,l.type,num(l.days),l.reason||'',nm(l.approver,l.approverName)])]);
+  s3['!cols']=[{wch:12},{wch:12},{wch:18},{wch:14},{wch:12},{wch:6},{wch:30},{wch:18}]; XLSX.utils.book_append_sheet(wb,s3,'รายการลา');
+  XLSX.writeFile(wb,`TeamXD-OT-ลา-${m}.xlsx`);
+}
+
+/* ================= word game leaderboard ================= */
+const weekKey = () => wk(new Date());
+let scoreT=null;
+function myWeekScore(){ const s=T.scores.find(x=>x.uid===T.me.uid&&x.week===weekKey()); return s?{score:num(s.score),words:num(s.words)}:{score:0,words:0}; }
+function pushScore(add){
+  if(!T.me) return; const w=weekKey(),cur=G.wk&&G.wk.week===w?G.wk:{week:w,...myWeekScore()};
+  cur.score+=add; cur.words+=1; G.wk=cur;
+  clearTimeout(scoreT); scoreT=setTimeout(()=>{ api.set('scores',T.me.uid+'_'+w,{uid:T.me.uid,name:T.me.name,team:T.me.team||'',week:w,score:Math.round(G.wk.score),words:G.wk.words,at:Date.now()}).catch(e=>console.warn('score',e)); },1200);
+}
+function board(){
+  const w=weekKey(),mine=G.wk&&G.wk.week===w?G.wk:null;
+  let L=T.scores.filter(s=>s.week===w).map(s=>s.uid===T.me.uid&&mine?{...s,score:mine.score,words:mine.words}:s);
+  if(mine&&!L.find(s=>s.uid===T.me.uid)) L.push({uid:T.me.uid,name:T.me.name,team:T.me.team,score:mine.score,words:mine.words});
+  L.sort((a,b)=>num(b.score)-num(a.score)); const me=L.findIndex(s=>s.uid===T.me.uid);
+  const medal=i=>i<3?`<span class="rk r${i+1}">${i+1}</span>`:`<span class="rk">${i+1}</span>`;
+  return `<section class="card"><div class="hd"><h2>อันดับสัปดาห์นี้</h2><small class="note" style="margin:0">${me>=0?'คุณอยู่อันดับ '+(me+1):''}</small></div>
+  ${L.length?L.slice(0,10).map((s,i)=>`<div class="row lb ${s.uid===T.me.uid?'me':''}">${medal(i)}<span class="t"><b>${esc(nm(s.uid,s.name))}</b><small>${esc(s.team||'')} · ${num(s.words)} คำ</small></span><b class="num">${num(s.score)}</b></div>`).join(''):'<div class="empty">ยังไม่มีใครเล่นสัปดาห์นี้ ทายถูกข้อแรกขึ้นอันดับ 1 เลย</div>'}
+  <p class="note">รีเซ็ตทุกวันจันทร์ · คะแนนรวมทุกทีม</p></section>`;
+}
+
+/* ================= chat photos and reactions ================= */
+const EMO=['👍','❤️','😂','😮','😢','🙏'];
+async function sendPhoto(file){
+  if(!room||!file) return;
+  try{ toastProg(0,1,'กำลังอัปโหลดรูป'); const data=await compress(file);
+    await api.add('chat',{team:room,uid:T.me.uid,name:T.me.name,text:'',img:data,r:{},createdAt:Date.now()});
+    toastProg(1,1,'กำลังอัปโหลดรูป'); setTimeout(()=>$('#toast').classList.remove('on'),800); scrollTo(0,document.body.scrollHeight);
+  }catch(e){ toast('ไม่สำเร็จ: '+(e.code||e.message),'err'); }
+}
+function reacts(m){
+  const r=m.r||{},g={}; Object.entries(r).forEach(([u,e])=>{ if(EMO.includes(e)) (g[e]=g[e]||[]).push(u); });
+  const k=Object.keys(g); if(!k.length) return '';
+  return `<div class="rx">${k.map(e=>`<button class="${g[e].includes(T.me.uid)?'on':''}" data-act="react" data-id="${esc(m.id)}" data-e="${e}" aria-label="${e} ${g[e].length}">${e}<b>${g[e].length}</b></button>`).join('')}</div>`;
+}
+function msgSheet(id){
+  const m=flat(T.chat).find(x=>x.id===id); if(!m) return; const mine=(m.r||{})[T.me.uid];
+  sheet('ตอบกลับด้วยอีโมจิ',`<div class="emo">${EMO.map(e=>`<button class="${mine===e?'on':''}" data-act="react" data-id="${esc(id)}" data-e="${e}" aria-label="${e}">${e}</button>`).join('')}</div>
+  ${m.uid===T.me.uid||isAdmin()?`<div class="acts"><button class="btn ghost" data-act="arm" data-go="msgDel" data-id="${esc(id)}">ลบข้อความ (กดค้าง)</button></div>`:''}`);
+}
+function react(id,e){
+  const m=flat(T.chat).find(x=>x.id===id); if(!m) return; const r={...(m.r||{})};
+  if(r[T.me.uid]===e) delete r[T.me.uid]; else r[T.me.uid]=e;
+  m.r=r; closeSheet(); render(); run(api.upd('chat',id,{r}));
+}
+
+/* ================= daily word ================= */
+function dailyWord(){
+  const n=Math.floor((Date.now()+7*36e5)/864e5),L=LEI.words; let h=n*2654435761%4294967296; return L[h%L.length];
+}
+function dwCard(){
+  const w=dailyWord(),last=ls.get('dw-last'),st=num(ls.get('dw-streak')),done=last===todayK();
+  return `<section class="card dw"><div class="hd"><h2>คำศัพท์ประจำวัน</h2><span class="st done">${done?st:(last===addDays(todayK(),-1)?st:0)} วันติด</span></div>
+  <div class="dwW num">${esc(w.w)}</div><div class="cl-sub" style="text-align:left">${esc(w.th)} · ${esc(catName(w.c))}</div>
+  <div class="acts"><button class="btn ghost" data-act="say" data-t="${esc(w.w)}">ฟังเสียง</button><button class="btn ${done?'ghost':'green'}" data-act="dwDone" ${done?'disabled':''}>${done?'จำแล้ววันนี้':'จำได้แล้ว'}</button></div></section>`;
+}
+
+/* ================= PIN lock for pay ================= */
+const PIN={ok:false,hiddenAt:0,fails:0,until:0};
+async function hashPin(p){ const d=new TextEncoder().encode('teamxd:'+(T.me?T.me.uid:'local')+':'+p); const h=await crypto.subtle.digest('SHA-256',d); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+function gate(fn){ if(PIN.ok) return fn(); pinPad(M.pin?'enter':'new',fn); }
+function pinPad(mode,next){
+  let box=$('#pinbox'); if(!box){ box=document.createElement('div'); box.id='pinbox'; box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); document.body.appendChild(box); }
+  let val='',first='';
+  const title={enter:'ใส่ PIN เพื่อดูเงินเดือน',new:'ตั้ง PIN 6 หลัก',confirm:'ยืนยัน PIN อีกครั้ง'};
+  const sub={enter:'ข้อมูลเงินเดือนของคุณถูกล็อกไว้',new:'ใช้ปลดล็อกส่วนเงิน & OT ทุกครั้ง',confirm:'กด PIN เดิมอีกครั้ง'};
+  const draw=msg=>{ const locked=Date.now()<PIN.until;
+    box.innerHTML=`<div class="pinIn"><button class="pinX" data-pk="x" aria-label="ปิด">${ic('x')}</button><span class="pinLock">${ic('wallet')}</span>
+    <h2>${title[mode]}</h2><p>${locked?'ใส่ผิดหลายครั้ง รอสักครู่แล้วลองใหม่':msg||sub[mode]}</p>
+    <div class="pinDots" aria-label="${val.length}/6">${[0,1,2,3,4,5].map(i=>`<i class="${i<val.length?'on':''}"></i>`).join('')}</div>
+    <div class="pinKeys">${['1','2','3','4','5','6','7','8','9',mode==='enter'?'f':'','0','b'].map(k=>k?`<button data-pk="${k}" ${locked&&k!=='f'?'disabled':''} aria-label="${k==='b'?'ลบ':k==='f'?'ลืม PIN':k}">${k==='b'?'⌫':k==='f'?'<small>ลืม PIN</small>':k}</button>`:'<span></span>').join('')}</div></div>`;
+    box.classList.add('on'); };
+  const done=()=>{ box.classList.remove('on'); setTimeout(()=>box.remove(),200); };
+  const fill=async()=>{
+    if(mode==='new'){ first=val; val=''; mode='confirm'; draw(); return; }
+    if(mode==='confirm'){ if(val!==first){ val=''; first=''; mode='new'; draw('PIN ไม่ตรงกัน ตั้งใหม่อีกครั้ง'); shake(box.querySelector('.pinDots')); return; }
+      M.pin=await hashPin(val); mSave(); PIN.ok=true; done(); toast('ตั้ง PIN แล้ว','ok'); next&&next(); return; }
+    if(await hashPin(val)===M.pin){ PIN.ok=true; PIN.fails=0; done(); next&&next(); return; }
+    PIN.fails++; val=''; if(PIN.fails>=5){ PIN.until=Date.now()+30000; PIN.fails=0; setTimeout(()=>{ if(box.isConnected) draw(); },30000); }
+    draw('PIN ไม่ถูกต้อง'); shake(box.querySelector('.pinDots')); try{ navigator.vibrate&&navigator.vibrate(200); }catch(e){}
+  };
+  box.onclick=e=>{ const b=e.target.closest('[data-pk]'); if(!b||b.disabled) return; const k=b.dataset.pk;
+    if(k==='x'){ done(); return; }
+    if(k==='f'){ done(); forgotPin(); return; }
+    if(k==='b'){ val=val.slice(0,-1); draw(); return; }
+    if(val.length<6){ val+=k; draw(); try{ navigator.vibrate&&navigator.vibrate(8); }catch(e){} if(val.length===6) setTimeout(fill,120); } };
+  box.onkeydown=e=>{ if(/^\d$/.test(e.key)) box.querySelector(`[data-pk="${e.key}"]`)?.click(); else if(e.key==='Backspace') box.querySelector('[data-pk=b]')?.click(); else if(e.key==='Escape') done(); };
+  draw(); box.tabIndex=-1; box.focus();
+}
+function forgotPin(){
+  sheet('ลืม PIN',`<p style="margin-top:0">${DEMO?'โหมดทดลอง: ล้าง PIN แล้วตั้งใหม่ได้เลย':'เพื่อความปลอดภัย ต้องออกจากระบบแล้วเข้าสู่ระบบใหม่ด้วยบัญชีเดิม จากนั้นตั้ง PIN ใหม่ได้ ข้อมูลเงินเดือนไม่หาย'}</p>
+  <div class="acts"><button class="btn" data-act="pinReset">${DEMO?'ล้าง PIN':'ออกจากระบบและตั้ง PIN ใหม่'}</button></div>`);
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){ PIN.hiddenAt=Date.now(); return; }
+  if(PIN.ok&&PIN.hiddenAt&&Date.now()-PIN.hiddenAt>180000){ PIN.ok=false; if(view==='money'){ view='home'; closeSheet(); render(); } }
+});
 
 /* members */
 function vMembers(){
@@ -1535,9 +1917,9 @@ function backupSheet(){
 /* more */
 function vMore(){
   const me=T.me,pa=pendingAppr().length;
-  const items=[['go','leave','plane','ลางาน',0],['go','ot','clock','ขออนุมัติ OT',0],['go','posts','mega','ประกาศ',0]];
+  const items=[['go','team','cal','ตารางกะ/ทีม',0],['go','leave','plane','ลางาน',0],['go','ot','clock','ขออนุมัติ OT',0],['go','posts','mega','ประกาศ',0]];
   if(isLead()) items.push(['go','approve','check','รออนุมัติ',pa],['go','members','users',isAdmin()?'จัดการสมาชิก':'สมาชิกทีม',isAdmin()?T.users.filter(u=>u.role==='pending').length:0]);
-  items.push(['theme','','moon','โหมดกลางคืน',0],['lang','','globe','ภาษา',0],['mset','','gear','ตั้งค่าเงินเดือน & OT',0],['backup','','dl','สำรอง/กู้คืนข้อมูลเงิน',0],['install','','dl','ติดตั้งแอปลงมือถือ',0],['profile','','users','แก้ชื่อที่แสดง',0]);
+  items.push(['theme','','moon','โหมดกลางคืน',0],['lang','','globe','ภาษา',0],['mset','','gear','ตั้งค่าเงินเดือน & OT',0],['pinChange','','wallet',M.pin?'เปลี่ยน PIN เงินเดือน':'ตั้ง PIN เงินเดือน',0],['backup','','dl','สำรอง/กู้คืนข้อมูลเงิน',0],['install','','dl','ติดตั้งแอปลงมือถือ',0],['profile','','users','แก้ชื่อที่แสดง',0]);
   return `<header class="hero sm"><div class="toprow"><span class="av">${initial(me.name)}</span><div class="who"><b>${esc(me.name)}</b><small>${esc(me.email)}</small><span class="tag"><i></i>${ROLE[me.role]}${me.team?' · '+esc(me.team):''}</span></div></div></header>
   ${demoBanner()}<section class="card">${items.map(([a,v,i,l,b])=>`<button class="row" data-act="${a}" data-v="${v}"><span class="bub">${ic(i)}</span><span class="t"><b>${l}</b></span>${b?`<span class="st rejected">${b}</span>`:''}${a==='theme'?`<span class="sw ${applyTheme()?'on':''}" role="switch" aria-checked="${applyTheme()}"></span>`:ic('r')}</button>`).join('')}</section>
   <section class="card"><button class="row" data-act="logout"><span class="bub out">${ic('out2')}</span><span class="t"><b>${DEMO?'สลับผู้ใช้ (โหมดทดลอง)':'ออกจากระบบ'}</b></span></button></section>`;
@@ -1576,11 +1958,13 @@ const ARMED={
   taskDel:d=>{ const imgs=curImgs.slice(); run(Promise.all(imgs.map(i=>api.del('taskImages',i.id))).then(()=>api.del('tasks',d.id))).then(ok=>{ if(ok){ closeSheet(); toast('ลบงานแล้ว'); } }); },
   reqDel:d=>run(api.del(d.col,d.id)).then(ok=>ok&&toast('ยกเลิกคำขอแล้ว')),
   postDel:d=>run(api.del('posts',d.id)),
+  swDel:d=>run(api.del('swaps',d.id)).then(ok=>ok&&toast('ลบแล้ว')),
+  msgDel:d=>run(api.del('chat',d.id)).then(ok=>{ if(ok){ closeSheet(); toast('ลบแล้ว'); } }),
   txDel:d=>{ M.tx=M.tx.filter(x=>x.id!==d.id); mSave(); closeSheet(); toast('ลบแล้ว'); },
   mClear:()=>{ M.work={}; M.tx=[]; delete M.sample; mSave(); toast('ล้างข้อมูลตัวอย่างแล้ว'); }
 };
 const ACT={
-  go:d=>{ view=d.v; if(view==='money'&&d.sub) msub=d.sub; closeSheet(); try{ history.pushState({v:view},''); }catch(e){} render(); scrollTo(0,0); },
+  go:d=>{ if(d.v==='money'&&!PIN.ok) return gate(()=>ACT.go(d)); view=d.v; if(view==='money'&&d.sub) msub=d.sub; closeSheet(); try{ history.pushState({v:view},''); }catch(e){} render(); scrollTo(0,0); },
   back:()=>{ ACT.go({v:'home'}); },
   close:closeSheet,
   theme:()=>{ const dark=applyTheme(); THEME=dark?'light':'dark'; ls.set('theme',THEME); applyTheme(); render(); },
@@ -1600,12 +1984,12 @@ const ACT={
   eye:()=>{ hide=!hide; ls.set('hide',hide?'1':'0'); render(); },
   cyc:d=>{ cyc=shift(cyc,+d.n); render(); },
   msub:d=>{ msub=d.v; render(); },
-  day:d=>daySheet(d.k),
-  adj:adjSheet,
+  day:d=>gate(()=>daySheet(d.k)),
+  adj:()=>gate(adjSheet),
   adjDel:()=>{ const k=ymd(range(cyc).start); if(M.adj) delete M.adj[k]; mSave(); closeSheet(); toast('ล้างแล้ว'); },
   dayDel:d=>{ delete M.work[d.k]; mSave(); closeSheet(); toast('ล้างแล้ว'); },
-  tx:d=>txSheet(d.type,d.id),
-  mset:mSettings, backup:backupSheet, install:installSheet, profile:profileSheet,
+  tx:d=>gate(()=>txSheet(d.type,d.id)),
+  mset:()=>gate(mSettings), backup:()=>gate(backupSheet), install:installSheet, profile:profileSheet,
   doInstall:()=>{ if(deferred){ deferred.prompt(); deferred=null; closeSheet(); rr(); } else location.href='install.html'; },
   copyBk:()=>{ const t=$('#bk'); (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('คัดลอกแล้ว','ok'),()=>{ t.select(); toast('กดค้างเพื่อคัดลอก'); }); },
   dlBk:()=>{ try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(M)],{type:'application/json'})); a.download='teamhub-money-'+todayK()+'.json'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ toast('ดาวน์โหลดไม่ได้ ใช้ปุ่มคัดลอกแทน'); } },
@@ -1616,7 +2000,9 @@ const ACT={
   taskSet:d=>taskUpdate(d.id,d.st),
   pic:d=>viewPic(d.src),
   leaveNew, otNew, postNew,
-  appr:d=>run(api.upd(d.col,d.id,{status:d.st,approver:T.me.uid,approverName:T.me.name,decidedAt:Date.now()})).then(ok=>ok&&toast(ST[d.st])),
+  appr:d=>{ const x=d.col==='leaves'?T.leaves.find(l=>l.id===d.id):null;
+    run(api.upd(d.col,d.id,{status:d.st,approver:T.me.uid,approverName:T.me.name,decidedAt:Date.now()})
+      .then(()=>x&&d.st==='approved'?api.add('away',{uid:x.uid,name:x.name,team:x.team,from:x.from,to:x.to,type:x.type,leaveId:x.id,by:T.me.uid,createdAt:Date.now()}):null)).then(ok=>ok&&toast(ST[d.st])); },
   otImp:d=>{ const x=T.ots.find(o=>o.id===d.id); if(!x||M.imp.includes(x.id)) return;
     const w=M.work[x.date]||{type:'work',ot15:0,ot3:0,holH:0,extra:0,note:''}; const h=num(x.hours);
     if(x.rate==='wd') w.ot15=num(w.ot15)+h; else if(x.rate==='holot'){ w.type='hol'; w.ot3=num(w.ot3)+h; } else { w.type='hol'; w.holH=num(w.holH)+h; }
@@ -1624,7 +2010,26 @@ const ACT={
   room:d=>{ room=d.v; render(); scrollTo(0,document.body.scrollHeight); },
   member:d=>memberSheet(d.id),
   arm:()=>{ if(Date.now()-armHeld<800) return; toast('กดค้างไว้เพื่อยืนยัน'); },
-  logout:()=>{ run(api.logout()); view='home'; moneyLoaded=false; },
+  shTab:d=>{ SH.tab=d.v; render(); },
+  shTeam:d=>{ SH.team=d.v; render(); },
+  shDay:d=>{ SH.day=addDays(SH.day,+d.n); render(); },
+  shWeek:d=>{ SH.week=addDays(SH.week,7*d.n); render(); },
+  shMon:d=>{ const [y,m]=SH.calM.split('-').map(Number); SH.calM=ymd(new Date(y,m-1+(+d.n),1)).slice(0,7); render(); },
+  shPick:d=>{ SH.day=d.k; SH.tab='today'; render(); scrollTo(0,0); },
+  shSet:d=>shCycle(d.u,+d.i),
+  shCopy:()=>shCopy(),
+  swapNew:d=>swapNew(d.k),
+  swAns:d=>run(api.upd('swaps',d.id,{status:d.st,respondedAt:Date.now()})).then(ok=>ok&&toast(d.st==='agreed'?'ตอบรับแล้ว รอหัวหน้าอนุมัติ':'ปฏิเสธแล้ว',d.st==='agreed'?'ok':'info')),
+  swOk:async d=>{ const sw=T.swaps.find(x=>x.id===d.id); if(!sw) return; const ok=await run(applySwap(sw).then(()=>api.upd('swaps',sw.id,{status:'approved',approver:T.me.uid,approverName:T.me.name,decidedAt:Date.now()}))); if(ok){ toast('อนุมัติแล้ว ตารางกะเปลี่ยนแล้ว','ok'); render(); } },
+  swNo:d=>run(api.upd('swaps',d.id,{status:'rejected',approver:T.me.uid,approverName:T.me.name,decidedAt:Date.now()})).then(ok=>ok&&toast('ไม่อนุมัติ')),
+  xlsx:()=>xlsxSheet(),
+  react:d=>react(d.id,d.e),
+  msg:d=>msgSheet(d.id),
+  mpic:d=>{ const m=flat(T.chat).find(x=>x.id===d.id); if(m&&safeImg(m.img)){ $('#viewImg').src=m.img; $('#viewer').classList.add('on'); } },
+  dwDone:()=>{ const last=ls.get('dw-last'),st=num(ls.get('dw-streak')); if(last===todayK()) return; ls.set('dw-streak',String(last===addDays(todayK(),-1)?st+1:1)); ls.set('dw-last',todayK()); toast('เก่งมาก! จำคำใหม่ได้แล้ว','ok'); render(); },
+  pinReset:()=>{ closeSheet(); if(DEMO){ delete M.pin; PIN.ok=false; mSave(); toast('ล้าง PIN แล้ว ตั้งใหม่ได้เลย','ok'); return; } ls.set('pin-reset',T.me.uid); ACT.logout(); },
+  pinChange:()=>{ PIN.ok=false; if(M.pin) pinPad('enter',()=>pinPad('new')); else pinPad('new'); },
+  logout:()=>{ PIN.ok=false; run(api.logout()); view='home'; moneyLoaded=false; },
   demoLogin:d=>{ view='home'; Demo.login(d.id); },
   demoReset:()=>{ Demo.reset(); toast('รีเซ็ตแล้ว'); },
   google:()=>run(FB.google()),
@@ -1644,6 +2049,7 @@ const ACT={
 let armHeld=0;
 document.addEventListener('click',e=>{ const el=e.target.closest('[data-act]'); if(!el) return; const f=ACT[el.dataset.act]; if(!f) return; e.preventDefault(); f(el.dataset,el); });
 $('#msgSend').addEventListener('click',sendMsg);
+$('#msgPic').addEventListener('change',e=>{ const f=e.target.files[0]; e.target.value=''; sendPhoto(f); });
 document.addEventListener('keydown',e=>{ if(view==='game'&&!$('#sheet').classList.contains('on')&&/^[a-z]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey) gGuess(e.key.toLowerCase()); });
 $('#msgIn').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); sendMsg(); } });
 addEventListener('popstate',e=>{ if($('#sheet').classList.contains('on')){ closeSheet(); return; } view=(e.state&&e.state.v)||'home'; render(); });

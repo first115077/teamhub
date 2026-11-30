@@ -111,13 +111,69 @@ service cloud.firestore {
       allow delete: if isAdmin() || (active() && resource.data.by == request.auth.uid);
     }
 
-    // Chat: company room + your own team room
+    // Chat: company room + your own team room; optional photo; emoji reactions (each person edits only their own)
+    function chatRoom(t) { return isAdmin() || t == 'all' || myTeam(t); }
     match /chat/{id} {
-      allow read: if active() && (isAdmin() || resource.data.team == 'all' || myTeam(resource.data.team));
-      allow create: if active() && d().uid == request.auth.uid
-                    && str(d().text, 1000) && d().text.size() > 0
-                    && (isAdmin() || d().team == 'all' || myTeam(d().team));
+      allow read: if active() && chatRoom(resource.data.team);
+      allow create: if active() && d().uid == request.auth.uid && chatRoom(d().team)
+                    && str(d().text, 1000)
+                    && (d().text.size() > 0 || 'img' in d())
+                    && (!('img' in d()) || (d().img is string && d().img.size() < 900000
+                        && d().img.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')))
+                    && (!('r' in d()) || d().r.size() == 0);
+      allow update: if active() && chatRoom(resource.data.team) && onlyChanges(['r'])
+                    && d().r is map
+                    && d().r.diff(resource.data.get('r', {})).affectedKeys().hasOnly([request.auth.uid])
+                    && (!(request.auth.uid in d().r) || str(d().r[request.auth.uid], 8));
       allow delete: if isAdmin() || (active() && resource.data.uid == request.auth.uid);
+    }
+
+    // Approved leave shown on the team calendar (no reason field, so teammates never see it)
+    match /away/{id} {
+      allow read: if active() && (isAdmin() || myTeam(resource.data.team));
+      allow create: if isLead() && (isAdmin() || myTeam(d().team))
+                    && d().by == request.auth.uid
+                    && str(d().name, 40) && str(d().type, 30)
+                    && d().from is string && d().to is string;
+      allow delete: if isAdmin() || (isLead() && myTeam(resource.data.team));
+    }
+
+    // Weekly shift schedule: one document per team per week, edited by that team's leader
+    match /shifts/{id} {
+      allow read: if active() && (isAdmin() || myTeam(resource.data.team));
+      allow create, update: if isLead() && (isAdmin() || myTeam(d().team))
+                    && (resource == null || isAdmin() || myTeam(resource.data.team))
+                    && str(d().team, 40) && d().week is string && d().s is map
+                    && d().keys().hasOnly(['team', 'week', 's']);
+      allow delete: if isAdmin();
+    }
+
+    // Shift swap requests: teammate accepts, then a leader approves
+    match /swaps/{id} {
+      allow read: if active() && (isAdmin() || myTeam(resource.data.team));
+      allow create: if active() && d().from == request.auth.uid && myTeam(d().team)
+                    && d().status == 'wait' && d().to != request.auth.uid
+                    && exists(userDoc(d().to)) && get(userDoc(d().to)).data.team == d().team
+                    && d().d1 is string && d().d2 is string && str(d().note, 120)
+                    && str(d().fromName, 40) && str(d().toName, 40);
+      allow update: if (active() && resource.data.to == request.auth.uid && resource.data.status == 'wait'
+                        && onlyChanges(['status', 'respondedAt']) && d().status in ['agreed', 'declined'])
+                    || ((isAdmin() || (isLead() && myTeam(resource.data.team) && resource.data.from != request.auth.uid))
+                        && resource.data.status == 'agreed'
+                        && onlyChanges(['status', 'approver', 'approverName', 'decidedAt'])
+                        && d().status in ['approved', 'rejected'] && d().approver == request.auth.uid);
+      allow delete: if isAdmin() || (isLead() && myTeam(resource.data.team))
+                    || (active() && resource.data.from == request.auth.uid && resource.data.status in ['wait', 'declined']);
+    }
+
+    // Word game weekly scores: everyone can read, you write only your own
+    match /scores/{id} {
+      allow read: if active();
+      allow create, update: if active() && d().uid == request.auth.uid
+                    && id == request.auth.uid + '_' + d().week
+                    && d().score is int && d().score >= 0 && d().score <= 1000000
+                    && d().words is int && d().words >= 0
+                    && str(d().name, 40) && str(d().team, 40);
     }
 
     // Personal pay data: owner only (admins cannot see it)
