@@ -461,6 +461,40 @@ table.lt tfoot td b{color:var(--n3)}
 .rg-end{text-align:center}.rg-end .num{font-size:40px;display:block;margin-top:4px}.rg-end p{margin:6px 0}
 .rg-stars{font-size:44px;letter-spacing:6px}.rg-stars span{color:var(--line)}.rg-stars span.on{color:#fbbf24;text-shadow:0 0 18px rgba(251,191,36,.8)}
 .rg-new{color:var(--n3);font-weight:700}
+
+.qg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.qc{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:3px}
+.qc small{color:var(--mute);font-size:12px}.qc b{font:700 30px "Chakra Petch",Prompt,sans-serif;color:var(--blue);line-height:1.1}.qc i{font-style:normal;font-size:11.5px;color:var(--mute)}
+.qc.low b{color:var(--amber)}.qc.over b{color:var(--red)}
+.qb{height:6px;border-radius:6px;background:color-mix(in srgb,var(--n2) 15%,transparent);overflow:hidden;margin:4px 0 2px}.qb em{display:block;height:100%;background:linear-gradient(90deg,var(--n1),var(--n2))}
+.qc.over .qb em{background:var(--red)}
+table.lt td b.ov{color:var(--red)}
+.kps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kp{border-radius:14px;padding:12px 6px;text-align:center;background:var(--soft);border:1px solid var(--line)}
+.kp b{display:block;font:700 24px "Chakra Petch",Prompt,sans-serif}.kp span{font-size:11.5px;color:var(--mute)}
+.kp.c1 b{color:var(--n1)}.kp.c2 b{color:var(--n2)}.kp.c3 b{color:var(--amber)}.kp.c4 b{color:var(--green)}.kp.c5 b{color:var(--n3)}.kp.c6 b{color:var(--red)}
+.hb{display:grid;grid-template-columns:minmax(70px,32%) 1fr auto;align-items:center;gap:10px;margin:9px 0}
+.hn{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb>b{font:700 14px "Chakra Petch",Prompt,sans-serif;min-width:34px;text-align:right}
+.ht{height:14px;border-radius:8px;background:color-mix(in srgb,var(--n2) 10%,transparent);display:flex;overflow:hidden}
+.ht i{display:block;height:100%;border-radius:8px}.g1{background:linear-gradient(90deg,#0891b2,var(--n1));box-shadow:0 0 10px -2px var(--n1)}.g2{background:linear-gradient(90deg,#7c3aed,var(--n2))}
+.g3{background:linear-gradient(90deg,#d97706,#fbbf24)}.g4{background:linear-gradient(90deg,#059669,#34d399)}
+.ht i.g3{border-radius:8px 0 0 8px}.ht i.g4{border-radius:0 8px 8px 0}
+.lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px}
+.vb{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:170px}
+.vb>div{display:flex;flex-direction:column;align-items:center;height:100%;gap:4px}.vb b{font:600 12px "Chakra Petch",sans-serif;min-height:14px}
+.vt{flex:1;width:70%;display:flex;align-items:flex-end;border-radius:8px;background:color-mix(in srgb,var(--n2) 8%,transparent)}
+.vt i{display:block;width:100%;border-radius:8px;background:linear-gradient(180deg,var(--n2),#4c1d95)}.vt i.cur{background:linear-gradient(180deg,var(--n1),#0e7490);box-shadow:0 0 14px -2px var(--n1)}
+.vb small{font-size:11px;color:var(--mute)}
+.mgg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;perspective:900px}
+.mg{position:relative;aspect-ratio:1/1.05;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.mg.up{transform:rotateY(180deg)}
+.mgb,.mgf{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mgf{background:linear-gradient(135deg,#0e7490,#6d28d9 60%,#be185d);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 18px -10px rgba(168,85,247,.9);font:700 22px "Chakra Petch",sans-serif;color:rgba(255,255,255,.85);letter-spacing:1px}
+.mgf::before{content:"";position:absolute;inset:6px;border-radius:12px;border:1px dashed rgba(255,255,255,.3)}
+.mgb{transform:rotateY(180deg);background:var(--card);border:2px solid var(--line);padding:8px}
+.mgb svg{width:68%;height:auto}.mgw{font:700 17px "Chakra Petch",Prompt,sans-serif;color:var(--blue);text-align:center;word-break:break-word}
+.mg.got .mgb{border-color:var(--green);box-shadow:0 0 18px -6px var(--green)}
+.mgi{background:var(--soft)}.mgi svg{width:26px;height:26px}
 @media (prefers-reduced-motion:reduce){.hero::before,h1.xd span,.sp-name span,.login .logo.gl{animation:none}}
 
 </style>
@@ -1010,6 +1044,72 @@ const D = {
 'อะไรเอ่ย? อ่านปริศนาแล้วเลือกภาพที่ถูก มีคำศัพท์อังกฤษให้ด้วย':['Read the riddle and pick the right picture, with English words','读谜语选出正确的图片，附英文单词'],
 'เกมทายปริศนา':['Riddle game','猜谜游戏'],
 'ทายปริศนา':['Riddles','猜谜'],
+'คำที่จับคู่ได้':['Matched words','已配对的单词'],
+'สับการ์ดใหม่':['Shuffle','重新洗牌'],
+'สถิติใหม่!':['New record!','新纪录！'],
+'ครั้ง':['moves','次'],
+'ครบทุกคู่!':['All matched!','全部配对！'],
+'คู่':['pairs','对'],
+'เปิดการ์ดทีละ 2 ใบ จับคู่ภาพกับคำศัพท์ภาษาอังกฤษให้ครบ':['Flip 2 cards at a time and match every picture with its English word:','每次翻 2 张，把图片和英文单词全部配对：'],
+'เร็วที่สุด':['Best time','最快'],
+'ครั้งที่เปิด':['Moves','翻牌次数'],
+'เวลา':['Time','时间'],
+'เปิดการ์ดจับคู่ภาพกับคำภาษาอังกฤษ แข่งกับเวลา':['Flip cards to match pictures with English words, against the clock','翻牌把图片和英文单词配对，计时挑战'],
+'จับคู่คำ':['Match','配对'],
+'จับคู่คำศัพท์':['Word match','单词配对'],
+'สร้าง PDF ไม่ได้:':['Could not create PDF:','无法生成 PDF：'],
+'ดาวน์โหลดสลิปแล้ว':['Payslip downloaded','工资单已下载'],
+'สร้างจากแอป Team XD':['Generated by Team XD','由 Team XD 生成'],
+'ตัวเลขเป็นการประมาณจากข้อมูลที่บันทึกในแอป ยอดจริงขึ้นกับสลิปบริษัท':['Estimated from data recorded in the app. Your company payslip is the official figure.','根据应用中的记录估算，以公司工资单为准。'],
+'จำนวนเงิน (บาท)':['Amount (THB)','金额（泰铢）'],
+'ออกเมื่อ':['Issued','开具于'],
+'รอบ':['Period','周期'],
+'สลิปเงินเดือน (ประมาณการ)':['Payslip (estimate)','工资单（估算）'],
+'ดาวน์โหลดสลิป PDF':['Download payslip PDF','下载工资单 PDF'],
+'ไม่มีข้อมูล':['No data','暂无数据'],
+'OT ย้อนหลัง 6 เดือน':['OT over 6 months','近 6 个月加班'],
+'ค้าง':['Open','待办'],
+'หน่วย: วัน':['Unit: days','单位：天'],
+'หน่วย: ชั่วโมง':['Unit: hours','单位：小时'],
+'งานรายคน':['Tasks by person','每人任务'],
+'วันลารายคน':['Leave by person','每人请假'],
+'OT รายคน':['OT by person','每人加班'],
+'นับเฉพาะ OT และวันลาที่อนุมัติแล้ว · งานค้างและเลยกำหนดเป็นยอดปัจจุบัน':['Approved OT and leave only · open and overdue tasks are current totals','仅统计已批准的加班和请假 · 待办和逾期为当前数'],
+'งานเลยกำหนด':['Overdue tasks','逾期任务'],
+'งานเสร็จเดือนนี้':['Done this month','本月完成'],
+'ชม. OT':['OT hours','加班小时'],
+'แดชบอร์ด':['Dashboard','看板'],
+'แดชบอร์ดทีม':['Team dashboard','团队看板'],
+'(เกินสิทธิ์)':['(over allowance)','（超出额度）'],
+'เหลือ':['left','剩'],
+'แอดมินยังไม่ได้ตั้งสิทธิ์วันลา':['The admin has not set leave allowances yet','管理员尚未设置请假额度'],
+'ยังไม่ได้ตั้งสิทธิ์วันลา กด "ตั้งสิทธิ์" เพื่อกำหนด':['No leave allowance yet. Tap "Set allowance".','尚未设置请假额度，点击“设置额度”。'],
+'ใช้':['Used','已用'],
+'ไม่ได้ตั้งสิทธิ์':['No allowance set','未设置额度'],
+'เหลือ (วัน)':['days left','剩余（天）'],
+'ตั้งสิทธิ์':['Set allowance','设置额度'],
+'สิทธิ์ลาคงเหลือ':['Leave balance','剩余假期'],
+'บันทึกสิทธิ์วันลาแล้ว':['Leave allowance saved','已保存请假额度'],
+'(วัน/ปี)':['(days/year)','（天/年）'],
+'ใช้กับทุกคนในบริษัท ใส่ 0 ถ้าไม่จำกัด':['Applies to everyone. Enter 0 for no limit.','适用于所有人，0 表示不限'],
+'ตั้งสิทธิ์วันลาต่อปี':['Yearly leave allowance','每年请假额度'],
+'รูปภาพ':['Photo','图片'],
+'ยังไม่ได้อนุญาต เปิดได้ในตั้งค่าเว็บไซต์ของเบราว์เซอร์':['Permission not granted. You can allow it in the browser site settings.','未授权，可在浏览器网站设置中开启。'],
+'การแจ้งเตือนพร้อมใช้งานแล้ว':['Notifications are ready','通知已就绪'],
+'เปิดการแจ้งเตือนแล้ว':['Notifications on','已开启通知'],
+'ปิดการแจ้งเตือนแล้ว':['Notifications off','已关闭通知'],
+'มือถือนี้ไม่รองรับการแจ้งเตือน ถ้าเป็น iPhone ให้ติดตั้งแอปลงหน้าจอโฮมก่อน':['This phone does not support notifications. On iPhone, add the app to the Home Screen first.','此手机不支持通知。iPhone 请先把应用添加到主屏幕。'],
+'ข้อความใหม่':['New message','新消息'],
+'OT ไม่ได้รับอนุมัติ':['OT not approved','加班未批准'],
+'ใบลาไม่ได้รับอนุมัติ':['Leave not approved','请假未批准'],
+'OT ได้รับอนุมัติ':['OT approved','加班已批准'],
+'ใบลาได้รับอนุมัติ':['Leave approved','请假已批准'],
+'คำขอ OT รออนุมัติ':['OT request to approve','待批准的加班'],
+'ใบลารออนุมัติ':['Leave request to approve','待批准的请假'],
+'งานใหม่ถึงคุณ':['New task for you','你有新任务'],
+'แจ้งเตือนในมือถือ':['Phone notifications','手机通知'],
+'วันลา':['Leave days','请假天数'],
+'เสร็จเดือนนี้':['Done this month','本月完成'],
 'รวม':['Total','合计'],
 'แชท':['Chat','聊天'],
 'โดย':['by','由'],
@@ -1430,8 +1530,8 @@ const FB = {
 };
 
 /* ---------- app state ---------- */
-const T = {away:[],swaps:[],scores:[],loaded:{},me:null,booted:false,users:[],tasks:[],leaves:[],ots:[],posts:{},chat:{}};
-let view='home', msub='wallet', cyc=null, taskF=null, taskS='all', room=null, hide=ls.get('hide')==='1', deferred=null, authMode='in';
+const T = {away:[],swaps:[],scores:[],rscores:[],settings:{},loaded:{},me:null,booted:false,users:[],tasks:[],leaves:[],ots:[],posts:{},chat:{}};
+let view=(()=>{ try{ const v=new URLSearchParams(location.search).get('v'); if(v&&/^[a-z]+$/.test(v)){ history.replaceState(null,'',location.pathname); return v; } }catch(e){} return 'home'; })(), msub='wallet', cyc=null, taskF=null, taskS='all', room=null, hide=ls.get('hide')==='1', deferred=null, authMode='in';
 let subs=[], subKey='', moneyLoaded=false, seenTasks=null;
 const isLead = () => T.me && (T.me.role==='lead'||T.me.role==='admin');
 const isAdmin = () => T.me && T.me.role==='admin';
@@ -1454,32 +1554,67 @@ function onMe(me){
   rr();
 }
 function startSubs(){
-  subs.forEach(u=>u()); subs=[]; seenTasks=null; T.loaded={}; Object.values(SH.subs).forEach(u=>u()); SH.subs={}; SH.docs={}; G.wk=null;
+  subs.forEach(u=>u()); subs=[]; seenTasks=null; SEEN={}; RG.wk=null; T.loaded={}; Object.values(SH.subs).forEach(u=>u()); SH.subs={}; SH.docs={}; G.wk=null;
   const me=T.me,adm=isAdmin(),lead=me.role==='lead';
   if(me.role==='pending'){ T.users=[]; T.tasks=[]; T.leaves=[]; T.ots=[]; T.away=[]; T.swaps=[]; T.posts={}; T.chat={}; T.loaded={tasks:1,leaves:1,ots:1,posts:1,chat:1};
-    subs.push(api.watch('scores',[['week','==',weekKey()]],r=>{ T.scores=r; rr(); })); return; }
+    subs.push(api.watch('scores',[['week','==',weekKey()]],r=>{ T.scores=r; rr(); }));
+    subs.push(api.watch('rscores',[['week','==',weekKey()]],r=>{ T.rscores=r; rr(); })); return; }
   const teamF=adm?[]:[['team','==',me.team]];
   const ownF=adm?[]:lead?[['team','==',me.team]]:[['uid','==',me.uid]];
   T.posts={}; T.chat={};
   subs.push(api.watch('users',[],r=>{ T.users=r; rr(); }));
   subs.push(api.watch('tasks',teamF,r=>{ newTaskAlert(r); T.tasks=r; T.loaded.tasks=1; rr(); }));
-  subs.push(api.watch('leaves',ownF,r=>{ T.leaves=r; T.loaded.leaves=1; rr(); }));
-  subs.push(api.watch('ots',ownF,r=>{ T.ots=r; T.loaded.ots=1; rr(); }));
+  subs.push(api.watch('leaves',ownF,r=>{ reqAlert('leaves',r); T.leaves=r; T.loaded.leaves=1; rr(); }));
+  subs.push(api.watch('ots',ownF,r=>{ reqAlert('ots',r); T.ots=r; T.loaded.ots=1; rr(); }));
   subs.push(api.watch('away',teamF,r=>{ T.away=r; rr(); }));
   subs.push(api.watch('swaps',teamF,r=>{ T.swaps=r; rr(); }));
   subs.push(api.watch('scores',[['week','==',weekKey()]],r=>{ T.scores=r; rr(); }));
+  subs.push(api.watch('rscores',[['week','==',weekKey()]],r=>{ T.rscores=r; rr(); }));
+  subs.push(api.watch('settings',[],r=>{ T.settings={}; r.forEach(x=>T.settings[x.id]=x); rr(); }));
   ['posts','chat'].forEach(col=>{
-    if(adm) subs.push(api.watch(col,[],r=>{ T[col]={a:r}; T.loaded[col]=1; rr(); }));
-    else { subs.push(api.watch(col,[['team','==','all']],r=>{ T[col].a=r; T.loaded[col]=1; rr(); }));
-           subs.push(api.watch(col,[['team','==',me.team]],r=>{ T[col].t=r; rr(); })); }
+    if(adm) subs.push(api.watch(col,[],r=>{ feedAlert(col,'a',r); T[col]={a:r}; T.loaded[col]=1; rr(); }));
+    else { subs.push(api.watch(col,[['team','==','all']],r=>{ feedAlert(col,'a',r); T[col].a=r; T.loaded[col]=1; rr(); }));
+           subs.push(api.watch(col,[['team','==',me.team]],r=>{ feedAlert(col,'t',r); T[col].t=r; rr(); })); }
   });
+}
+/* phone notifications (system notification when the app is in the background) */
+let SEEN={};
+const NOTIF={on:()=>ls.get('notif')==='1'&&'Notification' in window&&Notification.permission==='granted'};
+function notify(title,body,v,tag){
+  if(!NOTIF.on()||!document.hidden) return;
+  const opt={body:String(body||'').slice(0,140),icon:'icon-192.png',badge:'icon-192.png',tag:tag||v||'teamxd',renotify:true,data:{v:v||'home'}};
+  const plain=()=>{ try{ new Notification(tr(title),opt); }catch(e){} };
+  try{ if(navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(tr(title),opt):plain()).catch(plain); else plain(); }catch(e){}
 }
 function newTaskAlert(r){
   if(!T.me) return;
   const mine=r.filter(t=>t.assignee===T.me.uid).map(t=>t.id);
-  if(seenTasks){ const n=r.find(t=>t.assignee===T.me.uid&&!seenTasks.has(t.id)); if(n){ toast('งานใหม่: '+n.title); try{ navigator.vibrate&&navigator.vibrate(120); }catch(e){} } }
+  if(seenTasks){ const n=r.find(t=>t.assignee===T.me.uid&&!seenTasks.has(t.id)); if(n){ toast('งานใหม่: '+n.title); notify('งานใหม่ถึงคุณ',n.title+(n.byName?' · '+n.byName:''),'tasks','task'); try{ navigator.vibrate&&navigator.vibrate(120); }catch(e){} } }
   seenTasks=new Set(mine);
 }
+function reqAlert(col,r){
+  if(!T.me) return; const prev=SEEN[col]; SEEN[col]=new Map(r.map(x=>[x.id,x.status]));
+  if(!prev) return; const L=col==='leaves';
+  r.forEach(x=>{ const was=prev.get(x.id);
+    if(was===undefined&&x.status==='pending'&&x.uid!==T.me.uid&&isLead()) notify(L?'ใบลารออนุมัติ':'คำขอ OT รออนุมัติ',`${x.name||''} · ${L?x.type+' '+num(x.days)+' วัน':num(x.hours)+' ชม.'}`,'approve','appr');
+    if(was==='pending'&&x.status!=='pending'&&x.uid===T.me.uid) notify(x.status==='approved'?(L?'ใบลาได้รับอนุมัติ':'OT ได้รับอนุมัติ'):(L?'ใบลาไม่ได้รับอนุมัติ':'OT ไม่ได้รับอนุมัติ'),L?`${x.type} ${sd(x.from)}`:sd(x.date),L?'leave':'ot',col+x.id); });
+}
+function feedAlert(col,part,r){
+  if(!T.me) return; const k=col+part,prev=SEEN[k]; SEEN[k]=new Set(r.map(x=>x.id)); if(!prev) return;
+  r.filter(x=>!prev.has(x.id)&&(x.uid||x.by)!==T.me.uid).slice(-3).forEach(x=>{
+    if(col==='chat') notify('ข้อความใหม่ · '+(x.name||''),x.img?'📷 รูปภาพ':x.text,'chat','chat-'+x.team);
+    else notify('ประกาศใหม่',x.title||x.body,'posts','post'); });
+}
+async function notifToggle(){
+  if(!('Notification' in window)){ toast('มือถือนี้ไม่รองรับการแจ้งเตือน ถ้าเป็น iPhone ให้ติดตั้งแอปลงหน้าจอโฮมก่อน','err'); return; }
+  if(NOTIF.on()){ ls.set('notif','0'); render(); toast('ปิดการแจ้งเตือนแล้ว'); return; }
+  const p=await Notification.requestPermission();
+  if(p==='granted'){ ls.set('notif','1'); render(); toast('เปิดการแจ้งเตือนแล้ว','ok');
+    const o={body:tr('การแจ้งเตือนพร้อมใช้งานแล้ว'),icon:'icon-192.png',tag:'test'};
+    try{ const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration(); if(r) r.showNotification('Team XD',o); else new Notification('Team XD',o); }catch(e){} }
+  else toast('ยังไม่ได้อนุญาต เปิดได้ในตั้งค่าเว็บไซต์ของเบราว์เซอร์','err');
+}
+if(navigator.serviceWorker) navigator.serviceWorker.addEventListener('message',e=>{ const v=e.data&&e.data.go; if(v&&typeof v==='string'&&/^[a-z]+$/.test(v)){ view=v; render(); } });
 const myOpen = () => T.tasks.filter(t=>t.assignee===T.me.uid&&t.status!=='done').length;
 const pendingAppr = () => isLead() ? [...T.leaves.map(x=>({...x,col:'leaves'})),...T.ots.map(x=>({...x,col:'ots'}))].filter(x=>x.status==='pending'&&(isAdmin()||x.uid!==T.me.uid)) : [];
 const rooms = () => { const r=[['all','ทั้งบริษัท']]; if(isAdmin()) teams().forEach(t=>r.push([t,t])); else if(T.me.team) r.unshift([T.me.team,'ทีม '+T.me.team]); return r; };
@@ -1503,7 +1638,7 @@ function render(){
   if(view==='money'&&!PIN.ok) view='home';
   if(!isTeam()&&!PERSONAL_VIEWS.includes(view)) view='home';
   const qv=$('#qIn')?$('#qIn').value:'',qf=document.activeElement&&document.activeElement.id==='qIn';
-  const V={exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,speed:vSpeed,riddle:vRiddle,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
+  const V={exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,speed:vSpeed,riddle:vRiddle,match:vMatch,dash:vDash,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
   main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view);
@@ -1570,9 +1705,9 @@ function vHome(){
   const swW=T.swaps.filter(s=>(s.status==='wait'&&s.to===me.uid)||(s.status==='agreed'&&isLead()&&s.from!==me.uid)).length;
   const personal=[['go','money','รายรับ-รายจ่าย','wallet','c-green',0,'wallet'],['quick','','จดด่วน','mic','c-amber',0],['go','money','เงินเดือน & OT','chart','c-teal',0,'sum'],['day',todayK(),'ลงงาน/วันลา','cal','c-slate',0],['go','leavetab','ตารางวันลา','plane','c-violet',0]];
   const teamApps=[['go','tasks','ส่งงาน/มอบหมาย','clip','c-indigo',myOpen()],['go','ot','ขอ OT','clock','c-amber',0],['go','leave','ยื่นลา','plane','c-violet',0],['go','chat','แชท','chat','c-blue',unread()],['go','team','ตารางกะ','cal','c-teal',swW],['go','posts','ประกาศ','mega','c-red',0]];
-  if(isLead()) teamApps.push(['go','approve','อนุมัติ','check','c-green',pa]);
+  if(isLead()) teamApps.push(['go','approve','อนุมัติ','check','c-green',pa],['go','dash','แดชบอร์ด','chart','c-indigo',0]);
   if(isAdmin()) teamApps.push(['go','members','สมาชิก','users','c-slate',pendU]);
-  const learn=[['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','speed','เทสเน็ต','gauge','c-teal',0],['go','game','เกมทายคำ','spark','c-indigo',0],['go','exam','ข้อสอบอังกฤษ','check','c-amber',0],['go','stories','นิทาน','clip','c-green',0],['go','free','คำศัพท์วันนี้','globe','c-blue',0]];
+  const learn=[['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','match','จับคู่คำ','swap','c-violet',0],['go','speed','เทสเน็ต','gauge','c-teal',0],['go','game','เกมทายคำ','spark','c-indigo',0],['go','exam','ข้อสอบอังกฤษ','check','c-amber',0],['go','stories','นิทาน','clip','c-green',0],['go','free','คำศัพท์วันนี้','globe','c-blue',0]];
   const p=team?posts()[0]:null, mine=T.tasks.filter(t=>t.assignee===me.uid&&t.status!=='done').sort((a,b)=>String(a.due).localeCompare(String(b.due)));
   return `<header class="hero"><div class="toprow"><span class="av">${initial(me.name)}</span><div class="who"><small>สวัสดีครับ</small><b>${esc(me.name)}</b><span class="tag"><i></i>${team?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div>
   <button class="ib" data-act="lang" aria-label="ภาษา" style="font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button>${team?`<button class="ib" data-act="go" data-v="${isLead()?'approve':'tasks'}" aria-label="การแจ้งเตือน">${ic('bell')}${(isLead()?pa:myOpen())?`<span class="dot">${isLead()?pa:myOpen()}</span>`:''}</button>`:''}</div></header>
@@ -1803,13 +1938,94 @@ async function spGo(){
   }catch(e){ if(!sig.aborted) SP.err=tr('ทดสอบไม่สำเร็จ ลองใหม่อีกครั้ง หรือตรวจสอบสัญญาณเน็ต'); }
   SP.run=false; SP.ctl=null; if(view==='speed'){ render(); spSet(SP.dn||0,'ดาวน์โหลด'); }
 }
+/* leave quota (company-wide, set by admin) */
+const quota = () => { const q=(T.settings.leave||{}).q||{}; const o={}; LTYPE.forEach(t=>{ o[t]=num(q[t]); }); return o; };
+const hasQuota = () => LTYPE.some(t=>quota()[t]>0);
+function usedYear(uid,y,inclPending){ const a=ymd(new Date(y,0,1)),b=ymd(new Date(y,11,31)),o={};
+  LTYPE.forEach(t=>o[t]=0); T.leaves.filter(l=>l.uid===uid&&(l.status==='approved'||(inclPending&&l.status==='pending'))).forEach(l=>{ if(o[l.type]!=null) o[l.type]+=ovDays(l.from,l.to,a,b); }); return o; }
+function quotaCards(uid,y){ const q=quota(),u=usedYear(uid,y);
+  return `<div class="qg">${LTYPE.map(t=>{ const left=q[t]-u[t],pc=q[t]?Math.min(100,u[t]/q[t]*100):0;
+    return `<div class="qc ${q[t]&&left<0?'over':q[t]&&left<=1?'low':''}"><small>${t}</small><b>${q[t]?left:'–'}</b><i>${q[t]?'เหลือ (วัน)':'ไม่ได้ตั้งสิทธิ์'}</i><span class="qb"><em style="width:${pc}%"></em></span><i>${q[t]?`ใช้ ${u[t]} / ${q[t]}`:`ใช้ ${u[t]} วัน`}</i></div>`; }).join('')}</div>`; }
+function quotaSheet(){ const q=quota();
+  sheet('ตั้งสิทธิ์วันลาต่อปี',`<form id="f"><p class="note" style="margin-top:0">ใช้กับทุกคนในบริษัท ใส่ 0 ถ้าไม่จำกัด</p><div class="two">${LTYPE.map((t,i)=>`<div><label class="f" for="q${i}">${t} (วัน/ปี)</label><input id="q${i}" name="${i}" type="number" inputmode="numeric" step="1" min="0" max="365" value="${q[t]||''}"></div>`).join('')}</div>
+  <div class="acts"><button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
+    el.querySelector('#f').onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(e.target)),o={};
+      LTYPE.forEach((t,i)=>{ o[t]=Math.max(0,Math.min(365,Math.round(num(v[i])))); });
+      run(api.set('settings','leave',{q:o,by:T.me.uid,at:Date.now()})).then(ok=>{ if(ok){ closeSheet(); toast('บันทึกสิทธิ์วันลาแล้ว','ok'); } }); };
+  }); }
+/* team dashboard (lead / admin) */
+const DS={m:null};
+function vDash(){
+  if(!isLead()) { view='home'; return vHome(); }
+  if(!DS.m) DS.m=todayK().slice(0,7);
+  const [y,mo]=DS.m.split('-').map(Number),a=ymd(new Date(y,mo-1,1)),b=ymd(new Date(y,mo,0));
+  const ppl=teamMembers().slice().sort((p,q)=>String(p.name).localeCompare(String(q.name)));
+  const ots=T.ots.filter(o=>o.status==='approved'&&o.date>=a&&o.date<=b), lvs=T.leaves.filter(l=>l.status==='approved'&&l.from<=b&&l.to>=a);
+  const otH=u=>ots.filter(o=>o.uid===u).reduce((s,o)=>s+num(o.hours),0), lvD=u=>lvs.filter(l=>l.uid===u).reduce((s,l)=>s+ovDays(l.from,l.to,a,b),0);
+  const tOpen=T.tasks.filter(t=>t.status!=='done'), tDone=T.tasks.filter(t=>t.status==='done'&&ymd(new Date(t.updatedAt||t.createdAt||0)).slice(0,7)===DS.m);
+  const late=tOpen.filter(t=>t.due&&t.due<todayK());
+  const totOT=ots.reduce((s,o)=>s+num(o.hours),0), totLv=ppl.reduce((s,u)=>s+lvD(u.id),0);
+  const kpi=(v,l,c)=>`<div class="kp ${c||''}"><b>${v}</b><span>${l}</span></div>`;
+  const bars=(rows,unit,cls)=>{ const mx=Math.max(1,...rows.map(r=>r[1])); return rows.length?rows.map(([n,v])=>`<div class="hb"><span class="hn">${esc(n)}</span><span class="ht"><i class="${cls}" style="width:${v?Math.max(4,v/mx*100):0}%"></i></span><b>${+v.toFixed(1)}</b></div>`).join('')+`<p class="note" style="margin:6px 0 0">${unit}</p>`:'<div class="empty">ไม่มีข้อมูล</div>'; };
+  const trend=[...Array(6)].map((_,i)=>{ const d=new Date(y,mo-6+i,1),A=ymd(d),B=ymd(new Date(d.getFullYear(),d.getMonth()+1,0));
+    return [MON[LANG][d.getMonth()],T.ots.filter(o=>o.status==='approved'&&o.date>=A&&o.date<=B).reduce((s,o)=>s+num(o.hours),0)]; });
+  const tmx=Math.max(1,...trend.map(t=>t[1]));
+  const mon=LANG==='zh'?`${yr(y)}年${mo}月`:MON[LANG][mo-1]+' '+yr(y);
+  const taskRows=ppl.map(u=>[u.name,tOpen.filter(t=>t.assignee===u.id).length,tDone.filter(t=>t.assignee===u.id).length]).filter(r=>r[1]||r[2]);
+  const tmx2=Math.max(1,...taskRows.map(r=>r[1]+r[2]));
+  return head('แดชบอร์ดทีม',`<div class="ltY"><button class="ib" data-act="dsM" data-d="-1" aria-label="เดือนก่อน">${ic('l')}</button><b>${mon}</b><button class="ib" data-act="dsM" data-d="1" aria-label="เดือนถัดไป">${ic('r')}</button></div>`)
+  +`<section class="card"><div class="kps">${kpi(+totOT.toFixed(1),'ชม. OT','c1')}${kpi(+totLv.toFixed(1),'วันลา','c2')}${kpi(tOpen.length,'งานค้าง','c3')}${kpi(tDone.length,'งานเสร็จเดือนนี้','c4')}${kpi(pendingAppr().length,'รออนุมัติ','c5')}${kpi(late.length,'งานเลยกำหนด','c6')}</div>
+  <p class="note" style="margin-bottom:0">${isAdmin()?'ทุกทีม':'ทีม '+esc(T.me.team)} · นับเฉพาะ OT และวันลาที่อนุมัติแล้ว · งานค้างและเลยกำหนดเป็นยอดปัจจุบัน</p></section>
+  <section class="card"><h2>OT รายคน</h2>${bars(ppl.map(u=>[u.name,otH(u.id)]).filter(r=>r[1]).sort((p,q)=>q[1]-p[1]),'หน่วย: ชั่วโมง','g1')}</section>
+  <section class="card"><h2>วันลารายคน</h2>${bars(ppl.map(u=>[u.name,lvD(u.id)]).filter(r=>r[1]).sort((p,q)=>q[1]-p[1]),'หน่วย: วัน','g2')}</section>
+  <section class="card"><h2>งานรายคน</h2>${taskRows.length?taskRows.map(([n,o,d])=>`<div class="hb"><span class="hn">${esc(n)}</span><span class="ht"><i class="g3" style="width:${o/tmx2*100}%"></i><i class="g4" style="width:${d/tmx2*100}%"></i></span><b>${o}/${d}</b></div>`).join('')+'<p class="note" style="margin:6px 0 0"><span class="lg g3"></span>ค้าง <span class="lg g4"></span>เสร็จเดือนนี้</p>':'<div class="empty">ไม่มีข้อมูล</div>'}</section>
+  <section class="card"><h2>OT ย้อนหลัง 6 เดือน</h2><div class="vb">${trend.map(([l,v],i)=>`<div><b>${v?+v.toFixed(0):''}</b><span class="vt"><i style="height:${v?Math.max(4,v/tmx*100):0}%" class="${i===5?'cur':''}"></i></span><small>${l}</small></div>`).join('')}</div><p class="note" style="margin:6px 0 0">หน่วย: ชั่วโมง</p></section>`;
+}
+/* payslip PDF: drawn on a canvas (keeps Thai fonts) and wrapped into an A4 PDF */
+async function slipPdf(btn){
+  if(btn) btn.disabled=true;
+  try{
+    if(!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    try{ await Promise.all(['400 26px "IBM Plex Sans Thai"','600 26px "IBM Plex Sans Thai"','700 40px "Chakra Petch"'].map(f=>document.fonts.load(f))); }catch(e){}
+    const r=calc(cyc),s=M.s,H=money(r.h),W=1240,Hh=1754,c=document.createElement('canvas'); c.width=W; c.height=Hh; const g=c.getContext('2d');
+    const F='"IBM Plex Sans Thai",Prompt,sans-serif',t=x=>tr(String(x));
+    g.fillStyle='#fff'; g.fillRect(0,0,W,Hh);
+    const grd=g.createLinearGradient(0,0,W,0); grd.addColorStop(0,'#0891b2'); grd.addColorStop(.55,'#7c3aed'); grd.addColorStop(1,'#db2777');
+    g.fillStyle='#0b0a18'; g.fillRect(0,0,W,250); g.fillStyle=grd; g.fillRect(0,244,W,8);
+    g.fillStyle='#fff'; g.font='700 52px "Chakra Petch",'+F; g.fillText('Team XD',80,110);
+    g.font='600 34px '+F; g.fillText(t('สลิปเงินเดือน (ประมาณการ)'),80,170);
+    g.font='400 26px '+F; g.fillStyle='#c4b5fd'; g.fillText(t('รอบ')+' '+cycLabel(cyc),80,214);
+    g.textAlign='right'; g.fillStyle='#fff'; g.font='600 30px '+F; g.fillText(T.me?T.me.name:'',W-80,110);
+    g.font='400 24px '+F; g.fillStyle='#c4b5fd'; g.fillText((T.me&&T.me.team?T.me.team+' · ':'')+t('ออกเมื่อ')+' '+new Date().toLocaleDateString(LANG==='zh'?'zh-CN':LANG==='en'?'en-GB':'th-TH'),W-80,150); g.textAlign='left';
+    const rows=[['ฐานเงินเดือน',s.payType==='monthly'?`เดือนละ ${money(s.salary)}${r.unpaid?` หักลา/ขาด ${r.unpaid} วัน`:''}`:`${r.work+r.leave} วัน × ${money(s.dailyWage)}`,r.base],
+      ['OT วันปกติ ×'+s.wd,`${r.ot15} ชม. × ${H}`,r.ot15Pay],['ทำงานวันหยุด ×'+s.hol,`${r.holH} ชม. (${r.hol} วัน)`,r.holPay],['OT วันหยุด ×'+s.holOT,`${r.ot3} ชม.`,r.ot3Pay],
+      ['ค่าข้าวปกติ',`${r.days} วัน × ${money(s.mealDay)}`,r.meal],['ค่าข้าว OT',`${r.otDays} วัน × ${money(s.mealOT)}`,r.mealOT],
+      ['ค่ารถ',s.travelMode==='month'?'เหมาต่อเดือน':`${r.days} วัน × ${money(s.travel)}`,r.trav],['เบี้ยขยัน',r.dilLost?'ไม่ได้รอบนี้ เพราะมีลา/ขาด':'',r.dil],['ค่าอื่นๆ','',r.other]];
+    let y=330; g.font='600 26px '+F; g.fillStyle='#6b7280'; g.fillText(t('รายการ'),80,y); g.textAlign='right'; g.fillText(t('จำนวนเงิน (บาท)'),W-80,y); g.textAlign='left'; y+=20;
+    g.strokeStyle='#e5e7eb'; g.lineWidth=2;
+    const line=yy=>{ g.beginPath(); g.moveTo(80,yy); g.lineTo(W-80,yy); g.stroke(); };
+    line(y); y+=12;
+    rows.forEach(([l,sub,v])=>{ y+=46; g.fillStyle='#111827'; g.font='600 28px '+F; g.fillText(t(l),80,y); g.textAlign='right'; g.fillText(money(v),W-80,y); g.textAlign='left';
+      if(sub){ y+=32; g.fillStyle='#6b7280'; g.font='400 22px '+F; g.fillText(t(sub),80,y); } y+=20; line(y); });
+    y+=56; g.fillStyle='#111827'; g.font='700 30px '+F; g.fillText(t('รวมรายได้'),80,y); g.textAlign='right'; g.fillText(money(r.gross),W-80,y); g.textAlign='left';
+    y+=52; g.font='600 28px '+F; g.fillStyle='#b91c1c'; g.fillText(t('หักประกันสังคม'),80,y); g.textAlign='right'; g.fillText('−'+money(r.sso),W-80,y); g.textAlign='left';
+    y+=40; const bx=y; g.fillStyle='#f5f3ff'; g.fillRect(80,bx,W-160,130); g.fillStyle=grd; g.fillRect(80,bx,10,130);
+    g.fillStyle='#4c1d95'; g.font='700 34px '+F; g.fillText(t('รับสุทธิ (ประมาณ)'),120,bx+80); g.textAlign='right'; g.font='700 52px "Chakra Petch",'+F; g.fillText('฿ '+money(r.net),W-110,bx+84); g.textAlign='left';
+    y=bx+200; g.fillStyle='#6b7280'; g.font='400 22px '+F;
+    [`ค่าแรงต่อชั่วโมง ${H} ฿`,'ตัวเลขเป็นการประมาณจากข้อมูลที่บันทึกในแอป ยอดจริงขึ้นกับสลิปบริษัท'].forEach(x=>{ g.fillText(t(x),80,y); y+=34; });
+    g.fillText(t('สร้างจากแอป Team XD'),80,Hh-70);
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}); pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297);
+    const {start}=range(cyc); pdf.save(`TeamXD-slip-${ymd(start).slice(0,7)}.pdf`); toast('ดาวน์โหลดสลิปแล้ว','ok');
+  }catch(e){ toast('สร้าง PDF ไม่ได้: '+(e.message||e),'err'); }
+  if(btn) btn.disabled=false;
+}
 /* leave table */
 const LT={y:new Date().getFullYear(),src:''};
 function ovDays(from,to,a,b){ const s=from>a?from:a,e=to<b?to:b; return e<s?0:Math.round((parse(e)-parse(s))/864e5)+1; }
-function ltGrid(cols,rows,first){
-  const tot=cols.map((_,i)=>rows.reduce((t,r)=>t+r.v[i],0)),c=v=>v?`<b>${+v.toFixed(1)}</b>`:'<i>·</i>';
+function ltGrid(cols,rows,first,lim){
+  const tot=cols.map((_,i)=>rows.reduce((t,r)=>t+r.v[i],0)),c=(v,i)=>v?`<b class="${lim&&lim[i]&&v>lim[i]?'ov':''}">${+v.toFixed(1)}</b>`:'<i>·</i>';
   return `<div class="ltw"><table class="lt"><thead><tr><th>${first}</th>${cols.map(x=>`<th>${x}</th>`).join('')}<th>รวม</th></tr></thead><tbody>
-  ${rows.map(r=>`<tr class="${r.v.some(Boolean)?'':'z'}"><th>${r.h}</th>${r.v.map(v=>`<td>${c(v)}</td>`).join('')}<td class="sum">${c(r.v.reduce((a,b)=>a+b,0))}</td></tr>`).join('')}</tbody>
+  ${rows.map(r=>`<tr class="${r.v.some(Boolean)?'':'z'}"><th>${r.h}</th>${r.v.map((v,i)=>`<td>${c(v,i)}</td>`).join('')}<td class="sum">${c(r.v.reduce((a,b)=>a+b,0))}</td></tr>`).join('')}</tbody>
   <tfoot><tr><th>รวม</th>${tot.map(v=>`<td>${c(v)}</td>`).join('')}<td class="sum">${c(tot.reduce((a,b)=>a+b,0))}</td></tr></tfoot></table></div>`;
 }
 function vLeaveTab(){
@@ -1822,12 +2038,13 @@ function vLeaveTab(){
     const ok=T.leaves.filter(l=>l.status==='approved'), pend=T.leaves.filter(l=>l.status==='pending'&&l.uid===T.me.uid);
     const mine=ok.filter(l=>l.uid===T.me.uid);
     const rows=MON.th.map((_,i)=>{ const a=ymd(new Date(y,i,1)),b=ymd(new Date(y,i+1,0)); return {h:mon(i),v:LTYPE.map(t=>mine.filter(l=>l.type===t).reduce((s,l)=>s+ovDays(l.from,l.to,a,b),0))}; });
+    body+=`<section class="card"><div class="hd"><h2>สิทธิ์ลาคงเหลือ ${yr(y)}</h2>${isAdmin()?`<button class="btn ghost sm" data-act="quota">${ic('gear')} ตั้งสิทธิ์</button>`:''}</div>${quotaCards(T.me.uid,y)}${!hasQuota()?`<p class="note">${isAdmin()?'ยังไม่ได้ตั้งสิทธิ์วันลา กด "ตั้งสิทธิ์" เพื่อกำหนด':'แอดมินยังไม่ได้ตั้งสิทธิ์วันลา'}</p>`:''}</section>`;
     body+=`<section class="card"><h2>วันลาของฉัน</h2>${!T.loaded.leaves?skel(3):ltGrid(LTYPE,rows,'เดือน')}${pend.length?`<p class="note">รออนุมัติอีก ${pend.reduce((s,l)=>s+num(l.days),0)} วัน (ยังไม่นับในตาราง)</p>`:''}</section>`;
     if(isLead()){
       const a=ymd(new Date(y,0,1)),b=ymd(new Date(y,11,31));
       const ppl=teamMembers().slice().sort((p,q)=>String(p.team).localeCompare(String(q.team))||String(p.name).localeCompare(String(q.name)));
       const rows2=ppl.map(u=>({h:esc(u.name)+(isAdmin()&&u.team?`<small>${esc(u.team)}</small>`:''),v:LTYPE.map(t=>ok.filter(l=>l.uid===u.id&&l.type===t).reduce((s,l)=>s+ovDays(l.from,l.to,a,b),0))}));
-      body+=`<section class="card"><h2>${isAdmin()?'ทุกทีม':'ทีม '+esc(T.me.team)} · ทั้งปี</h2>${ppl.length?ltGrid(LTYPE,rows2,'ชื่อ'):'<div class="empty">ยังไม่มีสมาชิก</div>'}<p class="note">นับเฉพาะใบลาที่อนุมัติแล้ว · ดาวน์โหลด Excel รายเดือนได้ที่หน้าตารางกะ</p></section>`;
+      body+=`<section class="card"><h2>${isAdmin()?'ทุกทีม':'ทีม '+esc(T.me.team)} · ทั้งปี</h2>${ppl.length?ltGrid(LTYPE,rows2,'ชื่อ',LTYPE.map(t=>quota()[t])):'<div class="empty">ยังไม่มีสมาชิก</div>'}<p class="note">นับเฉพาะใบลาที่อนุมัติแล้ว · ดาวน์โหลด Excel รายเดือนได้ที่หน้าตารางกะ</p></section>`;
     }
   } else if(!PIN.ok){
     body+=`<section class="card"><div class="empty">${ic('wallet')}<br>ข้อมูลสมุดส่วนตัวล็อกด้วย PIN<br><br><button class="btn" data-act="ltUnlock">ปลดล็อก</button></div></section>`;
@@ -1849,7 +2066,9 @@ function leaveNew(){
   <label class="f" for="lr">เหตุผล</label><textarea id="lr" name="reason" maxlength="300" required></textarea>
   <p class="note" id="ld"></p><div class="acts"><button class="btn" type="submit">ส่งใบลา</button></div></form>`,el=>{
     const f=el.querySelector('#f'),days=()=>{ const v=Object.fromEntries(new FormData(f)); return Math.round((parse(v.to)-parse(v.from))/864e5)+1; };
-    const upd=()=>{ const d=days(); el.querySelector('#ld').textContent=tr(d>0?`รวม ${d} วัน`:'วันที่สิ้นสุดต้องไม่ก่อนวันเริ่ม'); };
+    const upd=()=>{ const d=days(),t=new FormData(f).get('type'),q=quota()[t]; let m=d>0?`รวม ${d} วัน`:'วันที่สิ้นสุดต้องไม่ก่อนวันเริ่ม';
+      if(d>0&&q){ const left=q-usedYear(T.me.uid,new Date().getFullYear(),true)[t]; m+=` · ${t}เหลือ ${left} วัน`+(d>left?' (เกินสิทธิ์)':''); }
+      el.querySelector('#ld').textContent=tr(m); };
     f.oninput=upd; upd();
     f.onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f)),d=days(); if(d<1){ toast('วันที่สิ้นสุดต้องไม่ก่อนวันเริ่ม','err'); return; }
       run(api.add('leaves',{uid:T.me.uid,name:T.me.name,team:T.me.team,type:v.type,from:v.from,to:v.to,days:d,reason:v.reason.trim(),status:'pending',createdAt:Date.now()})).then(ok=>{ if(ok){ closeSheet(); toast('ส่งใบลาแล้ว รอหัวหน้าอนุมัติ'); } }); };
@@ -1906,6 +2125,7 @@ function vFree(){
   ${dwCard()}
   <section class="card">
   <button class="row" data-act="go" data-v="riddle"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-pink">${ic('bulb')}</span></span><span class="t"><b>เกมทายปริศนา</b><small>อะไรเอ่ย? อ่านปริศนาแล้วเลือกภาพที่ถูก มีคำศัพท์อังกฤษให้ด้วย</small></span>${ic('r')}</button>
+  <button class="row" data-act="go" data-v="match"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-teal">${ic('swap')}</span></span><span class="t"><b>จับคู่คำศัพท์</b><small>เปิดการ์ดจับคู่ภาพกับคำภาษาอังกฤษ แข่งกับเวลา</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="game"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-indigo">${ic('spark')}</span></span><span class="t"><b>เกมทายคำศัพท์</b><small>ทายคำภาษาอังกฤษจากคำแปลไทย กว่า 300 คำ</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="exam"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-amber">${ic('check')}</span></span><span class="t"><b>ข้อสอบภาษาอังกฤษ</b><small>TOEIC · IELTS · ทั่วไป อย่างละ 3 ระดับ มีเฉลยภาษาไทย</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="stories"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-green">${ic('clip')}</span></span><span class="t"><b>อ่านนิทานภาษาอังกฤษ</b><small>นิทานอีสป มีคำอ่านและคำแปลทุกคำ แตะคำเพื่อฟังเสียง</small></span>${ic('r')}</button></section>
@@ -1959,7 +2179,7 @@ function vRiddle(){
   if(RG.done){ const star=RG.ok>=9?3:RG.ok>=6?2:RG.ok>=3?1:0;
     return hd+st+`<section class="card rg-end"><div class="rg-stars">${[1,2,3].map(i=>`<span class="${i<=star?'on':''}">★</span>`).join('')}</div>
     <b class="num">${RG.ok} / 10</b><p>${RG.ok>=9?'สุดยอด! เซียนปริศนา':RG.ok>=6?'เก่งมาก!':RG.ok>=3?'ดีแล้ว ลองอีกรอบนะ':'ไม่เป็นไร ลองใหม่อีกครั้ง'}</p>
-    ${RG.score>=RG.best&&RG.score>0?'<p class="rg-new">ทำสถิติใหม่!</p>':''}<div class="acts" style="justify-content:center"><button class="btn" data-act="rgAgain">${ic('play')} เล่นอีกรอบ</button></div></section>`; }
+    ${RG.score>=RG.best&&RG.score>0?'<p class="rg-new">ทำสถิติใหม่!</p>':''}<div class="acts" style="justify-content:center"><button class="btn" data-act="rgAgain">${ic('play')} เล่นอีกรอบ</button></div></section>${board('riddle')}`; }
   const {x,o}=RG.q[RG.i],ans=RG.pick!=null,th=LANG==='th';
   return hd+st+`<section class="card rg">
     <div class="rg-top"><span class="rg-n">ข้อ ${RG.i+1} / 10</span><span class="rg-bar"><i style="width:${(RG.i+(ans?1:0))*10}%"></i></span></div>
@@ -1970,7 +2190,25 @@ function vRiddle(){
       <button class="ib sm" data-act="say" data-t="${esc(x.aen)}" aria-label="ฟังเสียง">${ic('vol')}</button></div>
       <div class="acts" style="justify-content:center"><button class="btn" data-act="rgNext">${RG.i<9?'ข้อถัดไป':'ดูผล'} ${ic('r')}</button></div>`
     :`<div class="acts" style="justify-content:center"><button class="btn ghost" data-act="rgHint" ${RG.hints&&!RG.hid.length?'':'disabled'}>${ic('bulb')} ตัดตัวเลือก (เหลือ ${RG.hints})</button></div>`}</section>
-    <p class="note" style="margin:0 18px">ตอบถูกได้ 10 คะแนน · ถูกติดกันได้โบนัสเพิ่ม · ไม่ใช้ตัวช่วยได้อีก 5</p>`;
+    <p class="note" style="margin:0 18px">ตอบถูกได้ 10 คะแนน · ถูกติดกันได้โบนัสเพิ่ม · ไม่ใช้ตัวช่วยได้อีก 5</p>${board('riddle')}`;
+}
+/* picture ↔ English word memory game */
+const MG={cards:[],open:[],got:new Set(),moves:0,t0:0,t:0,iv:null,done:false,lock:false,best:+(ls.get('mg-best')||0),n:6};
+function mgNew(){ const it=RID.items.slice().sort(()=>Math.random()-.5).slice(0,MG.n);
+  MG.cards=it.flatMap(x=>[{k:x.i,p:1,x},{k:x.i,p:0,x}]).sort(()=>Math.random()-.5);
+  Object.assign(MG,{open:[],got:new Set(),moves:0,t0:0,t:0,done:false,lock:false}); clearInterval(MG.iv); MG.iv=null; }
+const mgTime=ms=>{ const s=Math.floor(ms/1000); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+function vMatch(){
+  const hd=`<header class="hero sm"><div class="toprow"><button class="ib" data-act="go" data-v="free" aria-label="กลับ">${ic('l')}</button><h1>จับคู่คำศัพท์</h1></div></header>`;
+  if(!window.RID){ if(!RG.loading){ RG.loading=true; loadScript('riddles.js').then(()=>{ RG.loading=false; if(view==='match') render(); }).catch(()=>{ RG.loading=false; toast('โหลดเกมไม่ได้ ลองใหม่อีกครั้ง','err'); }); } return hd+`<section class="card">${skel(3)}</section>`; }
+  if(!MG.cards.length) mgNew();
+  const st=`<section class="card stats"><div><b id="mgT">${mgTime(MG.t)}</b><span>เวลา</span></div><div><b>${MG.moves}</b><span>ครั้งที่เปิด</span></div><div><b>${MG.best?mgTime(MG.best):'–'}</b><span>เร็วที่สุด</span></div></section>`;
+  const cards=MG.cards.map((c,i)=>{ const up=MG.open.includes(i)||MG.got.has(c.k);
+    return `<button class="mg ${up?'up':''} ${MG.got.has(c.k)?'got':''}" data-act="mgFlip" data-i="${i}" ${up?'disabled':''} aria-label="${up?esc(c.x.aen):'?'}"><span class="mgb">${c.p?`<svg viewBox="0 0 32 32">${RID.icons[c.k]}</svg>`:`<span class="mgw">${esc(c.x.aen)}</span>`}</span><span class="mgf">XD</span></button>`; }).join('');
+  return hd+st+`<section class="card"><p class="note" style="margin-top:0">เปิดการ์ดทีละ 2 ใบ จับคู่ภาพกับคำศัพท์ภาษาอังกฤษให้ครบ ${MG.n} คู่</p><div class="mgg">${cards}</div>
+  ${MG.done?`<div class="won" style="margin-top:14px"><b class="num" style="font-size:22px;color:var(--green)">ครบทุกคู่!</b><p style="margin:6px 0">${mgTime(MG.t)} · ${MG.moves} ครั้ง${MG.t&&MG.t===MG.best?' · สถิติใหม่!':''}</p>
+  <div class="acts" style="justify-content:center"><button class="btn" data-act="mgAgain">${ic('play')} เล่นอีกรอบ</button></div></div>`:`<div class="acts" style="justify-content:center"><button class="btn ghost sm" data-act="mgAgain">สับการ์ดใหม่</button></div>`}</section>
+  ${MG.got.size?`<section class="card"><h2>คำที่จับคู่ได้</h2>${MG.cards.filter(c=>c.p&&MG.got.has(c.k)).map(c=>`<button class="row" data-act="say" data-t="${esc(c.x.aen)}"><span class="bub mgi"><svg viewBox="0 0 32 32">${RID.icons[c.k]}</svg></span><span class="t"><b>${esc(c.x.aen)}</b><small>${esc(c.x.ath)}</small></span>${ic('vol')}</button>`).join('')}</section>`:''}`;
 }
 /* English fables reader */
 const SR={read:ls.get('s-rd')!=='0',mean:ls.get('s-mn')!=='0',id:null};
@@ -2149,14 +2387,20 @@ function pushScore(add){
   cur.score+=add; cur.words+=1; G.wk=cur;
   clearTimeout(scoreT); scoreT=setTimeout(()=>{ api.set('scores',T.me.uid+'_'+w,{uid:T.me.uid,name:T.me.name,team:T.me.team||'',week:w,score:Math.round(G.wk.score),words:G.wk.words,at:Date.now()}).catch(e=>console.warn('score',e)); },1200);
 }
-function board(){
-  const w=weekKey(),mine=G.wk&&G.wk.week===w?G.wk:null;
-  let L=T.scores.filter(s=>s.week===w).map(s=>s.uid===T.me.uid&&mine?{...s,score:mine.score,words:mine.words}:s);
+function rPush(add){
+  if(!T.me) return; const w=weekKey(),c=T.rscores.find(x=>x.uid===T.me.uid&&x.week===w),cur=RG.wk&&RG.wk.week===w?RG.wk:{week:w,score:c?num(c.score):0,words:c?num(c.words):0};
+  cur.score+=add; cur.words+=1; RG.wk=cur;
+  clearTimeout(RG.st); RG.st=setTimeout(()=>{ api.set('rscores',T.me.uid+'_'+w,{uid:T.me.uid,name:T.me.name,team:T.me.team||'',week:w,score:Math.round(cur.score),words:cur.words,at:Date.now()}).catch(e=>console.warn('rscore',e)); },1200);
+}
+function board(kind){
+  const R=kind==='riddle',src=R?T.rscores:T.scores,wkS=R?RG.wk:G.wk;
+  const w=weekKey(),mine=wkS&&wkS.week===w?wkS:null;
+  let L=src.filter(s=>s.week===w).map(s=>s.uid===T.me.uid&&mine?{...s,score:mine.score,words:mine.words}:s);
   if(mine&&!L.find(s=>s.uid===T.me.uid)) L.push({uid:T.me.uid,name:T.me.name,team:T.me.team,score:mine.score,words:mine.words});
   L.sort((a,b)=>num(b.score)-num(a.score)); const me=L.findIndex(s=>s.uid===T.me.uid);
   const medal=i=>i<3?`<span class="rk r${i+1}">${i+1}</span>`:`<span class="rk">${i+1}</span>`;
   return `<section class="card"><div class="hd"><h2>อันดับสัปดาห์นี้</h2><small class="note" style="margin:0">${me>=0?'คุณอยู่อันดับ '+(me+1):''}</small></div>
-  ${L.length?L.slice(0,10).map((s,i)=>`<div class="row lb ${s.uid===T.me.uid?'me':''}">${medal(i)}<span class="t"><b>${esc(nm(s.uid,s.name))}</b><small>${esc(s.team||'')} · ${num(s.words)} คำ</small></span><b class="num">${num(s.score)}</b></div>`).join(''):'<div class="empty">ยังไม่มีใครเล่นสัปดาห์นี้ ทายถูกข้อแรกขึ้นอันดับ 1 เลย</div>'}
+  ${L.length?L.slice(0,10).map((s,i)=>`<div class="row lb ${s.uid===T.me.uid?'me':''}">${medal(i)}<span class="t"><b>${esc(nm(s.uid,s.name))}</b><small>${esc(s.team||'')} · ${num(s.words)} ${R?'ข้อ':'คำ'}</small></span><b class="num">${num(s.score)}</b></div>`).join(''):'<div class="empty">ยังไม่มีใครเล่นสัปดาห์นี้ ทายถูกข้อแรกขึ้นอันดับ 1 เลย</div>'}
   <p class="note">รีเซ็ตทุกวันจันทร์ · คะแนนรวมทุกทีม</p></section>`;
 }
 
@@ -2240,7 +2484,7 @@ document.addEventListener('visibilitychange',()=>{
 
 /* ================= personal vs team ================= */
 const isTeam = () => !!T.me && T.me.role!=='pending';
-const PERSONAL_VIEWS = ['home','leavetab','speed','riddle','money','free','game','stories','story','exam','quiz','more'];
+const PERSONAL_VIEWS = ['home','leavetab','speed','riddle','match','money','free','game','stories','story','exam','quiz','more'];
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function appBtn([a,v,l,i,c,b,sub]){
   return `<button class="app" data-act="${a}" data-v="${esc(v)}" data-k="${esc(v)}" data-type="${esc(v)}"${sub?` data-sub="${sub}"`:''}><span class="ic ${c}">${ic(i)}</span><span class="al">${l}</span>${b?`<span class="dot">${b>99?'99+':b}</span>`:''}</button>`;
@@ -2471,7 +2715,8 @@ function vMoney(){
   <tr><td><b>รวมรายได้</b></td><td>${money(r.gross)}</td></tr>
   <tr><td>หักประกันสังคม<small>${s.sso?`${s.ssoRate}% สูงสุด ${money(s.ssoCap)}`:'ปิดอยู่'}</small></td><td class="neg">−${money(r.sso)}</td></tr>
   <tr class="tot"><td>รับสุทธิ (ประมาณ)</td><td class="pos">${money(r.net)}</td></tr></table>
-  <p class="note">ค่าแรงต่อชั่วโมง ${H} ฿ · ตัวเลขเป็นการประมาณ ยอดจริงขึ้นกับสลิปบริษัท</p></section>
+  <p class="note">ค่าแรงต่อชั่วโมง ${H} ฿ · ตัวเลขเป็นการประมาณ ยอดจริงขึ้นกับสลิปบริษัท</p>
+  <div class="acts"><button class="btn" data-act="slipPdf">${ic('dl')} ดาวน์โหลดสลิป PDF</button></div></section>
   <section class="card"><h2>เงินคงเหลือรอบนี้</h2><table class="slip"><tr><td>เงินเดือนสุทธิ (ประมาณ)</td><td>${money(r.net)}</td></tr><tr><td>รายรับอื่น</td><td class="pos">+${money(r.inc)}</td></tr><tr><td>รายจ่าย</td><td class="neg">−${money(r.exp)}</td></tr>
   <tr class="tot"><td>คงเหลือ</td><td class="${r.left<0?'neg':'pos'}">${money(r.left)}</td></tr></table></section>
   <section class="card"><h2>รายจ่ายตามหมวด</h2>${cl.length?cl.map(([c,v])=>`<div style="margin:10px 0"><div class="hd" style="margin:0"><span>${escR(c)}</span><b class="num">${money(v)}</b></div><div class="bar"><i style="width:${Math.max(3,v/mx*100)}%"></i></div></div>`).join(''):'<div class="empty">ยังไม่มีรายจ่ายในรอบนี้</div>'}</section>`;
@@ -2594,9 +2839,10 @@ function vMore(){
   const me=T.me,pa=pendingAppr().length;
   const items=isTeam()?[['go','team','cal','ตารางกะ/ทีม',0],['go','leave','plane','ลางาน',0],['go','ot','clock','ขออนุมัติ OT',0],['go','posts','mega','ประกาศ',0]]:[];
   if(isLead()) items.push(['go','approve','check','รออนุมัติ',pa],['go','members','users',isAdmin()?'จัดการสมาชิก':'สมาชิกทีม',isAdmin()?T.users.filter(u=>u.role==='pending'&&u.mode!=='personal').length:0]);
-  items.push(['go','speed','gauge','ทดสอบความเร็วเน็ต',0],['theme','','moon','โหมดกลางคืน',0],['lang','','globe','ภาษา',0],['mset','','gear','ตั้งค่าเงินเดือน & OT',0],['pinChange','','wallet',M.pin?'เปลี่ยน PIN เงินเดือน':'ตั้ง PIN เงินเดือน',0],['backup','','dl','สำรอง/กู้คืนข้อมูลเงิน',0],['install','','dl','ติดตั้งแอปลงมือถือ',0],['profile','','users','แก้ชื่อที่แสดง',0]);
+  if(isLead()) items.push(['go','dash','chart','แดชบอร์ดทีม',0]);
+  items.push(['notif','','bell','แจ้งเตือนในมือถือ',0],['go','speed','gauge','ทดสอบความเร็วเน็ต',0],['theme','','moon','โหมดกลางคืน',0],['lang','','globe','ภาษา',0],['mset','','gear','ตั้งค่าเงินเดือน & OT',0],['pinChange','','wallet',M.pin?'เปลี่ยน PIN เงินเดือน':'ตั้ง PIN เงินเดือน',0],['backup','','dl','สำรอง/กู้คืนข้อมูลเงิน',0],['install','','dl','ติดตั้งแอปลงมือถือ',0],['profile','','users','แก้ชื่อที่แสดง',0]);
   return `<header class="hero sm"><div class="toprow"><span class="av">${initial(me.name)}</span><div class="who"><b>${esc(me.name)}</b><small>${esc(me.email)}</small><span class="tag"><i></i>${isTeam()?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div></div></header>
-  ${demoBanner()}<section class="card">${items.map(([a,v,i,l,b])=>`<button class="row" data-act="${a}" data-v="${v}"><span class="bub">${ic(i)}</span><span class="t"><b>${l}</b></span>${b?`<span class="st rejected">${b}</span>`:''}${a==='theme'?`<span class="sw ${applyTheme()?'on':''}" role="switch" aria-checked="${applyTheme()}"></span>`:ic('r')}</button>`).join('')}</section>
+  ${demoBanner()}<section class="card">${items.map(([a,v,i,l,b])=>`<button class="row" data-act="${a}" data-v="${v}"><span class="bub">${ic(i)}</span><span class="t"><b>${l}</b></span>${b?`<span class="st rejected">${b}</span>`:''}${a==='theme'?`<span class="sw ${applyTheme()?'on':''}" role="switch" aria-checked="${applyTheme()}"></span>`:a==='notif'?`<span class="sw ${NOTIF.on()?'on':''}" role="switch" aria-checked="${NOTIF.on()}"></span>`:ic('r')}</button>`).join('')}</section>
   <section class="card"><button class="row" data-act="logout"><span class="bub out">${ic('out2')}</span><span class="t"><b>${DEMO?'สลับผู้ใช้ (โหมดทดลอง)':'ออกจากระบบ'}</b></span></button></section>`;
 }
 function installSheet(){
@@ -2640,8 +2886,22 @@ const ARMED={
   mClear:()=>{ M.work={}; M.tx=[]; delete M.sample; mSave(); toast('ล้างข้อมูลตัวอย่างแล้ว'); }
 };
 const ACT={
+  notif:()=>notifToggle(),
+  quota:()=>quotaSheet(),
+  dsM:d=>{ const [y,m]=DS.m.split('-').map(Number),x=new Date(y,m-1+(+d.d),1); DS.m=ymd(x).slice(0,7); render(); },
+  slipPdf:(d,el)=>slipPdf(el),
+  mgFlip:d=>{ const i=+d.i,c=MG.cards[i]; if(MG.lock||MG.done||MG.open.includes(i)||MG.got.has(c.k)) return;
+    if(!MG.t0){ MG.t0=Date.now(); MG.iv=setInterval(()=>{ MG.t=Date.now()-MG.t0; const e=document.getElementById('mgT'); if(e) e.textContent=mgTime(MG.t); if(view!=='match'){ clearInterval(MG.iv); MG.iv=null; } },500); }
+    MG.open.push(i);
+    if(MG.open.length===2){ MG.moves++; const [a,b]=MG.open.map(j=>MG.cards[j]);
+      if(a.k===b.k&&a.p!==b.p){ MG.got.add(a.k); MG.open=[]; try{ navigator.vibrate&&navigator.vibrate(25); }catch(e){} try{ const u=new SpeechSynthesisUtterance(a.x.aen); u.lang='en-US'; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){}
+        if(MG.got.size===MG.n){ MG.done=true; MG.t=Date.now()-MG.t0; clearInterval(MG.iv); MG.iv=null; if(!MG.best||MG.t<MG.best){ MG.best=MG.t; ls.set('mg-best',MG.t); } } }
+      else { MG.lock=true; setTimeout(()=>{ MG.open=[]; MG.lock=false; if(view==='match') render(); },900); } }
+    render(); },
+  mgAgain:()=>{ mgNew(); render(); },
   rgPick:d=>{ if(RG.pick!=null) return; const k=+d.k,{x,o}=RG.q[RG.i]; RG.pick=k;
     if(o[k].i===x.i){ RG.ok++; RG.streak++; RG.score+=10+Math.min(RG.streak-1,5)*2+(RG.hid.length?0:5); try{ navigator.vibrate&&navigator.vibrate(20); }catch(e){} } else { RG.streak=0; try{ navigator.vibrate&&navigator.vibrate([40,40,40]); }catch(e){} }
+    if(o[k].i===x.i) rPush(10+Math.min(RG.streak-1,5)*2+(RG.hid.length?0:5));
     if(RG.score>RG.best){ RG.best=RG.score; ls.set('rg-best',RG.best); } render(); },
   rgNext:()=>{ if(RG.i<9){ RG.i++; RG.pick=null; RG.hid=[]; } else RG.done=true; render(); scrollTo(0,0); },
   rgHint:()=>{ if(!RG.hints||RG.hid.length) return; const {x,o}=RG.q[RG.i]; RG.hid=o.map((y,k)=>y.i===x.i?-1:k).filter(k=>k>=0).sort(()=>Math.random()-.5).slice(0,2); RG.hints--; render(); },

@@ -1,4 +1,4 @@
-const CACHE = 'teamhub-v17';
+const CACHE = 'teamhub-v18';
 const CORE = ['./', './index.html', './install.html', './leisure.js', './exams.js', './riddles.js', './logo-gamer.svg', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -32,4 +32,14 @@ self.addEventListener('fetch', e => {
       return hit || net;
     })
   );
+});
+
+// tapping a notification opens the app on the right page
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const v = (e.notification.data && e.notification.data.v) || 'home';
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) { if ('focus' in c) { c.postMessage({ go: v }); return c.focus(); } }
+    return self.clients.openWindow('./?v=' + encodeURIComponent(v));
+  }));
 });

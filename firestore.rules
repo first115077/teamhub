@@ -179,6 +179,22 @@ service cloud.firestore {
                     && str(d().name, 40) && str(d().team, 40);
     }
 
+    // Riddle game weekly scores: same rules as the word game
+    match /rscores/{id} {
+      allow read: if signedIn() && exists(userDoc(request.auth.uid));
+      allow create, update: if signedIn() && exists(userDoc(request.auth.uid)) && d().uid == request.auth.uid
+                    && id == request.auth.uid + '_' + d().week
+                    && d().score is int && d().score >= 0 && d().score <= 1000000
+                    && d().words is int && d().words >= 0
+                    && str(d().name, 40) && str(d().team, 40);
+    }
+
+    // Company settings (leave quota): team members read, admin writes
+    match /settings/{id} {
+      allow read: if active();
+      allow write: if isAdmin() && id in ['leave'] && d().q is map && d().q.size() <= 10;
+    }
+
     // Personal pay data: owner only (admins cannot see it)
     match /money/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
