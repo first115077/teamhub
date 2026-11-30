@@ -285,6 +285,12 @@ service cloud.firestore {
       allow delete: if isAdmin() || (active() && myTeam(resource.data.team) && (resource.data.by == request.auth.uid || isLead()));
     }
 
+    // Personal planner (to-dos, routines, daily notes): owner only
+    match /plan/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid && str(d().json, 900000);
+    }
+
     // Personal pay data: owner only (admins cannot see it)
     match /money/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
