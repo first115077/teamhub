@@ -3,9 +3,17 @@
 // Needs the repository secret FIREBASE_SA (Firebase service-account JSON).
 import admin from 'firebase-admin';
 
-const SA = process.env.FIREBASE_SA;
-if (!SA) { console.log('FIREBASE_SA secret is not set yet - nothing to do.'); process.exit(0); }
-admin.initializeApp({ credential: admin.credential.cert(JSON.parse(SA)) });
+// Problems are reported as GitHub annotations (visible on the run page) without printing any secret content.
+const fail = msg => { console.log('::error title=notify::' + String(msg).replace(/\r?\n/g, ' ')); process.exit(1); };
+process.on('unhandledRejection', e => fail(`${e && e.code ? e.code + ': ' : ''}${e && e.message ? e.message : e}`));
+const SA = (process.env.FIREBASE_SA || '').trim();
+if (!SA) { console.log('::warning title=notify::FIREBASE_SA secret is not set yet - nothing to do.'); process.exit(0); }
+let sa;
+try { sa = JSON.parse(SA); } catch (e) { fail(`FIREBASE_SA is not valid JSON (length ${SA.length}, starts with "${SA[0]}", ends with "${SA[SA.length - 1]}"). Copy the whole service-account file from { to }.`); }
+const missing = ['project_id', 'private_key', 'client_email'].filter(k => !sa[k]);
+if (missing.length) fail('FIREBASE_SA is missing: ' + missing.join(', ') + '. Use the file from Project settings > Service accounts > Generate new private key.');
+console.log('project:', sa.project_id);
+try { admin.initializeApp({ credential: admin.credential.cert(sa) }); } catch (e) { fail('Could not read the private key in FIREBASE_SA: ' + (e.code || e.message)); }
 const db = admin.firestore();
 const now = Date.now();
 const MAX_GAP = 60 * 60 * 1000; // after a long pause, only look back one hour
@@ -30,7 +38,7 @@ const clip = (s, n = 120) => String(s || '').slice(0, n);
 
 const metaRef = db.doc('meta/notify');
 const meta = (await metaRef.get()).data();
-if (!meta) { await metaRef.set({ last: now }); console.log('First run: starting from now.'); process.exit(0); }
+if (!meta) { await metaRef.set({ last: now }); console.log('::notice title=notify::First run OK (project ' + sa.project_id + '). Starting from now.'); process.exit(0); }
 const last = Math.max(Number(meta.last) || 0, now - MAX_GAP);
 
 const since = async (col, field) =>
@@ -100,4 +108,4 @@ for (const m of out) {
   }
 }
 await metaRef.set({ last: now, sent, at: new Date(now).toISOString() });
-console.log(`events=${out.length} sent=${sent} removedTokens=${dropped}`);
+console.log(`::notice title=notify::events=${out.length} sent=${sent} removedTokens=${dropped}`);
