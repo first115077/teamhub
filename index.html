@@ -664,8 +664,45 @@ details.mg2[open]{border-color:color-mix(in srgb,var(--n2) 45%,transparent)}deta
 
 .joinf{display:flex;gap:8px}.joinf input{flex:1;font:700 22px "Chakra Petch",sans-serif;letter-spacing:6px;text-align:center}
 .pgame .pgh{display:flex;gap:14px;align-items:center}.pge{font-size:38px;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:var(--soft);flex:none}
-.pgame small{color:var(--mute)}.pgame .acts{display:grid;grid-template-columns:1fr;gap:8px}.pgame .acts .btn{width:100%;justify-content:center}#joinIn::placeholder{letter-spacing:0;font-size:16px}
-.pg-c4 .pge{box-shadow:0 0 18px -6px #ef4444}.pg-quiz .pge{box-shadow:0 0 18px -6px #facc15}.pg-draw .pge,.pg-solo .pge{box-shadow:0 0 18px -6px #ec4899}
+.pgame small{color:var(--mute)}.dmw{margin:12px 10px 0;padding:10px;border-radius:22px;background:radial-gradient(120% 90% at 50% 30%,#1f8a55,#0b4a2e 60%,#06301e);border:6px solid #7a4a22;box-shadow:inset 0 0 40px #0008,0 0 24px -8px #22c55e66;color:#fff}
+.dmops{display:flex;gap:6px}.dmo{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:14px;background:#0006;border:1.5px solid #ffffff22}
+.dmo.on{border-color:#facc15;box-shadow:0 0 14px -2px #facc15}.dmf{font-size:22px;line-height:1}.dmon{flex:1;min-width:0;display:flex;flex-direction:column}
+.dmon b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dmon small{font-size:11px;opacity:.75}
+.dmcn{flex:none;min-width:26px;height:34px;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:repeating-linear-gradient(45deg,#b91c1c,#b91c1c 4px,#7f1d1d 4px,#7f1d1d 8px);border:2px solid #fff}
+.dmtb{margin-top:10px}.dmrow{display:flex;gap:10px;align-items:center}
+.dmstock{position:relative;flex:none}.cdb{display:block;width:40px;height:58px;border-radius:7px;border:2px solid #fff;background:repeating-linear-gradient(45deg,#1d4ed8,#1d4ed8 4px,#1e3a8a 4px,#1e3a8a 8px);box-shadow:3px 3px 0 #fff4,6px 6px 0 #fff2}
+.dmstock b{position:absolute;top:-9px;right:-9px;min-width:24px;height:24px;border-radius:12px;background:#dc2626;color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px}
+.dmpile{flex:1;display:flex;overflow-x:auto;padding:14px 4px 6px 8px;scrollbar-width:none;min-height:76px;border-radius:12px;background:#0003}.dmpile::-webkit-scrollbar{display:none}
+.dmpile .cd+.cd{margin-left:-8px}
+.dmmelds{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:200px;overflow-y:auto;padding:2px}
+.dmmd{display:flex;align-items:center;padding:4px 6px 4px 4px;border-radius:10px;background:#0005;border:1.5px solid transparent}.dmmd .cd+.cd{margin-left:-11px}.dmmo{font-size:14px;margin-right:3px}
+.dmmd.ok{border-color:#facc15;animation:dmglow .8s infinite alternate}@keyframes dmglow{from{box-shadow:0 0 14px #facc15}to{box-shadow:0 0 3px #facc1555}}
+.card .dmmd{background:color-mix(in srgb,var(--n2) 10%,transparent)}
+.dmnone{color:#ffffffaa;font-size:13px;margin:6px 2px}
+.dmst{margin-top:10px;padding:10px 12px;border-radius:12px;background:#0007;display:flex;flex-direction:column;gap:3px;font-size:14px;min-height:48px;line-height:1.45}
+.dmst small{opacity:.8;font-size:12.5px}.dmst.me{border:1.5px solid #facc15aa}
+.dmthink::after{content:'';display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#facc15;animation:dmglow .6s infinite alternate}
+.dmme{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:12.5px}.dmme .lnk{color:#fde68a;flex:none}
+.dmh{display:flex;flex-wrap:wrap;padding:18px 2px 4px 18px;row-gap:12px}.dmh .cd{margin-left:-16px}
+.dmact{display:grid;grid-template-columns:1fr 1fr 56px;gap:8px;margin-top:12px}.dmact .btn{min-height:50px;font-size:18px;width:100%}
+.btn.dmdisc{background:linear-gradient(90deg,#dc2626,#f97316)}
+.dmsc{margin:10px 0 2px;color:#ffffffcc;font-size:12px;text-align:center}
+.cd{position:relative;flex:none;width:46px;height:66px;border-radius:7px;background:linear-gradient(#fff,#eef2f7);border:1px solid #94a3b8;color:#111827;display:block;padding:3px 0 0 3px;box-shadow:0 2px 5px #0007;font-family:"Chakra Petch",Prompt,sans-serif;transition:transform .12s,box-shadow .12s;text-align:left;overflow:hidden}
+.cd .cx{display:flex;flex-direction:column;align-items:center;width:20px;line-height:1}.cd .cx b{font-size:16px;font-weight:700;letter-spacing:-1px}.cd .cx i{font-style:normal;font-size:15px;margin-top:1px}
+.cd u{position:absolute;right:4px;bottom:3px;text-decoration:none;font-size:22px;line-height:1}
+.cd.rd{color:#dc2626}.cd.sp{border:2px solid #f59e0b;box-shadow:0 0 9px #f59e0bcc}
+.cd em{position:absolute;top:2px;right:3px;font-style:normal;font-size:9px;font-weight:800;color:#b45309}
+.cd.sel{transform:translateY(-14px);box-shadow:0 0 0 3px #22d3ee,0 6px 14px #0008}
+.cd.s{width:36px;height:52px;padding:2px 0 0 2px}.cd.s .cx{width:16px}.cd.s .cx b{font-size:13px}.cd.s .cx i{font-size:12px}.cd.s u{font-size:16px;right:3px;bottom:2px}.cd.s em{display:none}
+.cd.xs{width:28px;height:40px;padding:2px 0 0 1px;border-radius:5px}.cd.xs .cx{width:14px}.cd.xs .cx b{font-size:11px}.cd.xs .cx i{font-size:10px}.cd.xs u,.cd.xs em{display:none}
+.cd.hd::before{content:'⭐';position:absolute;top:-10px;left:-5px;font-size:13px}
+.cd.pk{transform:translateY(-10px);box-shadow:0 0 0 3px #22d3ee,0 4px 10px #0008}.cd.tk{transform:translateY(-5px);box-shadow:0 0 0 2px #22d3ee99}
+.cd.top:not(.pk):not(.tk){box-shadow:0 0 0 2px #fde68a,0 2px 5px #0007}
+.dmres .slip th{font-size:11px;color:var(--mute);font-weight:600;text-align:right;padding:4px 2px}.dmres .slip td{padding:8px 2px}.dmres .slip td:first-child{text-align:left}.dmres .slip td small{display:block}
+.dmleft{margin-top:12px;display:grid;gap:8px}.dmleft div{display:flex;align-items:center;flex-wrap:wrap;gap:3px}.dmleft>div>span{font-size:12px;color:var(--mute);margin-right:6px;width:100%}
+.dmrules p{margin:0 0 10px;line-height:1.65}
+.pgame .acts{display:grid;grid-template-columns:1fr;gap:8px}.pgame .acts .btn{width:100%;justify-content:center}#joinIn::placeholder{letter-spacing:0;font-size:16px}
+.pg-c4 .pge{box-shadow:0 0 18px -6px #ef4444}.pg-quiz .pge{box-shadow:0 0 18px -6px #facc15}.pg-draw .pge,.pg-solo .pge{box-shadow:0 0 18px -6px #ec4899}.pg-dm .pge{box-shadow:0 0 18px -6px #22c55e}
 .rcode{margin-left:auto;font:700 16px "Chakra Petch",sans-serif;letter-spacing:3px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
 .lobby{text-align:center}.bigcode{font:700 52px "Chakra Petch",sans-serif;letter-spacing:12px;margin:6px 0 14px;background:linear-gradient(90deg,var(--n1),var(--n2),var(--n3));-webkit-background-clip:text;background-clip:text;color:transparent}
 .waitdots{display:flex;gap:8px;justify-content:center;margin:18px 0 4px}.waitdots i{width:12px;height:12px;border-radius:50%;background:var(--n2);animation:wd 1.2s infinite}.waitdots i:nth-child(2){animation-delay:.2s}.waitdots i:nth-child(3){animation-delay:.4s}
@@ -1631,6 +1668,7 @@ const D = {
 'สรุป OT ทีม':['Team OT summary','团队加班汇总'],
 'วันตัดรอบเงินเดือน (วันสุดท้ายของรอบ)':['Pay cut-off day (last day of the period)','工资截止日（周期最后一天）'],
 'สิ้นเดือน (รอบ 1 – สิ้นเดือน)':['End of month (period 1 – end of month)','月底（1日 – 月底）'],
+'ดัมมี่':['Dummy','Dummy 拉米'],
 'รวม':['Total','合计'],
 'แชท':['Chat','聊天'],
 'โดย':['by','由'],
@@ -2208,10 +2246,10 @@ function render(){
   if(view==='money'&&!PIN.ok) view='home';
   if(!isTeam()&&!PERSONAL_VIEWS.includes(view)) view='home';
   const qv=$('#qIn')?$('#qIn').value:'',qf=document.activeElement&&document.activeElement.id==='qIn';
-  const V={otdash:vOtDash,exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,party:vParty,room:vRoom,c4local:vC4Local,draw:vDraw,quotes:vQuotes,quote:vQuote,g2048:v2048,planner:vPlanner,repair:vRepair,machine:vMachine,speed:vSpeed,riddle:vRiddle,match:vMatch,dash:vDash,zh:vZh,zhgame:vZhGame,zhlesson:vZhLesson,zhstory:vZhStory,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
+  const V={dummy:vDummy,otdash:vOtDash,exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,party:vParty,room:vRoom,c4local:vC4Local,draw:vDraw,quotes:vQuotes,quote:vQuote,g2048:v2048,planner:vPlanner,repair:vRepair,machine:vMachine,speed:vSpeed,riddle:vRiddle,match:vMatch,dash:vDash,zh:vZh,zhgame:vZhGame,zhlesson:vZhLesson,zhstory:vZhStory,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
-  main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view); try{ if(view==='draw'||view==='room') drawAfter(); if(view==='otdash') odFilter(OD.q); }catch(e){}
+  main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view); try{ if(view==='draw'||view==='room') drawAfter(); if(view==='otdash') odFilter(OD.q); if(view==='dummy'&&window.DMY) DMY.after(); }catch(e){}
   if(render.lastView!==view){ main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); }
   const qi=$('#qIn'); if(qi&&qv){ qi.value=qv; } if(qi&&qf) qi.focus();
   nav.hidden=false;
@@ -2277,7 +2315,7 @@ function vHome(){
   const teamApps=[['go','repair','แจ้งซ่อม','wrench','c-red',T.repairs.filter(r=>r.status==='open').length],['go','tasks','ส่งงาน/มอบหมาย','clip','c-indigo',myOpen()],['go','ot','ขอ OT','clock','c-amber',0],['go','leave','ยื่นลา','plane','c-violet',0],['go','chat','แชท','chat','c-blue',unread()],['go','team','ตารางกะ','cal','c-teal',swW],['go','posts','ประกาศ','mega','c-red',0]];
   if(isLead()) teamApps.push(['go','approve','อนุมัติ','check','c-green',pa],['go','otdash','สรุป OT ทีม','clock','c-amber',0],['go','dash','แดชบอร์ด','chart','c-indigo',0]);
   if(isAdmin()) teamApps.push(['go','members','สมาชิก','users','c-slate',pendU]);
-  const learn=[['go','party','เล่นกับเพื่อน','users','c-violet',0],['go','draw','วาดตามคำบอก','img','c-pink',0],['go','g2048','2048','grid','c-amber',0],['go','zh','ภาษาจีน','chat','c-red',0],['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','match','จับคู่คำ','swap','c-violet',0],['go','speed','เทสเน็ต','gauge','c-teal',0],['go','game','เกมทายคำ','spark','c-indigo',0],['go','exam','ข้อสอบอังกฤษ','check','c-amber',0],['go','stories','นิทาน','clip','c-green',0],['go','free','คำศัพท์วันนี้','globe','c-blue',0]];
+  const learn=[['go','dummy','ดัมมี่','spark','c-green',0],['go','party','เล่นกับเพื่อน','users','c-violet',0],['go','draw','วาดตามคำบอก','img','c-pink',0],['go','g2048','2048','grid','c-amber',0],['go','zh','ภาษาจีน','chat','c-red',0],['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','match','จับคู่คำ','swap','c-violet',0],['go','speed','เทสเน็ต','gauge','c-teal',0],['go','game','เกมทายคำ','spark','c-indigo',0],['go','exam','ข้อสอบอังกฤษ','check','c-amber',0],['go','stories','นิทาน','clip','c-green',0],['go','free','คำศัพท์วันนี้','globe','c-blue',0]];
   const p=team?posts()[0]:null, mine=T.tasks.filter(t=>t.assignee===me.uid&&t.status!=='done').sort((a,b)=>String(a.due).localeCompare(String(b.due)));
   return `<header class="hero"><div class="toprow">${av(userOf(me.uid)||me)}<div class="who"><small>สวัสดีครับ</small><b>${esc(me.name)}</b><span class="tag"><i></i>${team?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div>
   <button class="ib" data-act="lang" aria-label="ภาษา" style="font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button>${team?`<button class="ib" data-act="go" data-v="${isLead()?'approve':'tasks'}" aria-label="การแจ้งเตือน">${ic('bell')}${(isLead()?pa:myOpen())?`<span class="dot">${isLead()?pa:myOpen()}</span>`:''}</button>`:''}</div></header>
@@ -2823,6 +2861,7 @@ function vFree(){
   return `<header class="hero sm"><div class="toprow"><h1>ยามว่าง</h1></div></header>
   ${xpCard(true)}${quoteDaily()}${dwCard()}
   <section class="card">
+  <button class="row" data-act="go" data-v="dummy"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-green">${ic('spark')}</span></span><span class="t"><b>ดัมมี่</b><small>${L3('เกมไพ่ดัมมี่ เล่นกับบอท 1–3 คน มีสเปโต หัว โง่ น็อค','Thai Dummy card game against 1–3 bots','泰式 Dummy 纸牌，和 1–3 个机器人对战')}</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="party"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-violet">${ic('users')}</span></span><span class="t"><b>เล่นกับเพื่อน</b><small>เรียง 4 · แข่งตอบศัพท์ · แข่งวาดรูป สร้างห้องแล้วส่งรหัสให้เพื่อน</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="draw"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-pink">${ic('img')}</span></span><span class="t"><b>วาดตามคำบอก</b><small>จำภาพแล้ววาดให้เหมือน แอปให้คะแนนความเหมือนเต็ม 10</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="quotes"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-pink">${ic('spark')}</span></span><span class="t"><b>คำคมภาษาอังกฤษ</b><small>ฮีลใจ กำลังใจ การทำงาน มีคำอ่านและคำแปลทุกคำ แชร์เป็นรูปได้</small></span>${ic('r')}</button>
@@ -3430,6 +3469,13 @@ const GM={c4:{n:'เรียง 4',e:'🔴',d:'หยอดเหรียญ�
 const ROOM={code:null,un:null,d:null,ok:false,award:''};
 const roomMe=()=>{ const d=ROOM.d; return d&&T.me?(d.host===T.me.uid?1:d.guest===T.me.uid?2:0):0; };
 function needParty(v){ if(window.PARTY) return ''; if(!needParty.l){ needParty.l=1; loadScript('party.js').then(()=>{ needParty.l=0; if(view===v) render(); }).catch(()=>{ needParty.l=0; toast('โหลดเกมไม่ได้ ลองใหม่อีกครั้ง','err'); }); } return `<section class="card">${skel(3)}</section>`; }
+function needDummy(){
+  if(window.DMY&&!needDummy.b){ needDummy.b=1; Object.assign(ACT,DMY.init({get view(){ return view; },ls,L3,esc,ic,toast,rr,render,sheet,addXP})); }
+  if(window.DMY) return '';
+  if(needDummy.f) return `<section class="card"><p>${L3('โหลดเกมไม่ได้','Could not load the game','游戏加载失败')}</p><div class="acts"><button class="btn" data-act="dmRetry">${L3('ลองใหม่','Try again','重试')}</button></div></section>`;
+  if(!needDummy.l){ needDummy.l=1; loadScript('dummy.js').then(()=>{ needDummy.l=0; if(!window.DMY) needDummy.f=1; if(view==='dummy') render(); }).catch(()=>{ needDummy.l=0; needDummy.f=1; if(view==='dummy') render(); }); }
+  return `<section class="card">${skel(3)}</section>`; }
+function vDummy(){ const w=needDummy(); if(w) return head('🃏 '+L3('ดัมมี่','Dummy','Dummy 拉米'))+w; return DMY.view(); }
 function gInit(game,start){
   if(game==='c4') return {b:'0'.repeat(42),turn:start||1,start:start||1,win:0,line:'',last:-1};
   if(game==='quiz') return {q1:0,q2:0,s1:0,s2:0,ok1:0,ok2:0};
@@ -3462,6 +3508,7 @@ function vParty(){
   <section class="card"><h2>มีรหัสห้องจากเพื่อน?</h2><form class="joinf" id="joinF"><input id="joinIn" maxlength="5" placeholder="รหัส 5 ตัว" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase"><button class="btn" type="submit">เข้าห้อง</button></form></section>
   ${Object.entries(GM).map(([k,g])=>`<section class="card pgame pg-${k}"><div class="pgh"><span class="pge">${g.e}</span><div><h2 style="margin:0">${g.n}</h2><small>${g.d}</small></div></div>
   <div class="acts"><button class="btn" data-act="roomNew" data-g="${k}">${ic('users')} สร้างห้องออนไลน์</button>${k==='c4'?`<button class="btn ghost" data-act="go" data-v="c4local">เล่น 2 คนเครื่องเดียว</button>`:''}</div></section>`).join('')}
+  <section class="card pgame pg-dm"><div class="pgh"><span class="pge">🃏</span><div><h2 style="margin:0">ดัมมี่</h2><small>${L3('เล่นกับบอท 1–3 คน · เก็บ เกิด ฝาก ทิ้ง น็อค · สเปโต 50','Play against 1–3 bots · pick up, meld, lay off, knock · speto 50','和 1–3 个机器人对战 · 捡牌 组牌 挂牌 敲牌')}</small></div></div><div class="acts"><button class="btn" data-act="go" data-v="dummy">${L3('เล่นดัมมี่','Play Dummy','开始玩')}</button></div></section>
   <section class="card pgame pg-solo"><div class="pgh"><span class="pge">✏️</span><div><h2 style="margin:0">วาดตามคำบอก (เล่นคนเดียว)</h2><small>5 รูป จำภาพแล้ววาด ให้คะแนนความเหมือนเต็ม 10</small></div></div><div class="acts"><button class="btn" data-act="go" data-v="draw">เริ่มวาด</button></div></section>
   <p class="note" style="margin:0 18px">สร้างห้องแล้วส่งรหัสหรือลิงก์ให้เพื่อน เพื่อนต้องสมัครใช้ Team XD ก่อน (สมัครส่วนตัวก็เล่นได้)</p>`;
 }
@@ -3899,7 +3946,7 @@ document.addEventListener('visibilitychange',()=>{
 
 /* ================= personal vs team ================= */
 const isTeam = () => !!T.me && T.me.role!=='pending';
-const PERSONAL_VIEWS = ['home','party','room','c4local','draw','quotes','quote','g2048','planner','leavetab','speed','riddle','match','zh','zhgame','zhlesson','zhstory','money','free','game','stories','story','exam','quiz','more'];
+const PERSONAL_VIEWS = ['home','dummy','party','room','c4local','draw','quotes','quote','g2048','planner','leavetab','speed','riddle','match','zh','zhgame','zhlesson','zhstory','money','free','game','stories','story','exam','quiz','more'];
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function appBtn([a,v,l,i,c,b,sub]){
   return `<button class="app" data-act="${a}" data-v="${esc(v)}" data-k="${esc(v)}" data-type="${esc(v)}"${sub?` data-sub="${sub}"`:''}><span class="ic ${c}">${ic(i)}</span><span class="al">${l}</span>${b?`<span class="dot">${b>99?'99+':b}</span>`:''}</button>`;
@@ -4610,6 +4657,7 @@ const ACT={
   odDay:d=>{ OD.p='day'; OD.k=d.k; render(); scrollTo(0,0); },
   odTeam:d=>{ OD.team=d.v; render(); },
   odPay:d=>{ OD.pay=d.v==='1'; render(); },
+  dmRetry:()=>{ needDummy.f=0; render(); },
   react:d=>react(d.id,d.e),
   msg:d=>msgSheet(d.id),
   mpic:d=>{ const m=flat(T.chat).find(x=>x.id===d.id); if(m&&safeImg(m.img)){ $('#viewImg').src=m.img; $('#viewer').classList.add('on'); } },
