@@ -487,6 +487,22 @@ table.lt td b.ov{color:var(--red)}
 .ht i.g3{border-radius:8px 0 0 8px}.ht i.g4{border-radius:0 8px 8px 0}
 .lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px}
 .vb{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:170px}
+.odtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--n2) 10%,transparent);border:1px solid var(--line)}
+.odtabs button{min-height:40px;border-radius:12px;font-weight:600;color:var(--mute)}.odtabs button.on{background:linear-gradient(90deg,#0891b2,#7c3aed);color:#fff;box-shadow:0 0 14px -4px var(--n1)}
+.odlb{font-size:16px!important;min-width:150px!important}
+.odrt{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.odrt span{padding:6px 12px;border-radius:999px;background:var(--soft);font-size:13px;color:var(--mute)}.odrt b{color:var(--ink);margin-left:4px}
+.odc{display:grid;gap:3px;align-items:end;height:150px}.odc.wk{gap:8px}.odc button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.odc b{font-size:12px}.odc small{font-size:11px;color:var(--mute);height:14px}.odc .td small{color:var(--n1);font-weight:700}
+.odv{flex:1;width:100%;max-width:34px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:6px;background:color-mix(in srgb,var(--n2) 8%,transparent);overflow:hidden}
+.odv i{display:block;width:100%}.odv .ap{background:linear-gradient(0deg,#0891b2,var(--n1))}.odv .pd{background:repeating-linear-gradient(45deg,#f59e0b,#f59e0b 3px,#f59e0b80 3px,#f59e0b80 6px)}
+.lg.odap{background:var(--n1)}.lg.odpd{background:#f59e0b}
+details.odp{border-top:1px solid var(--line);padding:10px 0}details.odp:first-of-type{border-top:0}
+details.odp summary{list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;cursor:pointer}details.odp summary::-webkit-details-marker{display:none}
+.odn{display:flex;flex-direction:column;min-width:0}.odn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.odn small{color:var(--mute);font-size:12.5px}.wait{color:#f59e0b}
+.odt{text-align:right;line-height:1}.odt b{font:700 22px "Chakra Petch",Prompt,sans-serif}.odt small{display:block;font-size:11px;color:var(--mute)}
+.odbar{grid-column:1/-1;height:8px!important}.odpdb{background:repeating-linear-gradient(45deg,#f59e0b,#f59e0b 3px,#f59e0b80 3px,#f59e0b80 6px)}
+.odl{margin:10px 0 2px;display:grid;gap:8px}.odi{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.odi small{color:var(--mute);grid-column:1}.odi em{font-style:normal;font-size:12px;grid-row:1/3;grid-column:2;align-self:center;padding:4px 10px;border-radius:999px}.odi em.ok{color:#22c55e;background:#22c55e1a}.odi em.wait{background:#f59e0b1a}
 .vb>div{display:flex;flex-direction:column;align-items:center;height:100%;gap:4px}.vb b{font:600 12px "Chakra Petch",sans-serif;min-height:14px}
 .vt{flex:1;width:70%;display:flex;align-items:flex-end;border-radius:8px;background:color-mix(in srgb,var(--n2) 8%,transparent)}
 .vt i{display:block;width:100%;border-radius:8px;background:linear-gradient(180deg,var(--n2),#4c1d95)}.vt i.cur{background:linear-gradient(180deg,var(--n1),#0e7490);box-shadow:0 0 14px -2px var(--n1)}
@@ -1606,6 +1622,9 @@ const D = {
 'แปลว่าอะไร?':['What does it mean?','是什么意思？'],
 'ไม่พบห้องนี้ ตรวจรหัสอีกครั้ง':['Room not found. Check the code','找不到房间，请检查房间码'],
 '✓ ลงหน้าเงินเดือนแล้ว':['✓ Added to your pay','✓ 已计入工资'],
+'สรุป OT ทีม':['Team OT summary','团队加班汇总'],
+'วันตัดรอบเงินเดือน (วันสุดท้ายของรอบ)':['Pay cut-off day (last day of the period)','工资截止日（周期最后一天）'],
+'สิ้นเดือน (รอบ 1 – สิ้นเดือน)':['End of month (period 1 – end of month)','月底（1日 – 月底）'],
 'รวม':['Total','合计'],
 'แชท':['Chat','聊天'],
 'โดย':['by','由'],
@@ -1883,7 +1902,8 @@ function mSave(){ M.at = Date.now(); delete M.fresh; const j = JSON.stringify(M)
 function curCycle(){ const t=new Date(),S=M.s.cycleStart; let y=t.getFullYear(),m=t.getMonth(); if(t.getDate()<S){ m--; if(m<0){m=11;y--;} } return {y,m}; }
 function range(c){ const S=M.s.cycleStart; const start=new Date(c.y,c.m,S); const end=S===1?new Date(c.y,c.m+1,0):new Date(c.y,c.m+1,S-1); return {start,end}; }
 function shift(c,n){ const d=new Date(c.y,c.m+n,1); return {y:d.getFullYear(),m:d.getMonth()}; }
-function cycLabel(c){ const {start,end}=range(c); if(M.s.cycleStart===1) return LANG==='zh'?yr(c.y)+'年'+(c.m+1)+'月':(LANG==='th'?'เดือน ':'')+MON[LANG][c.m]+' '+yr(c.y); return fmtDM(start)+' – '+fmtD(end); }
+function cycLabel(c){ const {start,end}=range(c); if(M.s.cycleStart===1) return LANG==='zh'?yr(c.y)+'年'+(c.m+1)+'月':(LANG==='th'?'เดือน ':'')+MON[LANG][c.m]+' '+yr(c.y);
+  return (LANG==='zh'?(end.getMonth()+1)+'月工资':L3('งวด ','','')+MON[LANG][end.getMonth()]+L3('',' pay',''))+' · '+fmtDM(start)+' – '+fmtD(end,true); }
 const hourly = () => M.s.payType==='monthly' ? M.s.salary/M.s.divisor/M.s.hours : M.s.dailyWage/M.s.hours;
 function calc(c){
   const s=M.s,{start,end}=range(c),a=ymd(start),b=ymd(end),h=hourly();
@@ -2175,7 +2195,7 @@ function render(){
   if(view==='money'&&!PIN.ok) view='home';
   if(!isTeam()&&!PERSONAL_VIEWS.includes(view)) view='home';
   const qv=$('#qIn')?$('#qIn').value:'',qf=document.activeElement&&document.activeElement.id==='qIn';
-  const V={exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,party:vParty,room:vRoom,c4local:vC4Local,draw:vDraw,quotes:vQuotes,quote:vQuote,g2048:v2048,planner:vPlanner,repair:vRepair,machine:vMachine,speed:vSpeed,riddle:vRiddle,match:vMatch,dash:vDash,zh:vZh,zhgame:vZhGame,zhlesson:vZhLesson,zhstory:vZhStory,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
+  const V={otdash:vOtDash,exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,party:vParty,room:vRoom,c4local:vC4Local,draw:vDraw,quotes:vQuotes,quote:vQuote,g2048:v2048,planner:vPlanner,repair:vRepair,machine:vMachine,speed:vSpeed,riddle:vRiddle,match:vMatch,dash:vDash,zh:vZh,zhgame:vZhGame,zhlesson:vZhLesson,zhstory:vZhStory,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
   main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view); try{ if(view==='draw'||view==='room') drawAfter(); }catch(e){}
@@ -2242,7 +2262,7 @@ function vHome(){
   const swW=T.swaps.filter(s=>(s.status==='wait'&&s.to===me.uid)||(s.status==='agreed'&&isLead()&&s.from!==me.uid)).length;
   const personal=[['go','planner','แพลนเนอร์','check','c-indigo',plLeft(todayK())],['go','money','รายรับ-รายจ่าย','wallet','c-green',0,'wallet'],['quick','','จดด่วน','mic','c-amber',0],['go','money','เงินเดือน & OT','chart','c-teal',0,'sum'],['day',todayK(),'ลงงาน/วันลา','cal','c-slate',0],['go','leavetab','ตารางวันลา','plane','c-violet',0]];
   const teamApps=[['go','repair','แจ้งซ่อม','wrench','c-red',T.repairs.filter(r=>r.status==='open').length],['go','tasks','ส่งงาน/มอบหมาย','clip','c-indigo',myOpen()],['go','ot','ขอ OT','clock','c-amber',0],['go','leave','ยื่นลา','plane','c-violet',0],['go','chat','แชท','chat','c-blue',unread()],['go','team','ตารางกะ','cal','c-teal',swW],['go','posts','ประกาศ','mega','c-red',0]];
-  if(isLead()) teamApps.push(['go','approve','อนุมัติ','check','c-green',pa],['go','dash','แดชบอร์ด','chart','c-indigo',0]);
+  if(isLead()) teamApps.push(['go','approve','อนุมัติ','check','c-green',pa],['go','otdash','สรุป OT ทีม','clock','c-amber',0],['go','dash','แดชบอร์ด','chart','c-indigo',0]);
   if(isAdmin()) teamApps.push(['go','members','สมาชิก','users','c-slate',pendU]);
   const learn=[['go','party','เล่นกับเพื่อน','users','c-violet',0],['go','draw','วาดตามคำบอก','img','c-pink',0],['go','g2048','2048','grid','c-amber',0],['go','zh','ภาษาจีน','chat','c-red',0],['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','match','จับคู่คำ','swap','c-violet',0],['go','speed','เทสเน็ต','gauge','c-teal',0],['go','game','เกมทายคำ','spark','c-indigo',0],['go','exam','ข้อสอบอังกฤษ','check','c-amber',0],['go','stories','นิทาน','clip','c-green',0],['go','free','คำศัพท์วันนี้','globe','c-blue',0]];
   const p=team?posts()[0]:null, mine=T.tasks.filter(t=>t.assignee===me.uid&&t.status!=='done').sort((a,b)=>String(a.due).localeCompare(String(b.due)));
@@ -2420,7 +2440,9 @@ function otAuto(){
   const added=L.filter(o=>otApply(o,true)); mSave(); if(!added.length) return;
   const last=added[added.length-1].date,c=cycOf(last),now=curCycle(),prev=shift(now,-1);
   if(c.y===prev.y&&c.m===prev.m) cyc=c; // show the cycle that holds the new OT (e.g. yesterday's OT on the 1st)
-  toast(L3('ลง OT ที่อนุมัติแล้วในเงินเดือน: ','Approved OT added to your pay: ','已批准加班已计入工资：')+added.map(o=>sd(o.date)+' '+num(o.hours)+' '+L3('ชม.','h','小时')).join(', '),'ok');
+  const hrs=+added.reduce((t,o)=>t+num(o.hours),0).toFixed(1);
+  toast(added.length<=2?L3('ลง OT ที่อนุมัติแล้วในเงินเดือน: ','Approved OT added to your pay: ','已批准加班已计入工资：')+added.map(o=>sd(o.date)+' '+num(o.hours)+' '+L3('ชม.','h','小时')).join(', ')
+    :L3(`ลง OT ที่อนุมัติแล้ว ${added.length} รายการ รวม ${hrs} ชม. ในเงินเดือนแล้ว`,`Added ${added.length} approved OT entries (${hrs} h) to your pay`,`已将 ${added.length} 条已批准加班（${hrs} 小时）计入工资`),'ok');
 }
 /* leave & OT */
 function reqRow(x,col,approve){
@@ -2551,10 +2573,63 @@ function vDash(){
   return head('แดชบอร์ดทีม',`<div class="ltY"><button class="ib" data-act="dsM" data-d="-1" aria-label="เดือนก่อน">${ic('l')}</button><b>${mon}</b><button class="ib" data-act="dsM" data-d="1" aria-label="เดือนถัดไป">${ic('r')}</button></div>`)
   +`<section class="card"><div class="kps">${kpi(+totOT.toFixed(1),'ชม. OT','c1')}${kpi(+totLv.toFixed(1),'วันลา','c2')}${kpi(tOpen.length,'งานค้าง','c3')}${kpi(tDone.length,'งานเสร็จเดือนนี้','c4')}${kpi(pendingAppr().length,'รออนุมัติ','c5')}${kpi(late.length,'งานเลยกำหนด','c6')}</div>
   <p class="note" style="margin-bottom:0">${isAdmin()?'ทุกทีม':'ทีม '+esc(T.me.team)} · นับเฉพาะ OT และวันลาที่อนุมัติแล้ว · งานค้างและเลยกำหนดเป็นยอดปัจจุบัน</p></section>
-  <section class="card"><h2>OT รายคน</h2>${bars(ppl.map(u=>[u.name,otH(u.id)]).filter(r=>r[1]).sort((p,q)=>q[1]-p[1]),'หน่วย: ชั่วโมง','g1')}</section>
+  <section class="card"><div class="hd"><h2>OT รายคน</h2><button class="lnk" data-act="go" data-v="otdash">${L3('ดูรายวัน/สัปดาห์ →','By day / week →','按日/周 →')}</button></div>${bars(ppl.map(u=>[u.name,otH(u.id)]).filter(r=>r[1]).sort((p,q)=>q[1]-p[1]),'หน่วย: ชั่วโมง','g1')}</section>
   <section class="card"><h2>วันลารายคน</h2>${bars(ppl.map(u=>[u.name,lvD(u.id)]).filter(r=>r[1]).sort((p,q)=>q[1]-p[1]),'หน่วย: วัน','g2')}</section>
   <section class="card"><h2>งานรายคน</h2>${taskRows.length?taskRows.map(([n,o,d])=>`<div class="hb"><span class="hn">${esc(n)}</span><span class="ht"><i class="g3" style="width:${o/tmx2*100}%"></i><i class="g4" style="width:${d/tmx2*100}%"></i></span><b>${o}/${d}</b></div>`).join('')+'<p class="note" style="margin:6px 0 0"><span class="lg g3"></span>ค้าง <span class="lg g4"></span>เสร็จเดือนนี้</p>':'<div class="empty">ไม่มีข้อมูล</div>'}</section>
   <section class="card"><h2>OT ย้อนหลัง 6 เดือน</h2><div class="vb">${trend.map(([l,v],i)=>`<div><b>${v?+v.toFixed(0):''}</b><span class="vt"><i style="height:${v?Math.max(4,v/tmx*100):0}%" class="${i===5?'cur':''}"></i></span><small>${l}</small></div>`).join('')}</div><p class="note" style="margin:6px 0 0">หน่วย: ชั่วโมง</p></section>`;
+}
+/* OT summary for leads and admins: who did OT and how many hours, by day / week / month */
+const OD={p:'day',k:null,team:''};
+const odPay=()=>M&&M.s&&M.s.cycleStart!==1&&OD.pay!==false;
+function odRange(){
+  const k=OD.k||(OD.k=todayK()),d=parse(k);
+  if(OD.p==='day') return [k,k];
+  if(OD.p==='month'&&odPay()){ const r=range(cycOf(k)); return [ymd(r.start),ymd(r.end)]; }
+  if(OD.p==='week'){ const a=wk(d); return [a,addDays(a,6)]; }
+  return [ymd(new Date(d.getFullYear(),d.getMonth(),1)),ymd(new Date(d.getFullYear(),d.getMonth()+1,0))];
+}
+function odLabel(a,b){ const td=todayK();
+  if(OD.p==='day') return a===td?L3('วันนี้','Today','今天'):a===addDays(td,-1)?L3('เมื่อวาน','Yesterday','昨天'):a===addDays(td,1)?L3('พรุ่งนี้','Tomorrow','明天'):sd(a);
+  if(OD.p==='week') return (td>=a&&td<=b?L3('สัปดาห์นี้ · ','This week · ','本周 · '):'')+sd(a).replace(/\s\d+$/,'')+' – '+sd(b);
+  if(odPay()) return cycLabel(cycOf(a));
+  const d=parse(a); return (td.slice(0,7)===a.slice(0,7)?L3('เดือนนี้ · ','This month · ','本月 · '):'')+(LANG==='zh'?`${yr(d.getFullYear())}年${d.getMonth()+1}月`:MON[LANG][d.getMonth()]+' '+yr(d.getFullYear()));
+}
+const odH=n=>+num(n).toFixed(1);
+const odRate=r=>({wd:L3('OT ×1.5','OT ×1.5','加班 ×1.5'),hol:L3('ทำงานวันหยุด','Holiday work','假日上班'),holot:L3('OT วันหยุด ×3','Holiday OT ×3','假日加班 ×3')})[r]||r;
+function vOtDash(){
+  if(!isLead()){ view='home'; return vHome(); }
+  const [a,b]=odRange(),adm=isAdmin(),teams=adm?[...new Set(teamMembers().map(u=>u.team).filter(Boolean))].sort():[];
+  if(OD.team&&!teams.includes(OD.team)) OD.team='';
+  const L=T.ots.filter(o=>o.date>=a&&o.date<=b&&o.status!=='rejected'&&(!OD.team||o.team===OD.team));
+  const P={}; L.forEach(o=>{ const x=P[o.uid]=P[o.uid]||{uid:o.uid,name:o.name,team:o.team,ap:0,pd:0,r:{wd:0,hol:0,holot:0},items:[]}; const h=num(o.hours);
+    if(o.status==='approved'){ x.ap+=h; x.r[o.rate]=(x.r[o.rate]||0)+h; } else x.pd+=h; x.items.push(o); });
+  const rows=Object.values(P).sort((p,q)=>(q.ap+q.pd)-(p.ap+p.pd)||String(p.name).localeCompare(String(q.name)));
+  const ap=rows.reduce((t,x)=>t+x.ap,0),pd=rows.reduce((t,x)=>t+x.pd,0),R={wd:0,hol:0,holot:0}; rows.forEach(x=>Object.keys(R).forEach(k=>R[k]+=x.r[k]||0));
+  const mx=Math.max(1,...rows.map(x=>x.ap+x.pd)),pdN=L.filter(o=>o.status==='pending').length;
+  const tab=(v,l)=>`<button class="${OD.p===v?'on':''}" data-act="odP" data-v="${v}">${l}</button>`;
+  let chart='';
+  if(OD.p!=='day'){ const days=[]; for(let k=a;k<=b;k=addDays(k,1)) days.push(k);
+    const per=days.map(k=>{ const D=L.filter(o=>o.date===k); return [k,D.filter(o=>o.status==='approved').reduce((t,o)=>t+num(o.hours),0),D.filter(o=>o.status!=='approved').reduce((t,o)=>t+num(o.hours),0)]; });
+    const cm=Math.max(1,...per.map(x=>x[1]+x[2])),wkL=OD.p==='week',td=todayK();
+    chart=`<section class="card"><h2>${L3('ชั่วโมง OT รายวัน','OT hours per day','每日加班小时')}</h2><div class="odc ${wkL?'wk':'mo'}" style="grid-template-columns:repeat(${days.length},1fr)">${per.map(([k,x,y])=>{ const d=parse(k);
+      return `<button class="${k===td?'td':''}" data-act="odDay" data-k="${k}" aria-label="${sd(k)}">${wkL&&(x+y)?`<b>${odH(x+y)}</b>`:''}<span class="odv"><i class="pd" style="height:${y/cm*100}%"></i><i class="ap" style="height:${x/cm*100}%"></i></span><small>${wkL?WK[LANG][d.getDay()]:(d.getDate()===1||d.getDate()%5===0?d.getDate():'')}</small></button>`; }).join('')}</div>
+      <p class="note" style="margin:8px 0 0"><span class="lg odap"></span>${L3('อนุมัติแล้ว','Approved','已批准')} <span class="lg odpd"></span>${L3('รออนุมัติ','Pending','待审批')} · ${L3('แตะแท่งเพื่อดูวันนั้น','Tap a bar to see that day','点柱子查看当天')}</p></section>`; }
+  const item=o=>`<div class="odi"><span>${OD.p==='day'?'':esc(sd(o.date))+' · '}<b>${odH(o.hours)} ${L3('ชม.','h','小时')}</b> · ${esc(odRate(o.rate))}</span><small>${esc(o.job||'-')}</small><em class="${o.status==='approved'?'ok':'wait'}">${o.status==='approved'?L3('อนุมัติแล้ว','Approved','已批准'):L3('รออนุมัติ','Pending','待审批')}</em></div>`;
+  const row=x=>{ const u=userOf(x.uid)||{name:x.name};
+    return `<details class="odp"><summary>${av(u,'sm')}<span class="odn"><b>${esc(nm(x.uid,x.name))}</b><small>${adm&&!OD.team?esc(x.team||'')+' · ':''}${L3(`${x.items.length} รายการ`,`${x.items.length} ${x.items.length===1?'entry':'entries'}`,`${x.items.length} 条`)}${x.pd?' · <span class="wait">'+L3(`รอ ${odH(x.pd)} ชม.`,`${odH(x.pd)} h pending`,`待批 ${odH(x.pd)} 小时`)+'</span>':''}</small></span><span class="odt"><b>${odH(x.ap)}</b><small>${L3('ชม.','h','小时')}</small></span>
+      <span class="ht odbar"><i class="g1" style="width:${x.ap/mx*100}%"></i><i class="odpdb" style="width:${x.pd/mx*100}%"></i></span></summary>
+      <div class="odl">${x.items.sort((p,q)=>p.date.localeCompare(q.date)).map(item).join('')}</div></details>`; };
+  return head('สรุป OT ทีม',`<div class="odtabs">${tab('day',L3('รายวัน','Day','日'))}${tab('week',L3('รายสัปดาห์','Week','周'))}${tab('month',L3('รายเดือน','Month','月'))}</div>
+    <div class="ltY"><button class="ib" data-act="odNav" data-d="-1" aria-label="${L3('ก่อนหน้า','Previous','上一个')}">${ic('l')}</button><b class="odlb">${esc(odLabel(a,b))}</b><button class="ib" data-act="odNav" data-d="1" aria-label="${L3('ถัดไป','Next','下一个')}">${ic('r')}</button></div>`)
+  +(OD.p==='month'&&M&&M.s&&M.s.cycleStart!==1?`<div class="chips" style="margin-top:12px"><button class="chip ${odPay()?'on':''}" data-act="odPay" data-v="1">${L3(`ตามงวดเงินเดือน (ตัดวันที่ ${M.s.cycleStart-1})`,`Pay period (ends on day ${M.s.cycleStart-1})`,`按工资周期（${M.s.cycleStart-1}日截止）`)}</button><button class="chip ${odPay()?'':'on'}" data-act="odPay" data-v="0">${L3('ตามปฏิทิน','Calendar month','按自然月')}</button></div>`:'')
+  +(adm&&teams.length>1?`<div class="chips" style="margin-top:12px"><button class="chip ${OD.team?'':'on'}" data-act="odTeam" data-v="">ทุกทีม</button>${teams.map(t=>`<button class="chip ${OD.team===t?'on':''}" data-act="odTeam" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:'')
+  +`<section class="card"><div class="kps">${`<div class="kp c1"><b>${odH(ap)}</b><span>${L3('ชม. OT อนุมัติแล้ว','Approved OT hours','已批准加班小时')}</span></div><div class="kp c2"><b>${rows.filter(x=>x.ap).length}</b><span>${L3('คนที่ทำ OT','People with OT','加班人数')}</span></div><div class="kp c5"><b>${odH(pd)}</b><span>${L3('ชม. รออนุมัติ','Pending hours','待审批小时')}</span></div>`}</div>
+    ${ap?`<div class="odrt">${Object.entries(R).filter(x=>x[1]).map(([k,v])=>`<span>${esc(odRate(k))} <b>${odH(v)}</b></span>`).join('')}</div>`:''}
+    ${pdN?`<button class="lnk" data-act="go" data-v="approve" style="margin-top:10px">${L3(`มี ${pdN} คำขอรออนุมัติ → ไปอนุมัติ`,`${pdN} waiting for approval → approve`,`${pdN} 条待审批 → 去审批`)}</button>`:''}
+    <p class="note" style="margin-bottom:0">${adm?(OD.team?esc(OD.team):'ทุกทีม'):L3('ทีม ','Team ','团队 ')+esc(T.me.team)} · ${L3('ไม่นับคำขอที่ไม่อนุมัติ','Rejected requests are not counted','不计已拒绝的申请')}</p></section>`
+  +chart
+  +`<section class="card"><div class="hd"><h2>${L3('รายคน','By person','按人员')}</h2>${OD.p==='month'&&!odPay()?`<button class="lnk" data-act="xlsx">${ic('dl')} Excel</button>`:''}</div>
+    ${rows.length?rows.map(row).join('')+`<p class="note" style="margin:8px 0 0">${L3('แตะชื่อเพื่อดูรายการ OT','Tap a name to see the entries','点名字查看明细')}</p>`:`<div class="empty">${L3('ไม่มี OT ในช่วงนี้','No OT in this period','这段时间没有加班')}</div>`}</section>`;
 }
 /* payslip PDF: drawn on a canvas (keeps Thai fonts) and wrapped into an A4 PDF */
 async function slipPdf(btn){
@@ -4222,14 +4297,19 @@ function mSettings(){
   <p class="note">ค่าอื่นๆ เช่น ค่าตำแหน่ง ค่าครองชีพ ค่ากะ ใส่เป็นยอดต่อเดือน</p>
   <h3 style="margin-top:18px">ประกันสังคม & รอบเงินเดือน</h3>
   ${radios('sso',[['1','หักประกันสังคม'],['0','ไม่หัก']],s.sso?'1':'0')}
-  <div class="two">${n('ssoRate','อัตรา %',s.ssoRate)}${n('ssoCap','หักสูงสุด ฿/เดือน',s.ssoCap)}${n('cycleStart','รอบเริ่มวันที่ (1-28)',s.cycleStart,'1')}</div>
-  <p class="note">ปี 2569 เพดานค่าจ้าง ม.33 อยู่ที่ 17,500 บาท จึงหักสูงสุด 875 บาท ถ้าบริษัทตัดรอบวันที่ 21 ให้ใส่ 21</p>
+  <div class="two">${n('ssoRate','อัตรา %',s.ssoRate)}${n('ssoCap','หักสูงสุด ฿/เดือน',s.ssoCap)}</div>
+  <label class="f" for="cut">วันตัดรอบเงินเดือน (วันสุดท้ายของรอบ)</label><select id="cut" name="cut">${[[0,'สิ้นเดือน (รอบ 1 – สิ้นเดือน)'],...[...Array(27)].map((_,i)=>[i+1,L3(`วันที่ ${i+1} (รอบ ${i+2} – ${i+1})`,`Day ${i+1} (period ${i+2} – ${i+1})`,`${i+1}日（${i+2}日 – ${i+1}日）`)])].map(([v,l])=>`<option value="${v}" ${(s.cycleStart===1?0:s.cycleStart-1)===v?'selected':''}>${l}</option>`).join('')}</select>
+  <p class="note" id="cutEx"></p>
+  <p class="note">ปี 2569 เพดานค่าจ้าง ม.33 อยู่ที่ 17,500 บาท จึงหักสูงสุด 875 บาท</p>
   <div class="acts"><button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
     const f=el.querySelector('#f');
     f.querySelectorAll('input[name=payType]').forEach(r=>r.onchange=()=>{ f.hol.value=r.value==='daily'?2:1; });
+    const cutEx=()=>{ const ct=+f.cut.value,S=ct?ct+1:1,t=new Date(),y=t.getFullYear(),m=t.getMonth(),st=S===1?new Date(y,m,1):new Date(y,m-1,S),en=S===1?new Date(y,m+1,0):new Date(y,m,ct);
+      el.querySelector('#cutEx').textContent=L3(`เช่น งวด ${MON[LANG][en.getMonth()]} = ${fmtDM(st)} – ${fmtDM(en)} · OT และวันทำงานในช่วงนี้จะรวมอยู่ในงวดนี้`,`e.g. ${MON[LANG][en.getMonth()]} pay = ${fmtDM(st)} – ${fmtDM(en)}; OT and work days in this range count toward it`,`例如 ${en.getMonth()+1}月工资 = ${fmtDM(st)} – ${fmtDM(en)}，期间的加班和出勤都算在内`); };
+    f.cut.onchange=cutEx; cutEx();
     f.onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f));
       const o={payType:v.payType,sso:v.sso==='1',travelMode:v.travelMode,dilCut:v.dilCut==='1',dailyAllow:0}; ['salary','dailyWage','hours','divisor','wd','hol','holOT','mealDay','mealOT','travel','diligence','otherFixed','ssoRate','ssoCap'].forEach(k=>o[k]=num(v[k]));
-      o.hours=o.hours||8; o.divisor=o.divisor||30; o.cycleStart=Math.min(28,Math.max(1,Math.round(num(v.cycleStart))||1));
+      o.hours=o.hours||8; o.divisor=o.divisor||30; { const ct=Math.min(27,Math.max(0,Math.round(num(v.cut))||0)); o.cycleStart=ct?ct+1:1; }
       M.s={...M.s,...o}; cyc=curCycle(); mSave(); closeSheet(); toast('บันทึกการตั้งค่าแล้ว'); };
   });
 }
@@ -4247,7 +4327,7 @@ function vMore(){
   const me=T.me,pa=pendingAppr().length;
   const items=isTeam()?[['go','team','cal','ตารางกะ/ทีม',0],['go','leave','plane','ลางาน',0],['go','ot','clock','ขออนุมัติ OT',0],['go','posts','mega','ประกาศ',0]]:[];
   if(isLead()) items.push(['go','approve','check','รออนุมัติ',pa],['go','members','users',isAdmin()?'จัดการสมาชิก':'สมาชิกทีม',isAdmin()?T.users.filter(u=>u.role==='pending'&&u.mode!=='personal').length:0]);
-  if(isLead()) items.push(['go','dash','chart','แดชบอร์ดทีม',0]);
+  if(isLead()) items.push(['go','otdash','clock','สรุป OT ทีม',0],['go','dash','chart','แดชบอร์ดทีม',0]);
   items.push(['notif','','bell','แจ้งเตือนในมือถือ',0],['go','speed','gauge','ทดสอบความเร็วเน็ต',0],['theme','','moon','โหมดกลางคืน',0],['lang','','globe','ภาษา',0],['mset','','gear','ตั้งค่าเงินเดือน & OT',0],['pinChange','','wallet',M.pin?'เปลี่ยน PIN เงินเดือน':'ตั้ง PIN เงินเดือน',0],['backup','','dl','สำรอง/กู้คืนข้อมูลเงิน',0],['install','','dl','ติดตั้งแอปลงมือถือ',0],['profile','','users','รูปโปรไฟล์และชื่อ',0]);
   return `<header class="hero sm"><div class="toprow"><button class="avbtn" data-act="profile" aria-label="เปลี่ยนรูปโปรไฟล์">${av(userOf(me.uid)||me)}<i>${ic('img')}</i></button><div class="who"><b>${esc(me.name)}</b><small>${esc(me.email)}</small><span class="tag"><i></i>${isTeam()?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div></div></header>
   ${demoBanner()}<section class="card">${items.map(([a,v,i,l,b])=>`<button class="row" data-act="${a}" data-v="${v}"><span class="bub">${ic(i)}</span><span class="t"><b>${l}</b></span>${b?`<span class="st rejected">${b}</span>`:''}${a==='theme'?`<span class="sw ${applyTheme()?'on':''}" role="switch" aria-checked="${applyTheme()}"></span>`:a==='notif'?`<span class="sw ${NOTIF.on()?'on':''}" role="switch" aria-checked="${NOTIF.on()}"></span>`:ic('r')}</button>`).join('')}</section>
@@ -4468,6 +4548,11 @@ const ACT={
   swOk:async d=>{ const sw=T.swaps.find(x=>x.id===d.id); if(!sw) return; const ok=await run(applySwap(sw).then(()=>api.upd('swaps',sw.id,{status:'approved',approver:T.me.uid,approverName:T.me.name,decidedAt:Date.now()}))); if(ok){ toast('อนุมัติแล้ว ตารางกะเปลี่ยนแล้ว','ok'); render(); } },
   swNo:d=>run(api.upd('swaps',d.id,{status:'rejected',approver:T.me.uid,approverName:T.me.name,decidedAt:Date.now()})).then(ok=>ok&&toast('ไม่อนุมัติ')),
   xlsx:()=>xlsxSheet(),
+  odP:d=>{ OD.p=d.v; OD.k=OD.k||todayK(); render(); },
+  odNav:d=>{ const n=+d.d,dt=parse(OD.k||todayK()); if(OD.p==='day') OD.k=addDays(ymd(dt),n); else if(OD.p==='week') OD.k=addDays(ymd(dt),7*n); else OD.k=ymd(new Date(dt.getFullYear(),dt.getMonth()+n,1)); render(); },
+  odDay:d=>{ OD.p='day'; OD.k=d.k; render(); scrollTo(0,0); },
+  odTeam:d=>{ OD.team=d.v; render(); },
+  odPay:d=>{ OD.pay=d.v==='1'; render(); },
   react:d=>react(d.id,d.e),
   msg:d=>msgSheet(d.id),
   mpic:d=>{ const m=flat(T.chat).find(x=>x.id===d.id); if(m&&safeImg(m.img)){ $('#viewImg').src=m.img; $('#viewer').classList.add('on'); } },
