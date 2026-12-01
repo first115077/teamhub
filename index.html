@@ -502,6 +502,11 @@ details.odp summary{list-style:none;display:grid;grid-template-columns:auto 1fr 
 .odt{text-align:right;line-height:1}.odt b{font:700 22px "Chakra Petch",Prompt,sans-serif}.odt small{display:block;font-size:11px;color:var(--mute)}
 .odbar{grid-column:1/-1;height:8px!important}.odpdb{background:repeating-linear-gradient(45deg,#f59e0b,#f59e0b 3px,#f59e0b80 3px,#f59e0b80 6px)}
 .odl{margin:10px 0 2px;display:grid;gap:8px}.odi{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.odsr{margin:4px 0 6px}.odq3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.odq3 span{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:12px;background:color-mix(in srgb,var(--n1) 8%,transparent);font-size:12px;color:var(--mute);text-align:center}.odq3 b{font:700 18px "Chakra Petch",Prompt,sans-serif;color:var(--ink)}.odq3 b.wait{color:#f59e0b}
+.otbig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}.otbig div{display:flex;flex-direction:column;align-items:center;padding:12px 4px;border-radius:14px;background:color-mix(in srgb,var(--n1) 9%,transparent);border:1px solid var(--line)}
+.otbig b{font:700 24px "Chakra Petch",Prompt,sans-serif;color:var(--n1)}.otbig span{font-size:12px;color:var(--mute);text-align:center}
+details.otd{margin-top:8px}details.otd summary{cursor:pointer;color:var(--n1);font-weight:600;padding:6px 0}.otdr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer;font-size:14px}.otdr span:nth-child(2){color:var(--mute)}
+.otmini{display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:12px 14px 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--n1) 10%,transparent);border:1px solid var(--line);color:var(--ink);text-align:left}.otmini span{flex:1}.otmini .i{width:20px;height:20px}
 .odi small{color:var(--mute);grid-column:1}.odi em{font-style:normal;font-size:12px;grid-row:1/3;grid-column:2;align-self:center;padding:4px 10px;border-radius:999px}.odi em.ok{color:#22c55e;background:#22c55e1a}.odi em.wait{background:#f59e0b1a}
 .vb>div{display:flex;flex-direction:column;align-items:center;height:100%;gap:4px}.vb b{font:600 12px "Chakra Petch",sans-serif;min-height:14px}
 .vt{flex:1;width:70%;display:flex;align-items:flex-end;border-radius:8px;background:color-mix(in srgb,var(--n2) 8%,transparent)}
@@ -701,6 +706,7 @@ i.d1{background:radial-gradient(circle at 35% 30%,#fca5a5,#ef4444 55%,#991b1b);b
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
 <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></symbol>
 <symbol id="i-plane" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></symbol>
 <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12v3"/><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="16.5" cy="13.5" r="1.4"/></symbol>
@@ -2059,7 +2065,14 @@ const FB = {
 
 /* ---------- app state ---------- */
 const T = {away:[],swaps:[],scores:[],rscores:[],xps:[],settings:{},machines:[],repairs:[],loaded:{},me:null,booted:false,users:[],tasks:[],leaves:[],ots:[],posts:{},chat:{}};
-let deepM='',deepRoom=''; let view=(()=>{ try{ const q=new URLSearchParams(location.search),v=q.get('v'),m=q.get('m'),rm=q.get('room');
+const PAYKEYS={divisor:[1,31],hours:[1,24],wd:[0,10],hol:[0,10],holOT:[0,10],mealDay:[0,10000],mealOT:[0,10000],travel:[0,10000],diligence:[0,100000],ssoRate:[0,20],ssoCap:[0,10000],cut:[0,27]};
+function payFromQuery(q){ if(!q.has('pay')) return null; const o={};
+  for(const [k,[lo,hi]] of Object.entries(PAYKEYS)) if(q.has(k)){ const v=Number(q.get(k)); if(isFinite(v)&&v>=lo&&v<=hi) o[k]=v; }
+  if(['day','month'].includes(q.get('travelMode'))) o.travelMode=q.get('travelMode');
+  ['sso','dilCut'].forEach(k=>{ if(['0','1'].includes(q.get(k))) o[k]=q.get(k)==='1'; });
+  if('cut' in o){ o.cycleStart=o.cut?Math.round(o.cut)+1:1; delete o.cut; } return Object.keys(o).length?o:null; }
+let PAYPRE=null;
+let deepM='',deepRoom=''; let view=(()=>{ try{ const q=new URLSearchParams(location.search),v=q.get('v'); PAYPRE=payFromQuery(q); if(PAYPRE){ history.replaceState(null,'',location.pathname); return 'home'; } const m=q.get('m'),rm=q.get('room');
   if(rm&&/^[A-Z0-9]{5}$/.test(rm.toUpperCase())){ deepRoom=rm.toUpperCase(); history.replaceState(null,'',location.pathname); return 'party'; }
   if(m&&/^[A-Za-z0-9_-]{1,40}$/.test(m)){ deepM=m; history.replaceState(null,'',location.pathname); return 'machine'; }
   if(v&&/^[a-z0-9]+$/.test(v)){ history.replaceState(null,'',location.pathname); return v; } }catch(e){} return 'home'; })(), msub='wallet', cyc=null, taskF=null, taskS='all', room=null, hide=ls.get('hide')==='1', deferred=null, authMode='in';
@@ -2082,7 +2095,7 @@ function onMe(me){
     mLoad(); if(DEMO&&M.fresh) mSeed(); cyc=curCycle(); W.m=null; W.day=null; }
   if(k!==subKey){ subKey=k; startSubs(); setTimeout(pushRegister,3000); }
   if(PL.uid!==me.uid) plLoad();
-  if(!moneyLoaded){ moneyLoaded=true; api.loadMoney().then(r=>{ if(r&&r.json){ try{ const d=JSON.parse(r.json); if((d.at||0)>(M.at||0)||M.fresh){ mLoad(r.json); ls.set(mKey(),r.json); rr(); } }catch(e){} } }).then(()=>{ if(ls.get('pin-reset')===me.uid){ delete M.pin; PIN.ok=false; mSave(); ls.set('pin-reset',''); toast('ล้าง PIN แล้ว ตั้งใหม่ได้ที่เมนูเงิน & OT','ok'); } moneyReady=true; otAuto(); }); }
+  if(!moneyLoaded){ moneyLoaded=true; api.loadMoney().then(r=>{ if(r&&r.json){ try{ const d=JSON.parse(r.json); if((d.at||0)>(M.at||0)||M.fresh){ mLoad(r.json); ls.set(mKey(),r.json); rr(); } }catch(e){} } }).then(()=>{ if(ls.get('pin-reset')===me.uid){ delete M.pin; PIN.ok=false; mSave(); ls.set('pin-reset',''); toast('ล้าง PIN แล้ว ตั้งใหม่ได้ที่เมนูเงิน & OT','ok'); } moneyReady=true; otAuto(); payPreGo(); }); }
   rr();
 }
 function startSubs(){
@@ -2198,7 +2211,7 @@ function render(){
   const V={otdash:vOtDash,exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,party:vParty,room:vRoom,c4local:vC4Local,draw:vDraw,quotes:vQuotes,quote:vQuote,g2048:v2048,planner:vPlanner,repair:vRepair,machine:vMachine,speed:vSpeed,riddle:vRiddle,match:vMatch,dash:vDash,zh:vZh,zhgame:vZhGame,zhlesson:vZhLesson,zhstory:vZhStory,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
-  main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view); try{ if(view==='draw'||view==='room') drawAfter(); }catch(e){}
+  main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view); try{ if(view==='draw'||view==='room') drawAfter(); if(view==='otdash') odFilter(OD.q); }catch(e){}
   if(render.lastView!==view){ main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); }
   const qi=$('#qIn'); if(qi&&qv){ qi.value=qv; } if(qi&&qf) qi.focus();
   nav.hidden=false;
@@ -2579,7 +2592,7 @@ function vDash(){
   <section class="card"><h2>OT ย้อนหลัง 6 เดือน</h2><div class="vb">${trend.map(([l,v],i)=>`<div><b>${v?+v.toFixed(0):''}</b><span class="vt"><i style="height:${v?Math.max(4,v/tmx*100):0}%" class="${i===5?'cur':''}"></i></span><small>${l}</small></div>`).join('')}</div><p class="note" style="margin:6px 0 0">หน่วย: ชั่วโมง</p></section>`;
 }
 /* OT summary for leads and admins: who did OT and how many hours, by day / week / month */
-const OD={p:'day',k:null,team:''};
+const OD={p:'week',k:null,team:'',q:''};
 const odPay=()=>M&&M.s&&M.s.cycleStart!==1&&OD.pay!==false;
 function odRange(){
   const k=OD.k||(OD.k=todayK()),d=parse(k);
@@ -2614,11 +2627,16 @@ function vOtDash(){
     chart=`<section class="card"><h2>${L3('ชั่วโมง OT รายวัน','OT hours per day','每日加班小时')}</h2><div class="odc ${wkL?'wk':'mo'}" style="grid-template-columns:repeat(${days.length},1fr)">${per.map(([k,x,y])=>{ const d=parse(k);
       return `<button class="${k===td?'td':''}" data-act="odDay" data-k="${k}" aria-label="${sd(k)}">${wkL&&(x+y)?`<b>${odH(x+y)}</b>`:''}<span class="odv"><i class="pd" style="height:${y/cm*100}%"></i><i class="ap" style="height:${x/cm*100}%"></i></span><small>${wkL?WK[LANG][d.getDay()]:(d.getDate()===1||d.getDate()%5===0?d.getDate():'')}</small></button>`; }).join('')}</div>
       <p class="note" style="margin:8px 0 0"><span class="lg odap"></span>${L3('อนุมัติแล้ว','Approved','已批准')} <span class="lg odpd"></span>${L3('รออนุมัติ','Pending','待审批')} · ${L3('แตะแท่งเพื่อดูวันนั้น','Tap a bar to see that day','点柱子查看当天')}</p></section>`; }
+  const td=todayK(),wa=wk(parse(td)),pr=M&&M.s&&M.s.cycleStart!==1?range(cycOf(td)):null,ma=pr?ymd(pr.start):td.slice(0,8)+'01',mb=pr?ymd(pr.end):ymd(new Date(+td.slice(0,4),+td.slice(5,7),0));
+  const mine=uid=>{ const O=T.ots.filter(o=>o.uid===uid&&o.status!=='rejected'),ah=(x,y)=>O.filter(o=>o.status==='approved'&&o.date>=x&&o.date<=y).reduce((t,o)=>t+num(o.hours),0);
+    return `<div class="odq3"><span>${L3('สัปดาห์นี้','This week','本周')}<b>${odH(ah(wa,addDays(wa,6)))}</b></span><span>${pr?L3('งวดนี้','This pay period','本期'):L3('เดือนนี้','This month','本月')}<b>${odH(ah(ma,mb))}</b></span><span>${L3('รออนุมัติ','Pending','待审批')}<b class="wait">${odH(O.filter(o=>o.status==='pending').reduce((t,o)=>t+num(o.hours),0))}</b></span></div>`; };
   const item=o=>`<div class="odi"><span>${OD.p==='day'?'':esc(sd(o.date))+' · '}<b>${odH(o.hours)} ${L3('ชม.','h','小时')}</b> · ${esc(odRate(o.rate))}</span><small>${esc(o.job||'-')}</small><em class="${o.status==='approved'?'ok':'wait'}">${o.status==='approved'?L3('อนุมัติแล้ว','Approved','已批准'):L3('รออนุมัติ','Pending','待审批')}</em></div>`;
   const row=x=>{ const u=userOf(x.uid)||{name:x.name};
-    return `<details class="odp"><summary>${av(u,'sm')}<span class="odn"><b>${esc(nm(x.uid,x.name))}</b><small>${adm&&!OD.team?esc(x.team||'')+' · ':''}${L3(`${x.items.length} รายการ`,`${x.items.length} ${x.items.length===1?'entry':'entries'}`,`${x.items.length} 条`)}${x.pd?' · <span class="wait">'+L3(`รอ ${odH(x.pd)} ชม.`,`${odH(x.pd)} h pending`,`待批 ${odH(x.pd)} 小时`)+'</span>':''}</small></span><span class="odt"><b>${odH(x.ap)}</b><small>${L3('ชม.','h','小时')}</small></span>
+    return `<details class="odp" data-n="${esc(String(nm(x.uid,x.name)).toLowerCase())}"><summary>${av(u,'sm')}<span class="odn"><b>${esc(nm(x.uid,x.name))}</b><small>${adm&&!OD.team?esc(x.team||'')+' · ':''}${L3(`${x.items.length} รายการ`,`${x.items.length} ${x.items.length===1?'entry':'entries'}`,`${x.items.length} 条`)}${x.pd?' · <span class="wait">'+L3(`รอ ${odH(x.pd)} ชม.`,`${odH(x.pd)} h pending`,`待批 ${odH(x.pd)} 小时`)+'</span>':''}</small></span><span class="odt"><b>${odH(x.ap)}</b><small>${L3('ชม.','h','小时')}</small></span>
       <span class="ht odbar"><i class="g1" style="width:${x.ap/mx*100}%"></i><i class="odpdb" style="width:${x.pd/mx*100}%"></i></span></summary>
-      <div class="odl">${x.items.sort((p,q)=>p.date.localeCompare(q.date)).map(item).join('')}</div></details>`; };
+      <div class="odl">${mine(x.uid)}${x.items.sort((p,q)=>p.date.localeCompare(q.date)).map(item).join('')}</div></details>`; };
+  const has=new Set(rows.map(x=>x.uid)),zero=teamMembers().filter(u=>!has.has(u.id)&&(!OD.team||u.team===OD.team)).sort((p,q)=>String(p.name).localeCompare(String(q.name)));
+  const zrow=u=>`<details class="odp odz" data-n="${esc(String(nm(u.id,u.name)).toLowerCase())}" hidden><summary>${av(u,'sm')}<span class="odn"><b>${esc(nm(u.id,u.name))}</b><small>${adm&&!OD.team?esc(u.team||'')+' · ':''}${L3('ไม่มี OT ในช่วงนี้','No OT in this period','这段时间没有加班')}</small></span><span class="odt"><b>0</b><small>${L3('ชม.','h','小时')}</small></span></summary><div class="odl">${mine(u.id)}</div></details>`;
   return head('สรุป OT ทีม',`<div class="odtabs">${tab('day',L3('รายวัน','Day','日'))}${tab('week',L3('รายสัปดาห์','Week','周'))}${tab('month',L3('รายเดือน','Month','月'))}</div>
     <div class="ltY"><button class="ib" data-act="odNav" data-d="-1" aria-label="${L3('ก่อนหน้า','Previous','上一个')}">${ic('l')}</button><b class="odlb">${esc(odLabel(a,b))}</b><button class="ib" data-act="odNav" data-d="1" aria-label="${L3('ถัดไป','Next','下一个')}">${ic('r')}</button></div>`)
   +(OD.p==='month'&&M&&M.s&&M.s.cycleStart!==1?`<div class="chips" style="margin-top:12px"><button class="chip ${odPay()?'on':''}" data-act="odPay" data-v="1">${L3(`ตามงวดเงินเดือน (ตัดวันที่ ${M.s.cycleStart-1})`,`Pay period (ends on day ${M.s.cycleStart-1})`,`按工资周期（${M.s.cycleStart-1}日截止）`)}</button><button class="chip ${odPay()?'':'on'}" data-act="odPay" data-v="0">${L3('ตามปฏิทิน','Calendar month','按自然月')}</button></div>`:'')
@@ -2629,7 +2647,15 @@ function vOtDash(){
     <p class="note" style="margin-bottom:0">${adm?(OD.team?esc(OD.team):'ทุกทีม'):L3('ทีม ','Team ','团队 ')+esc(T.me.team)} · ${L3('ไม่นับคำขอที่ไม่อนุมัติ','Rejected requests are not counted','不计已拒绝的申请')}</p></section>`
   +chart
   +`<section class="card"><div class="hd"><h2>${L3('รายคน','By person','按人员')}</h2>${OD.p==='month'&&!odPay()?`<button class="lnk" data-act="xlsx">${ic('dl')} Excel</button>`:''}</div>
-    ${rows.length?rows.map(row).join('')+`<p class="note" style="margin:8px 0 0">${L3('แตะชื่อเพื่อดูรายการ OT','Tap a name to see the entries','点名字查看明细')}</p>`:`<div class="empty">${L3('ไม่มี OT ในช่วงนี้','No OT in this period','这段时间没有加班')}</div>`}</section>`;
+    <input id="odq" class="odsr" type="search" autocomplete="off" enterkeyhint="search" placeholder="${L3('ค้นหาชื่อพนักงาน','Search a name','搜索姓名')}" value="${esc(OD.q||'')}" aria-label="${L3('ค้นหาชื่อพนักงาน','Search a name','搜索姓名')}">
+    ${rows.map(row).join('')}${zero.map(zrow).join('')}
+    <div class="empty" id="odnone" ${rows.length?'hidden':''}>${L3('ไม่มี OT ในช่วงนี้','No OT in this period','这段时间没有加班')}</div>
+    <p class="note" style="margin:8px 0 0">${L3('แตะชื่อเพื่อดูรายการ OT และยอดสัปดาห์นี้/งวดนี้ของคนนั้น','Tap a name to see the entries and their week / period totals','点名字查看明细及本周/本期合计')}</p></section>`;
+}
+function odFilter(q){
+  q=String(q||'').trim().toLowerCase(); const R=[...document.querySelectorAll('#main details.odp')]; let n=0;
+  R.forEach(r=>{ const m=!q||r.dataset.n.includes(q),show=r.classList.contains('odz')?(!!q&&m):m; r.hidden=!show; if(show) n++; if(q&&show&&r.classList.contains('odz')) r.open=true; });
+  const e=document.getElementById('odnone'); if(e){ e.hidden=n>0; e.textContent=q?L3('ไม่พบชื่อนี้','No one with that name','没有找到这个名字'):L3('ไม่มี OT ในช่วงนี้','No OT in this period','这段时间没有加班'); }
 }
 /* payslip PDF: drawn on a canvas (keeps Thai fonts) and wrapped into an A4 PDF */
 async function slipPdf(btn){
@@ -3336,6 +3362,7 @@ function plToggle(id){
 }
 document.addEventListener('submit',e=>{ if(e.target.id!=='plAdd') return; e.preventDefault(); const i=$('#plIn'),t=i.value.trim(); if(!t) return;
   plDay(PL.day).items.push({id:uid(),t:t.slice(0,120),time:$('#plTm').value||'',pr:'',done:false,at:Date.now()}); plSave(); render(); setTimeout(()=>{ const n=$('#plIn'); if(n) n.focus(); },30); });
+document.addEventListener('input',e=>{ if(e.target.id==='odq'){ OD.q=e.target.value; odFilter(OD.q); } });
 { let nt=null; document.addEventListener('input',e=>{ if(e.target.id!=='plNote') return; const v=e.target.value; clearTimeout(nt); nt=setTimeout(()=>{ plDay(PL.day).note=v.slice(0,2000); plSave(); const s=$('#plSaved'); if(s) s.textContent=tr('บันทึกแล้ว'); },600); }); }
 /* reading progress per story, per user (synced with the planner data) */
 const rdMap=()=>{ if(!PL.uid&&T.me) plLoad(); PL.d.read=PL.d.read||{}; return PL.d.read; };
@@ -4101,17 +4128,17 @@ function vMoney(){
   ${msub==='wallet'||msub==='tx'||msub==='plan'?'':`<div class="cyc"><button data-act="cyc" data-n="-1" aria-label="รอบก่อน">${ic('l')}</button><span>${esc(cycLabel(cyc))}</span><button data-act="cyc" data-n="1" aria-label="รอบถัดไป">${ic('r')}</button></div>`}
   <div class="chips">${[['wallet','รายรับ-รายจ่าย'],['plan','งบ & เป้าออม'],['sum','เงินเดือน/สลิป'],['cal','ปฏิทินงาน']].map(([v,l])=>`<button class="chip ${msub===v?'on':''}" data-act="msub" data-v="${v}">${l}</button>`).join('')}</div></header>`;
   const sample=M.sample?`<div class="banner">มีข้อมูลตัวอย่างอยู่ <button class="lnk" data-act="arm" data-go="mClear">ล้างข้อมูลตัวอย่าง</button></div>`:'';
-  if(msub==='cal') return top+sample+adjCard(r)+mCal(r);
+  if(msub==='cal') return top+sample+otCard(r,1)+adjCard(r)+mCal(r);
   if(msub==='plan') return top+sample+vPlan();
   if(msub==='tx'||msub==='wallet') return top+sample+vWallet();
   const s=M.s,cats={}; r.tx.filter(t=>t.type==='out').forEach(t=>cats[t.cat]=(cats[t.cat]||0)+num(t.amount));
   const cl=Object.entries(cats).sort((a,b)=>b[1]-a[1]),mx=cl.length?cl[0][1]:1;
   const H=money(r.h);
-  return top+sample+adjCard(r)+`<section class="card"><h2>สลิปประมาณการ</h2><table class="slip">
+  return top+sample+otCard(r)+adjCard(r)+`<section class="card"><h2>สลิปประมาณการ</h2><table class="slip">
   <tr><td>ฐานเงินเดือน<small>${s.payType==='monthly'?`เดือนละ ${money(s.salary)}${r.unpaid?` หักลา/ขาด ${r.unpaid} วัน`:''}`:`${r.work+r.leave} วัน × ${money(s.dailyWage)}`}</small></td><td>${money(r.base)}</td></tr>
-  <tr><td>OT วันปกติ ×${s.wd}<small>${r.ot15} ชม. × ${H}</small></td><td>${money(r.ot15Pay)}</td></tr>
-  <tr><td>ทำงานวันหยุด ×${s.hol}<small>${r.holH} ชม. (${r.hol} วัน)</small></td><td>${money(r.holPay)}</td></tr>
-  <tr><td>OT วันหยุด ×${s.holOT}<small>${r.ot3} ชม.</small></td><td>${money(r.ot3Pay)}</td></tr>
+  <tr><td>OT วันปกติ ×${s.wd}<small>${r.ot15} ชม. × ${money(r.h*s.wd)}</small></td><td>${money(r.ot15Pay)}</td></tr>
+  <tr><td>ทำงานวันหยุด ×${s.hol}<small>${r.holH} ชม. × ${money(r.h*s.hol)} (${r.hol} วัน)</small></td><td>${money(r.holPay)}</td></tr>
+  <tr><td>OT วันหยุด ×${s.holOT}<small>${r.ot3} ชม. × ${money(r.h*s.holOT)}</small></td><td>${money(r.ot3Pay)}</td></tr>
   <tr><td>ค่าข้าวปกติ<small>${r.days} วัน × ${money(s.mealDay)}</small></td><td>${money(r.meal)}</td></tr>
   <tr><td>ค่าข้าว OT<small>${r.otDays} วัน × ${money(s.mealOT)}</small></td><td>${money(r.mealOT)}</td></tr>
   <tr><td>ค่ารถ<small>${s.travelMode==='month'?'เหมาต่อเดือน':`${r.days} วัน × ${money(s.travel)}`}</small></td><td>${money(r.trav)}</td></tr>
@@ -4181,6 +4208,25 @@ function goalAddSheet(id){
       const was=num(g.saved); g.saved=was+a; if(v.tx) M.tx.push({id:uid(),at:Date.now(),type:'out',cat:'อื่นๆ',amount:a,date:todayK(),note:'เก็บออม: '+g.name});
       mSave(); closeSheet(); if(was<num(g.target)&&g.saved>=num(g.target)) toast(L3('🎉 ถึงเป้า "'+g.name+'" แล้ว!','🎉 Goal reached: '+g.name,'🎉 已达成目标：'+g.name),'ok'); else toast(L3('ฝากแล้ว ฿','Saved ฿','已存入 ฿')+money(a).replace(/\.00$/,''),'ok'); };
   });
+}
+function otCard(r,mini){
+  const s=M.s,otH=r.ot15+r.ot3,otPay=r.ot15Pay+r.ot3Pay,all=r.otPay+r.mealOT,hh=x=>+num(x).toFixed(2);
+  if(mini) return `<button class="otmini" data-act="msub" data-v="sum">${ic('clock')}<span>${L3('OT รอบนี้','OT this period','本期加班')} <b>${hh(otH)} ${L3('ชม.','h','小时')}</b> · ฿${money(otPay)}</span>${ic('r')}</button>`;
+  const days=Object.keys(M.work).filter(k=>k>=r.a&&k<=r.b&&(num(M.work[k].ot15)+num(M.work[k].ot3)>0||M.work[k].type==='hol')).sort();
+  const m0=v=>money(v).replace(/\.00$/,''),f=s.payType==='monthly'?`${m0(s.salary)} ÷ ${s.divisor} ÷ ${s.hours}`:`${m0(s.dailyWage)} ÷ ${s.hours}`;
+  const row=(l,sub,v)=>`<tr><td>${l}<small>${sub}</small></td><td>${money(v)}</td></tr>`;
+  const adj=num(r.adj.ot15)+num(r.adj.ot3)+num(r.adj.holH);
+  return `<section class="card otc"><h2>${L3('OT รอบนี้','OT this period','本期加班')}</h2>
+  <div class="otbig"><div><b>${hh(otH)}</b><span>${L3('ชม. OT รวม','Total OT hours','加班总小时')}</span></div><div><b>${money(otPay)}</b><span>${L3('เงิน OT (฿)','OT pay (฿)','加班费 (฿)')}</span></div><div><b>${r.otDays}</b><span>${L3('วันที่มี OT','Days with OT','加班天数')}</span></div></div>
+  <table class="slip">${row(L3(`OT วันปกติ ×${s.wd}`,`Weekday OT ×${s.wd}`,`平日加班 ×${s.wd}`),`${hh(r.ot15)} ${L3('ชม.','h','小时')} × ${money(r.h*s.wd)}`,r.ot15Pay)}
+  ${r.ot3?row(L3(`OT วันหยุด ×${s.holOT}`,`Holiday OT ×${s.holOT}`,`假日加班 ×${s.holOT}`),`${hh(r.ot3)} ${L3('ชม.','h','小时')} × ${money(r.h*s.holOT)}`,r.ot3Pay):''}
+  ${r.holH?row(L3(`ทำงานวันหยุด ×${s.hol}`,`Holiday work ×${s.hol}`,`假日上班 ×${s.hol}`),`${hh(r.holH)} ${L3('ชม.','h','小时')} × ${money(r.h*s.hol)}`,r.holPay):''}
+  ${row(L3('ค่าข้าว OT','OT meal','加班餐补'),`${r.otDays} ${L3('วัน','days','天')} × ${money(s.mealOT)}`,r.mealOT)}
+  <tr class="tot"><td>${L3('รวมเงินจาก OT','Total from OT','加班合计')}</td><td class="pos">${money(all)}</td></tr></table>
+  <p class="note">${L3('ค่าแรงต่อชม.','Hourly rate','时薪')} = ${f} = <b>${money(r.h)}</b> ฿ · OT ×${s.wd} = <b>${money(r.h*s.wd)}</b> ${L3('฿/ชม.','฿/h','฿/小时')}${adj?' · '+L3(`รวมยอดที่ใส่เพิ่มเอง ${hh(adj)} ชม.`,`includes ${hh(adj)} h added by hand`,`含手动添加 ${hh(adj)} 小时`):''}</p>
+  ${days.length?`<details class="otd"><summary>${L3(`ดูรายวัน (${days.length} วัน)`,`By day (${days.length})`,`按天查看（${days.length} 天）`)}</summary>${days.map(k=>{ const w=M.work[k],ph=num(w.ot15)*r.h*s.wd+num(w.ot3)*r.h*s.holOT+(w.type==='hol'?(num(w.holH)||s.hours)*r.h*s.hol:0);
+    return `<div class="otdr" data-act="day" data-k="${k}"><span>${esc(sd(k))}</span><span>${[num(w.ot15)?hh(w.ot15)+' '+L3('ชม.','h','小时')+' ×'+s.wd:'',num(w.ot3)?hh(w.ot3)+' '+L3('ชม.','h','小时')+' ×'+s.holOT:'',w.type==='hol'?L3('วันหยุด','holiday','假日')+' '+hh(num(w.holH)||s.hours)+' '+L3('ชม.','h','小时'):''].filter(Boolean).join(' · ')}</span><b>${money(ph)}</b></div>`; }).join('')}</details>`:''}
+  </section>`;
 }
 function adjCard(r){
   const j=r.adj,has=['ot15','holH','ot3','days','otDays','other'].some(k=>num(j[k]));
@@ -4285,9 +4331,15 @@ function txSheet(type,id,pre){
       W.day=o.date; W.m=o.date.slice(0,7); mSave(); closeSheet(); toast('บันทึกแล้ว'); if(o.type==='out') budgetCheck(o.cat,o.date); };
   });
 }
-function mSettings(){
-  const s=M.s,n=(id,l,v,step='any')=>`<div><label class="f" for="${id}">${l}</label><input id="${id}" name="${id}" type="number" inputmode="decimal" step="${step}" min="0" value="${esc(v)}"></div>`;
-  sheet('ตั้งค่าเงินเดือน & OT',`<form id="f"><label class="f">รูปแบบค่าจ้าง</label>${radios('payType',[['monthly','รายเดือน'],['daily','รายวัน']],s.payType)}
+function payPreGo(){ if(!PAYPRE||!T.me) return; const p=PAYPRE; PAYPRE=null; setTimeout(()=>gate(()=>{ view='money'; msub='sum'; render(); mSettings(p); }),400); }
+function payLink(o){ const q=new URLSearchParams({pay:'1'}); ['divisor','hours','wd','hol','holOT','mealDay','mealOT','travel','diligence','ssoRate','ssoCap'].forEach(k=>q.set(k,String(num(o[k]))));
+  q.set('travelMode',o.travelMode==='month'?'month':'day'); q.set('sso',o.sso?'1':'0'); q.set('dilCut',o.dilCut?'1':'0'); q.set('cut',String(o.cycleStart===1?0:o.cycleStart-1));
+  return location.origin+location.pathname+'?'+q.toString(); }
+function mSettings(pre){
+  const s={...M.s,...(pre||{})},n=(id,l,v,step='any')=>`<div><label class="f" for="${id}">${l}</label><input id="${id}" name="${id}" type="number" inputmode="decimal" step="${step}" min="0" value="${esc(v)}"></div>`;
+  const m0=v=>money(v).replace(/\.00$/,'');
+  const preTxt=pre?[pre.mealDay!=null?L3(`ค่าข้าว ${m0(pre.mealDay)}`,`meal ${m0(pre.mealDay)}`,`餐补 ${m0(pre.mealDay)}`):'',pre.travel!=null?L3(`ค่ารถ ${m0(pre.travel)}`,`travel ${m0(pre.travel)}`,`车补 ${m0(pre.travel)}`):'',pre.mealOT!=null?L3(`ข้าว OT ${m0(pre.mealOT)}`,`OT meal ${m0(pre.mealOT)}`,`加班餐 ${m0(pre.mealOT)}`):'',pre.wd!=null?'OT ×'+pre.wd:'',pre.cycleStart?L3(`ตัดรอบ${pre.cycleStart===1?'สิ้นเดือน':'วันที่ '+(pre.cycleStart-1)}`,`cut-off ${pre.cycleStart===1?'end of month':'day '+(pre.cycleStart-1)}`,`截止${pre.cycleStart===1?'月底':(pre.cycleStart-1)+'日'}`):''].filter(Boolean).join(' · '):'';
+  sheet('ตั้งค่าเงินเดือน & OT',`${pre?`<div class="banner" style="margin:0 0 12px">${L3('ค่าจากลิงก์ที่เปิดมา: ','Values from the link: ','来自链接的设置：')}<b>${esc(preTxt)}</b><br><small>${L3('ตรวจดูแล้วกด "บันทึก" ด้านล่าง · เงินเดือนของคุณไม่เปลี่ยน','Check them, then tap Save · your salary stays the same','检查后点“保存” · 你的工资不变')}</small></div>`:''}<form id="f"><label class="f">รูปแบบค่าจ้าง</label>${radios('payType',[['monthly','รายเดือน'],['daily','รายวัน']],s.payType)}
   <div class="two">${n('salary','เงินเดือน ฿',s.salary)}${n('dailyWage','ค่าแรงรายวัน ฿',s.dailyWage)}${n('hours','ชม.ทำงาน/วัน',s.hours)}${n('divisor','หารวัน/เดือน',s.divisor,'1')}</div>
   <h3 style="margin-top:18px">อัตรา OT (เท่าของค่าแรงต่อชั่วโมง)</h3>
   <div class="two">${n('wd','OT วันปกติ',s.wd)}${n('hol','ทำงานวันหยุด',s.hol)}${n('holOT','OT วันหยุด',s.holOT)}</div>
@@ -4301,8 +4353,13 @@ function mSettings(){
   <label class="f" for="cut">วันตัดรอบเงินเดือน (วันสุดท้ายของรอบ)</label><select id="cut" name="cut">${[[0,'สิ้นเดือน (รอบ 1 – สิ้นเดือน)'],...[...Array(27)].map((_,i)=>[i+1,L3(`วันที่ ${i+1} (รอบ ${i+2} – ${i+1})`,`Day ${i+1} (period ${i+2} – ${i+1})`,`${i+1}日（${i+2}日 – ${i+1}日）`)])].map(([v,l])=>`<option value="${v}" ${(s.cycleStart===1?0:s.cycleStart-1)===v?'selected':''}>${l}</option>`).join('')}</select>
   <p class="note" id="cutEx"></p>
   <p class="note">ปี 2569 เพดานค่าจ้าง ม.33 อยู่ที่ 17,500 บาท จึงหักสูงสุด 875 บาท</p>
-  <div class="acts"><button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
+  <div class="acts"><button class="btn" type="submit">บันทึก</button></div>
+  <button type="button" class="btn ghost full" id="payShare" style="margin-top:10px">${ic('link')} ${L3('ส่งค่าตั้งของบริษัทให้เพื่อน (ไม่รวมเงินเดือน)','Send company settings to a coworker (no salary)','把公司设置发给同事（不含工资）')}</button></form>`,el=>{
     const f=el.querySelector('#f');
+    el.querySelector('#payShare').onclick=async()=>{ const v=Object.fromEntries(new FormData(f)),o={travelMode:v.travelMode,sso:v.sso==='1',dilCut:v.dilCut==='1'}; ['divisor','hours','wd','hol','holOT','mealDay','mealOT','travel','diligence','ssoRate','ssoCap'].forEach(k=>o[k]=num(v[k]));
+      const ct=Math.min(27,Math.max(0,Math.round(num(v.cut))||0)); o.cycleStart=ct?ct+1:1; const url=payLink(o),title=L3('ค่าตั้งเงินเดือน & OT ของบริษัท','Company pay & OT settings','公司工资与加班设置');
+      try{ if(navigator.share){ await navigator.share({title,text:title,url}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+      try{ await navigator.clipboard.writeText(url); toast(L3('คัดลอกลิงก์แล้ว ส่งให้เพื่อนในไลน์ได้เลย','Link copied','链接已复制'),'ok'); }catch(e){ prompt('Link',url); } };
     f.querySelectorAll('input[name=payType]').forEach(r=>r.onchange=()=>{ f.hol.value=r.value==='daily'?2:1; });
     const cutEx=()=>{ const ct=+f.cut.value,S=ct?ct+1:1,t=new Date(),y=t.getFullYear(),m=t.getMonth(),st=S===1?new Date(y,m,1):new Date(y,m-1,S),en=S===1?new Date(y,m+1,0):new Date(y,m,ct);
       el.querySelector('#cutEx').textContent=L3(`เช่น งวด ${MON[LANG][en.getMonth()]} = ${fmtDM(st)} – ${fmtDM(en)} · OT และวันทำงานในช่วงนี้จะรวมอยู่ในงวดนี้`,`e.g. ${MON[LANG][en.getMonth()]} pay = ${fmtDM(st)} – ${fmtDM(en)}; OT and work days in this range count toward it`,`例如 ${en.getMonth()+1}月工资 = ${fmtDM(st)} – ${fmtDM(en)}，期间的加班和出勤都算在内`); };
