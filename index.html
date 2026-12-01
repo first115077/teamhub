@@ -283,7 +283,12 @@ table.shift{border-collapse:separate;border-spacing:3px;width:100%;min-width:330
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}100%{box-shadow:0 0 0 14px rgba(239,68,68,0)}}
 .qbtn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .qbtn button,.qbtn label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:14px;background:var(--soft);font-weight:600;font-size:14px;color:var(--ink);position:relative;overflow:hidden;cursor:pointer}
-.qbtn span{font:700 20px Prompt,sans-serif}.qbtn .i{width:18px;height:18px;color:var(--blue)}
+.qbtn span{font:700 20px Prompt,sans-serif}
+.qkw{margin-top:12px}.qkh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:6px}.qkh .lnk[hidden]{display:none}
+.qks,.qkrow{display:flex;flex-wrap:wrap;gap:8px}.qkrow{margin-top:12px;align-items:center}.qkrow>span{width:100%;font-size:12px;color:var(--mute)}
+.qk{min-height:42px;padding:0 15px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:600;font-size:15px;border:1.5px solid transparent;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.qk small{color:var(--mute);font-weight:500;font-size:12.5px}.qk.on{border-color:var(--blue);box-shadow:0 0 12px -4px var(--blue)}
+.qkadd{display:flex;gap:8px;margin-top:10px}.qkadd[hidden]{display:none}.qkadd input{flex:1;min-width:0}.qkadd .btn{width:auto;padding:0 18px}.qbtn .i{width:18px;height:18px;color:var(--blue)}
 .slip input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
 .wtot{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:8px}.wtot b{font:600 15px Prompt,sans-serif;display:block}
 .wcal{gap:4px}
@@ -1600,6 +1605,7 @@ const D = {
 'แข่งวาดรูป':['Drawing battle','画画对战'],
 'แปลว่าอะไร?':['What does it mean?','是什么意思？'],
 'ไม่พบห้องนี้ ตรวจรหัสอีกครั้ง':['Room not found. Check the code','找不到房间，请检查房间码'],
+'✓ ลงหน้าเงินเดือนแล้ว':['✓ Added to your pay','✓ 已计入工资'],
 'รวม':['Total','合计'],
 'แชท':['Chat','聊天'],
 'โดย':['by','由'],
@@ -2051,12 +2057,12 @@ function onMe(me){
   T.booted=true; T.me=me;
   if(!me){ subs.forEach(u=>u()); subs=[]; subKey=''; rr(); return; }
   const k=me.uid+'|'+me.role+'|'+me.team;
-  if(me.uid!==mUid){ mUid=me.uid; PIN.ok=false; moneyLoaded=false;
+  if(me.uid!==mUid){ mUid=me.uid; PIN.ok=false; moneyLoaded=false; moneyReady=false;
     if(!ls.get(mKey())&&ls.get(MKEY)&&!DEMO){ ls.set(mKey(),ls.get(MKEY)); try{ localStorage.removeItem(MKEY); }catch(e){} }
     mLoad(); if(DEMO&&M.fresh) mSeed(); cyc=curCycle(); W.m=null; W.day=null; }
   if(k!==subKey){ subKey=k; startSubs(); setTimeout(pushRegister,3000); }
   if(PL.uid!==me.uid) plLoad();
-  if(!moneyLoaded){ moneyLoaded=true; api.loadMoney().then(r=>{ if(r&&r.json){ try{ const d=JSON.parse(r.json); if((d.at||0)>(M.at||0)||M.fresh){ mLoad(r.json); ls.set(mKey(),r.json); rr(); } }catch(e){} } }).then(()=>{ if(ls.get('pin-reset')===me.uid){ delete M.pin; PIN.ok=false; mSave(); ls.set('pin-reset',''); toast('ล้าง PIN แล้ว ตั้งใหม่ได้ที่เมนูเงิน & OT','ok'); } }); }
+  if(!moneyLoaded){ moneyLoaded=true; api.loadMoney().then(r=>{ if(r&&r.json){ try{ const d=JSON.parse(r.json); if((d.at||0)>(M.at||0)||M.fresh){ mLoad(r.json); ls.set(mKey(),r.json); rr(); } }catch(e){} } }).then(()=>{ if(ls.get('pin-reset')===me.uid){ delete M.pin; PIN.ok=false; mSave(); ls.set('pin-reset',''); toast('ล้าง PIN แล้ว ตั้งใหม่ได้ที่เมนูเงิน & OT','ok'); } moneyReady=true; otAuto(); }); }
   rr();
 }
 function startSubs(){
@@ -2072,7 +2078,7 @@ function startSubs(){
   subs.push(api.watch('users',[],r=>{ T.users=r; rr(); }));
   subs.push(api.watch('tasks',teamF,r=>{ newTaskAlert(r); T.tasks=r; T.loaded.tasks=1; rr(); }));
   subs.push(api.watch('leaves',ownF,r=>{ reqAlert('leaves',r); T.leaves=r; T.loaded.leaves=1; rr(); }));
-  subs.push(api.watch('ots',ownF,r=>{ reqAlert('ots',r); T.ots=r; T.loaded.ots=1; rr(); }));
+  subs.push(api.watch('ots',ownF,r=>{ reqAlert('ots',r); T.ots=r; T.loaded.ots=1; otAuto(); rr(); }));
   subs.push(api.watch('away',teamF,r=>{ T.away=r; rr(); }));
   subs.push(api.watch('machines',teamF,r=>{ T.machines=r; T.loaded.machines=1; rr(); }));
   subs.push(api.watch('repairs',teamF,r=>{ repAlert(r); T.repairs=r; T.loaded.repairs=1; rr(); }));
@@ -2397,6 +2403,25 @@ function taskNew(){
     };
   });
 }
+/* approved OT -> my pay page */
+let moneyReady=false;
+const otKey=r=>r==='wd'?'ot15':r==='holot'?'ot3':'holH';
+function otApply(x,auto){
+  const k=otKey(x.rate),h=num(x.hours),w=M.work[x.date]||{type:'work',ot15:0,ot3:0,holH:0,extra:0,note:''};
+  if(auto){ // hours typed by hand for that day already cover this request: don't count twice
+    const before=T.ots.filter(o=>o.uid===x.uid&&o.date===x.date&&o.rate===x.rate&&M.imp.includes(o.id)).reduce((t,o)=>t+num(o.hours),0);
+    if(num(w[k])-before>=h){ M.imp.push(x.id); return false; } }
+  if(k!=='ot15') w.type='hol'; w[k]=num(w[k])+h; M.work[x.date]=w; M.imp.push(x.id); return true;
+}
+function cycOf(k){ const d=parse(k),S=M.s.cycleStart; let y=d.getFullYear(),m=d.getMonth(); if(d.getDate()<S){ m--; if(m<0){ m=11; y--; } } return {y,m}; }
+function otAuto(){
+  if(!moneyReady||!T.me||!M||!M.imp) return; const cut=addDays(todayK(),-62);
+  const L=T.ots.filter(o=>o.uid===T.me.uid&&o.status==='approved'&&o.date>=cut&&!M.imp.includes(o.id)).sort((p,q)=>p.date.localeCompare(q.date)); if(!L.length) return;
+  const added=L.filter(o=>otApply(o,true)); mSave(); if(!added.length) return;
+  const last=added[added.length-1].date,c=cycOf(last),now=curCycle(),prev=shift(now,-1);
+  if(c.y===prev.y&&c.m===prev.m) cyc=c; // show the cycle that holds the new OT (e.g. yesterday's OT on the 1st)
+  toast(L3('ลง OT ที่อนุมัติแล้วในเงินเดือน: ','Approved OT added to your pay: ','已批准加班已计入工资：')+added.map(o=>sd(o.date)+' '+num(o.hours)+' '+L3('ชม.','h','小时')).join(', '),'ok');
+}
 /* leave & OT */
 function reqRow(x,col,approve){
   const isL=col==='leaves';
@@ -2404,7 +2429,7 @@ function reqRow(x,col,approve){
   const imp=!isL&&!approve&&x.status==='approved'&&x.uid===T.me.uid;
   return `<div class="row"><span class="bub">${ic(isL?'plane':'clock')}</span><span class="t"><b>${approve||x.uid!==T.me.uid?esc(nm(x.uid,x.name))+' · ':''}${what}</b><small>${esc(isL?x.reason:x.job)||'-'}${x.approverName?' · โดย '+esc(nm(x.approver,x.approverName)):''}</small>${isL&&safeImg(x.img)?`<button class="attach" data-act="leavePic" data-id="${esc(x.id)}"><img src="${safeImg(x.img)}" alt="">ดูไฟล์แนบ</button>`:''}
   ${approve?`<span class="acts" style="margin-top:8px"><button class="btn green sm" data-act="appr" data-col="${col}" data-id="${esc(x.id)}" data-st="approved">อนุมัติ</button><button class="btn ghost sm" data-act="appr" data-col="${col}" data-id="${esc(x.id)}" data-st="rejected">ไม่อนุมัติ</button></span>`:''}
-  ${imp?(M.imp.includes(x.id)?'<small>ลงสมุดเงินแล้ว</small>':`<span class="acts" style="margin-top:8px"><button class="btn ghost sm" data-act="otImp" data-id="${esc(x.id)}">ลงสมุดเงิน&OT ของฉัน</button></span>`):''}
+  ${imp?(M.imp.includes(x.id)?'<small class="pos">✓ ลงหน้าเงินเดือนแล้ว</small>':`<span class="acts" style="margin-top:8px"><button class="btn ghost sm" data-act="otImp" data-id="${esc(x.id)}">ลงสมุดเงิน&OT ของฉัน</button></span>`):''}
   ${!approve&&x.status==='pending'&&x.uid===T.me.uid?`<span class="acts" style="margin-top:8px"><button class="btn ghost sm" data-act="arm" data-go="reqDel" data-col="${col}" data-id="${esc(x.id)}">ยกเลิกคำขอ</button></span>`:''}</span>
   <span class="st ${stc(x.status)}">${ST[stc(x.status)]}</span></div>`;
 }
@@ -3892,6 +3917,19 @@ function donut(cats,total){
   <div class="dnl">${cats.slice(0,5).map(([c,v])=>`<div><span><i style="background:${CAT_COLORS[c]||'#94a3b8'}"></i>${escR(c)}</span><b>${Math.round(v/total*100)}%</b></div><div class="bar"><i style="width:${v/total*100}%;background:${CAT_COLORS[c]||'#94a3b8'}"></i></div>`).join('')}</div></div>`;
 }
 const fk = n => n>=1000 ? (n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,'')+'k' : String(Math.round(n));
+// Quick picks for the note field: the user's pinned items plus notes they use often
+const QUICK_DEF={th:[['ข้าวเช้า','อาหาร'],['ข้าวเที่ยง','อาหาร'],['ข้าวเย็น','อาหาร'],['ต้มกระท่อม','เครื่องดื่ม']],
+  en:[['Breakfast','อาหาร'],['Lunch','อาหาร'],['Dinner','อาหาร'],['Coffee','เครื่องดื่ม']],zh:[['早餐','อาหาร'],['午餐','อาหาร'],['晚餐','อาหาร'],['咖啡','เครื่องดื่ม']]};
+function qkList(){ return Array.isArray(M.s.quick)?M.s.quick:(QUICK_DEF[LANG]||QUICK_DEF.th).map(([n,c])=>({n,c})); }
+function qkLast(type,n){ let b=null; for(const t of M.tx) if(t.type===type&&t.note===n&&(!b||t.date>b.date||(t.date===b.date&&(t.at||0)>(b.at||0)))) b=t; return b; }
+function qkItems(type){
+  const L=type==='out'?qkList():[],seen=new Set(L.map(x=>x.n)),c={},cut=addDays(todayK(),-120);
+  M.tx.forEach(t=>{ const n=(t.note||'').trim(); if(t.type===type&&n&&n.length<=30&&t.date>=cut&&!seen.has(n)) c[n]=(c[n]||0)+1; });
+  return L.map(x=>({n:x.n,c:x.c,pin:1})).concat(Object.entries(c).filter(x=>x[1]>=2).sort((p,q)=>q[1]-p[1]).slice(0,6).map(x=>({n:x[0]})));
+}
+function qkChip(type,x,act,edit,on){ const l=edit?null:qkLast(type,x.n);
+  return `<button type="button" class="qk ${x.pin?'pin':''} ${on?'on':''}" ${act?`data-act="${act}"`:''} data-n="${esc(x.n)}" data-c="${esc(x.c||'')}">${edit?(x.pin?'✕ ':'＋ '):''}${esc(x.n)}${l?` <small>฿${money(l.amount).replace(/\.00$/,'')}</small>`:''}</button>`; }
+
 function vWallet(){
   W.m=W.m||todayK().slice(0,7); W.day=W.day||todayK();
   const [y,m]=W.m.split('-').map(Number),first=new Date(y,m-1,1),last=new Date(y,m,0),a=ymd(first),b=ymd(last),td=todayK();
@@ -3906,6 +3944,7 @@ function vWallet(){
   return `<section class="card qbox"><div class="qin"><input id="qIn" placeholder="พิมพ์จด เช่น ข้าวมันไก่ 30 ชาเย็น 25" aria-label="พิมพ์จดรายการ" autocomplete="off" enterkeyhint="done">
   <button class="qmic" id="qMic" data-act="listen" aria-label="พูดจดรายการ">${ic('mic')}</button><button class="qgo" data-act="qadd" aria-label="บันทึก">${ic('send')}</button></div>
   <div class="qbtn"><button data-act="tx" data-type="out"><span class="neg">−</span> รายจ่าย</button><button data-act="tx" data-type="in"><span class="pos">+</span> รายรับ</button><label class="slip">${ic('img')} อ่านสลิป<input type="file" accept="image/*" id="slipIn"></label></div>
+  ${(()=>{ const Q=qkItems('out').slice(0,10); return Q.length?`<div class="qkrow"><span>${L3('กดบ่อย แตะเพื่อจดเร็ว','Quick picks, tap to log','常用，点一下快速记录')}</span>${Q.map(x=>qkChip('out',x,'qkGo')).join('')}</div>`:''; })()}
   <p class="note" style="margin:8px 2px 0">คิดเลขในช่องเงินได้ เช่น 120+35 · พูดจดได้หลายรายการในครั้งเดียว</p></section>
   <section class="card"><div class="cyc" style="margin:0 0 10px;background:var(--bg)"><button data-act="wMon" data-n="-1" aria-label="เดือนก่อน" style="color:var(--ink)">${ic('l')}</button><span style="color:var(--ink)">${esc(mon)}</span><button data-act="wMon" data-n="1" aria-label="เดือนถัดไป" style="color:var(--ink)">${ic('r')}</button></div>
   <div class="wtot"><span>จ่าย <b class="neg">฿${money(out).replace(/\.00$/,'')}</b></span><span>รับ <b class="pos">฿${money(inc).replace(/\.00$/,'')}</b></span><span>คงเหลือ <b class="${inc-out<0?'neg':'pos'}">฿${money(inc-out).replace(/\.00$/,'')}</b></span></div>
@@ -4131,9 +4170,10 @@ function daySheet(k){
 function txSheet(type,id,pre){
   pre=pre||{};
   const t=id?M.tx.find(x=>x.id===id):null; type=t?t.type:type;
-  const cats=ty=>radios('cat',(ty==='in'?CAT_IN:CAT_OUT).map(c=>[c,c]),t&&t.type===ty?t.cat:(ty==='in'?CAT_IN:CAT_OUT)[0]);
+  const cats=ty=>{ const C=ty==='in'?CAT_IN:CAT_OUT; return radios('cat',C.map(c=>[c,c]),t&&t.type===ty?t.cat:(!t&&ty===type&&C.includes(pre.cat)?pre.cat:C[0])); };
   sheet(t?'แก้ไขรายการ':(type==='in'?'เพิ่มรายรับ':'เพิ่มรายจ่าย'),`<form id="f">${radios('type',[['in','รายรับ'],['out','รายจ่าย']],type)}
-  <label class="f" for="xa">จำนวนเงิน (฿)</label><input id="xa" name="amount" type="text" inputmode="decimal" required autocomplete="off" placeholder="เช่น 120+35" value="${t?esc(t.amount):pre.amount?esc(pre.amount):''}" style="font:600 22px Prompt"><div class="calc" id="xcalc"></div>
+  <label class="f" for="xa">จำนวนเงิน (฿)</label><input id="xa" name="amount" type="text" inputmode="decimal" required autocomplete="off" placeholder="เช่น 120+35" value="${t?esc(t.amount):pre.amount?esc(pre.amount):''}" style="font:600 22px Prompt"><div class="calc" id="xcalc"></div>${t?'':`<div class="qkw" id="qkw"><div class="qkh"><span>${L3('กดบ่อย','Quick picks','常用')}</span><button type="button" class="lnk" id="qkEd">${L3('แก้ไข','Edit','编辑')}</button></div><div class="qks" id="qks"></div>
+  <div class="qkadd" id="qkadd" hidden><input id="qkIn" maxlength="30" placeholder="${L3('เพิ่มรายการ เช่น กาแฟ','Add an item, e.g. coffee','添加项目，例如：咖啡')}" autocomplete="off" enterkeyhint="done"><button type="button" class="btn sm" id="qkPlus">${L3('เพิ่ม','Add','添加')}</button></div></div>`}
   <label class="f">หมวด</label><div id="xc">${cats(type)}</div>
   <div class="two"><div><label class="f" for="xd">วันที่</label><input id="xd" name="date" type="date" required value="${t?esc(t.date):esc(pre.date||W.day||todayK())}"></div><div><label class="f" for="xn">โน้ต</label><input id="xn" name="note" maxlength="80" value="${t?esc(t.note):''}"></div></div>
   <label class="f">รูปใบเสร็จ (ไม่บังคับ)</label><div id="xpic">${t&&t.pic?'<div class="note">กำลังโหลดรูป…</div>':''}</div><label class="btn ghost sm" style="width:auto;display:inline-flex">${ic('img')} แนบรูป<input type="file" accept="image/*" id="xpin" hidden></label>
@@ -4141,9 +4181,25 @@ function txSheet(type,id,pre){
     const f=el.querySelector('#f');
     let getX=onePic(el,'#xpic','#xpin',pre.pic||''),hadPic=!!(t&&t.pic);
     if(t&&t.pic) api.get('receipts',mUid+'_'+t.id).then(r=>{ if(r&&safeImg(r.data)&&document.body.contains(f)) getX=onePic(el,'#xpic','#xpin',r.data); else if(document.body.contains(f)) el.querySelector('#xpic').innerHTML=''; }).catch(()=>{ el.querySelector('#xpic').innerHTML=''; });
-    f.querySelectorAll('input[name=type]').forEach(r=>r.onchange=()=>{ el.querySelector('#xc').innerHTML=cats(r.value); });
+    let qkR=null; f.querySelectorAll('input[name=type]').forEach(r=>r.onchange=()=>{ el.querySelector('#xc').innerHTML=cats(r.value); qkR&&qkR(); });
     const xa=el.querySelector('#xa'),xc=el.querySelector('#xcalc'); const sh=()=>{ const v=xa.value,r=calcExpr(v); xc.textContent=/[+\-*x×/]/.test(v.replace(/^-/,''))&&r>0?'= '+money(r)+' ฿':''; }; xa.addEventListener('input',sh); sh();
     if(!t&&pre.note) el.querySelector('#xn').value=pre.note;
+    if(!t){ let edit=false; const qks=el.querySelector('#qks'),xn=el.querySelector('#xn'),qkIn=el.querySelector('#qkIn'),ty=()=>(f.querySelector('input[name=type]:checked')||{}).value||type;
+      qkR=()=>{ const T0=ty(),I=qkItems(T0); if(T0!=='out') edit=false;
+        el.querySelector('#qkw').hidden=!I.length&&T0!=='out'; el.querySelector('#qkEd').hidden=T0!=='out';
+        el.querySelector('#qkadd').hidden=!edit; el.querySelector('#qkEd').textContent=edit?L3('เสร็จ','Done','完成'):L3('แก้ไข','Edit','编辑');
+        qks.innerHTML=I.map(x=>qkChip(T0,x,'',edit,!edit&&x.n===xn.value.trim())).join('')+(edit?`<p class="note" style="width:100%;margin:2px 0 0">${L3('แตะ ✕ เพื่อเอาออก · แตะ ＋ เพื่อปักไว้ประจำ','Tap ✕ to remove · tap ＋ to keep it','点 ✕ 移除 · 点 ＋ 固定')}</p>`:''); };
+      const keep=L=>{ M.s.quick=L; mSave(); qkR(); };
+      const add=()=>{ const n=qkIn.value.trim().slice(0,30); if(!n) return; const L=qkList().slice(); if(!L.some(x=>x.n===n)) L.push({n,c:(f.querySelector('input[name=cat]:checked')||{}).value||''}); qkIn.value=''; keep(L); };
+      el.querySelector('#qkEd').onclick=()=>{ edit=!edit; qkR(); if(edit) setTimeout(()=>{ try{ qkIn.focus(); }catch(e){} },40); };
+      el.querySelector('#qkPlus').onclick=add; qkIn.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); add(); } };
+      qks.onclick=e=>{ const b=e.target.closest('.qk'); if(!b) return; const n=b.dataset.n,T0=ty();
+        if(edit){ const L=qkList().slice(); keep(b.classList.contains('pin')?L.filter(x=>x.n!==n):L.concat([{n,c:((qkLast(T0,n)||{}).cat)||''}])); return; }
+        xn.value=n; const l=qkLast(T0,n),c=(l&&l.cat)||b.dataset.c,r=c&&[...f.querySelectorAll('input[name=cat]')].find(r=>r.value===c); if(r) r.checked=true;
+        if(l&&!xa.value.trim()){ xa.value=String(l.amount); sh(); }
+        qks.querySelectorAll('.qk').forEach(x=>x.classList.toggle('on',x===b)); setTimeout(()=>{ try{ xa.focus(); xa.select(); }catch(e){} },30); };
+      xn.addEventListener('input',()=>qks.querySelectorAll('.qk').forEach(x=>x.classList.toggle('on',x.dataset.n===xn.value.trim())));
+      qkR(); }
     if(!t) setTimeout(()=>{ try{ xa.focus(); }catch(e){} },60);
     f.onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(f));
       const amt=calcExpr(v.amount); if(!(amt>0)){ toast('จำนวนเงินไม่ถูกต้อง','err'); shake(el.querySelector('#xa')); return; }
@@ -4380,6 +4436,7 @@ const ACT={
   adjDel:()=>{ const k=ymd(range(cyc).start); if(M.adj) delete M.adj[k]; mSave(); closeSheet(); toast('ล้างแล้ว'); },
   dayDel:d=>{ delete M.work[d.k]; mSave(); closeSheet(); toast('ล้างแล้ว'); },
   tx:d=>gate(()=>txSheet(d.type,d.id)),
+  qkGo:d=>gate(()=>{ const l=qkLast('out',d.n); txSheet('out',null,{note:d.n,cat:(l&&l.cat)||d.c,amount:l?String(l.amount):'',date:W.day||todayK()}); }),
   mset:()=>gate(mSettings), backup:()=>gate(backupSheet), install:installSheet, profile:profileSheet,
   doInstall:()=>{ if(deferred){ deferred.prompt(); deferred=null; closeSheet(); rr(); } else location.href='install.html'; },
   copyBk:()=>{ const t=$('#bk'); (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('คัดลอกแล้ว','ok'),()=>{ t.select(); toast('กดค้างเพื่อคัดลอก'); }); },
@@ -4394,10 +4451,7 @@ const ACT={
   appr:d=>{ const x=d.col==='leaves'?T.leaves.find(l=>l.id===d.id):null;
     run(api.upd(d.col,d.id,{status:d.st,approver:T.me.uid,approverName:T.me.name,decidedAt:Date.now()})
       .then(()=>x&&d.st==='approved'?api.add('away',{uid:x.uid,name:x.name,team:x.team,from:x.from,to:x.to,type:x.type,leaveId:x.id,by:T.me.uid,createdAt:Date.now()}):null)).then(ok=>ok&&toast(ST[d.st])); },
-  otImp:d=>{ const x=T.ots.find(o=>o.id===d.id); if(!x||M.imp.includes(x.id)) return;
-    const w=M.work[x.date]||{type:'work',ot15:0,ot3:0,holH:0,extra:0,note:''}; const h=num(x.hours);
-    if(x.rate==='wd') w.ot15=num(w.ot15)+h; else if(x.rate==='holot'){ w.type='hol'; w.ot3=num(w.ot3)+h; } else { w.type='hol'; w.holH=num(w.holH)+h; }
-    M.work[x.date]=w; M.imp.push(x.id); mSave(); toast('ลง OT วันที่ '+sd(x.date)+' แล้ว'); },
+  otImp:d=>{ const x=T.ots.find(o=>o.id===d.id); if(!x||M.imp.includes(x.id)) return; otApply(x,false); mSave(); toast('ลง OT วันที่ '+sd(x.date)+' แล้ว'); },
   room:d=>{ room=d.v; render(); scrollTo(0,document.body.scrollHeight); },
   member:d=>memberSheet(d.id),
   arm:()=>{ if(Date.now()-armHeld<800) return; toast('กดค้างไว้เพื่อยืนยัน'); },
