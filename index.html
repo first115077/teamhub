@@ -664,7 +664,25 @@ details.mg2[open]{border-color:color-mix(in srgb,var(--n2) 45%,transparent)}deta
 
 .joinf{display:flex;gap:8px}.joinf input{flex:1;font:700 22px "Chakra Petch",sans-serif;letter-spacing:6px;text-align:center}
 .pgame .pgh{display:flex;gap:14px;align-items:center}.pge{font-size:38px;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:var(--soft);flex:none}
-.pgame small{color:var(--mute)}.dmw{margin:12px 10px 0;padding:10px;border-radius:22px;background:radial-gradient(120% 90% at 50% 30%,#1f8a55,#0b4a2e 60%,#06301e);border:6px solid #7a4a22;box-shadow:inset 0 0 40px #0008,0 0 24px -8px #22c55e66;color:#fff}
+.pgame small{color:var(--mute)}.wwrap{padding:12px 12px 0}.wg{display:grid;gap:6px;justify-content:center;margin:4px auto 0}
+.wr{display:grid;grid-template-columns:repeat(5,var(--wt));gap:6px;--wt:min(58px,calc((100vw - 64px)/5))}.wr.sm{--wt:40px;margin:10px 0 4px}
+.wt{width:var(--wt);height:var(--wt);display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--mute) 45%,transparent);border-radius:8px;font:700 calc(var(--wt)*.52) "Chakra Petch",Prompt,sans-serif;color:var(--ink);text-transform:uppercase;user-select:none}
+.wr.sm .wt{font-size:20px}
+.wt.tp{border-color:var(--ink);animation:wpop .1s}@keyframes wpop{50%{transform:scale(1.1)}}
+.wt.sg{background:#16a34a;border-color:#16a34a;color:#fff;box-shadow:0 0 14px -4px #22c55e}.wt.sy{background:#ca8a04;border-color:#ca8a04;color:#fff;box-shadow:0 0 14px -4px #facc15}.wt.sb{background:#3a3a46;border-color:#3a3a46;color:#fff}
+.wt.flip{animation:wflip .5s ease both}@keyframes wflip{0%{transform:rotateX(0);background:transparent;border-color:color-mix(in srgb,var(--mute) 45%,transparent);color:var(--ink)}49%{transform:rotateX(90deg);background:transparent;color:var(--ink)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.wr.shake{animation:wshake .4s}@keyframes wshake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.wkb{margin:14px auto 0;max-width:500px;display:grid;gap:7px}.wkb.off{opacity:.45;pointer-events:none}
+.wkr{display:flex;gap:5px;justify-content:center}.wk{flex:1;max-width:44px;height:54px;border-radius:7px;background:color-mix(in srgb,var(--mute) 32%,transparent);color:var(--ink);font:700 16px "Chakra Petch",Prompt,sans-serif;display:grid;place-items:center;padding:0}
+.wk.wide{flex:1.6;max-width:68px;font-size:12px}.wk.sg{background:#16a34a;color:#fff}.wk.sy{background:#ca8a04;color:#fff}.wk.sb{background:#2a2a33;color:#9ca3af}
+.wk:active{transform:scale(.94)}
+.wsc{text-align:center;color:var(--mute);font-size:12px;margin:12px 0 0}
+.wres{margin:14px 0 0}.wres.fade{animation:wfade .4s 1.2s both}@keyframes wfade{from{opacity:0;transform:translateY(8px)}}
+.wans{display:flex;align-items:center;gap:10px;margin:6px 0}.wans b{font:700 34px "Chakra Petch",Prompt,sans-serif;letter-spacing:6px;color:var(--n1)}
+.wmean{margin:4px 0;font-size:16px}.wmean span{display:inline-block;min-width:62px;font-size:12px;color:var(--mute)}
+.wst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.wst b{display:block;font:700 26px "Chakra Petch",Prompt,sans-serif}.wst span{font-size:12px;color:var(--mute)}
+.wdb{display:flex;align-items:center;gap:8px;margin:6px 0}.wdb span{width:14px;font-weight:700}.wdb i{font-style:normal;display:block;text-align:right;padding:2px 8px;border-radius:4px;background:#16a34a;color:#fff;font-size:13px;font-weight:700}
+.dmw{margin:12px 10px 0;padding:10px;border-radius:22px;background:radial-gradient(120% 90% at 50% 30%,#1f8a55,#0b4a2e 60%,#06301e);border:6px solid #7a4a22;box-shadow:inset 0 0 40px #0008,0 0 24px -8px #22c55e66;color:#fff}
 .dmops{display:flex;gap:6px}.dmo{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:7px 8px;border-radius:14px;background:#0006;border:1.5px solid #ffffff22}
 .dmo.on{border-color:#facc15;box-shadow:0 0 14px -2px #facc15}.dmf{font-size:22px;line-height:1}.dmon{flex:1;min-width:0;display:flex;flex-direction:column}
 .dmon b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dmon small{font-size:11px;opacity:.75}
@@ -2246,7 +2264,7 @@ function render(){
   if(view==='money'&&!PIN.ok) view='home';
   if(!isTeam()&&!PERSONAL_VIEWS.includes(view)) view='home';
   const qv=$('#qIn')?$('#qIn').value:'',qf=document.activeElement&&document.activeElement.id==='qIn';
-  const V={dummy:vDummy,otdash:vOtDash,exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,party:vParty,room:vRoom,c4local:vC4Local,draw:vDraw,quotes:vQuotes,quote:vQuote,g2048:v2048,planner:vPlanner,repair:vRepair,machine:vMachine,speed:vSpeed,riddle:vRiddle,match:vMatch,dash:vDash,zh:vZh,zhgame:vZhGame,zhlesson:vZhLesson,zhstory:vZhStory,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
+  const V={wordle:vWordle,dummy:vDummy,otdash:vOtDash,exam:vExam,quiz:vQuiz,team:vTeam,game:vGame,stories:vStories,story:vStory,free:vFree,home:vHome,tasks:vTasks,chat:vChat,money:vMoney,more:vMore,leave:vLeave,leavetab:vLeaveTab,party:vParty,room:vRoom,c4local:vC4Local,draw:vDraw,quotes:vQuotes,quote:vQuote,g2048:v2048,planner:vPlanner,repair:vRepair,machine:vMachine,speed:vSpeed,riddle:vRiddle,match:vMatch,dash:vDash,zh:vZh,zhgame:vZhGame,zhlesson:vZhLesson,zhstory:vZhStory,ot:vOt,posts:vPosts,approve:vApprove,members:vMembers};
   const keepBottom = view==='chat' && (innerHeight+scrollY >= document.body.scrollHeight-120 || render.lastView!=='chat');
   if(view==='chat'&&room) ls.set('seen-'+room,String(Date.now()));
   main.innerHTML=(V[view]||vHome)(); main.classList.toggle('anim',render.lastView!==view); try{ if(view==='draw'||view==='room') drawAfter(); if(view==='otdash') odFilter(OD.q); if(view==='dummy'&&window.DMY) DMY.after(); }catch(e){}
@@ -2315,7 +2333,7 @@ function vHome(){
   const teamApps=[['go','repair','แจ้งซ่อม','wrench','c-red',T.repairs.filter(r=>r.status==='open').length],['go','tasks','ส่งงาน/มอบหมาย','clip','c-indigo',myOpen()],['go','ot','ขอ OT','clock','c-amber',0],['go','leave','ยื่นลา','plane','c-violet',0],['go','chat','แชท','chat','c-blue',unread()],['go','team','ตารางกะ','cal','c-teal',swW],['go','posts','ประกาศ','mega','c-red',0]];
   if(isLead()) teamApps.push(['go','approve','อนุมัติ','check','c-green',pa],['go','otdash','สรุป OT ทีม','clock','c-amber',0],['go','dash','แดชบอร์ด','chart','c-indigo',0]);
   if(isAdmin()) teamApps.push(['go','members','สมาชิก','users','c-slate',pendU]);
-  const learn=[['go','dummy','ดัมมี่','spark','c-green',0],['go','party','เล่นกับเพื่อน','users','c-violet',0],['go','draw','วาดตามคำบอก','img','c-pink',0],['go','g2048','2048','grid','c-amber',0],['go','zh','ภาษาจีน','chat','c-red',0],['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','match','จับคู่คำ','swap','c-violet',0],['go','speed','เทสเน็ต','gauge','c-teal',0],['go','game','เกมทายคำ','spark','c-indigo',0],['go','exam','ข้อสอบอังกฤษ','check','c-amber',0],['go','stories','นิทาน','clip','c-green',0],['go','free','คำศัพท์วันนี้','globe','c-blue',0]];
+  const learn=[['go','wordle','Wordle','grid','c-amber',0],['go','dummy','ดัมมี่','spark','c-green',0],['go','party','เล่นกับเพื่อน','users','c-violet',0],['go','draw','วาดตามคำบอก','img','c-pink',0],['go','g2048','2048','grid','c-amber',0],['go','zh','ภาษาจีน','chat','c-red',0],['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','match','จับคู่คำ','swap','c-violet',0],['go','speed','เทสเน็ต','gauge','c-teal',0],['go','game','เกมทายคำ','spark','c-indigo',0],['go','exam','ข้อสอบอังกฤษ','check','c-amber',0],['go','stories','นิทาน','clip','c-green',0],['go','free','คำศัพท์วันนี้','globe','c-blue',0]];
   const p=team?posts()[0]:null, mine=T.tasks.filter(t=>t.assignee===me.uid&&t.status!=='done').sort((a,b)=>String(a.due).localeCompare(String(b.due)));
   return `<header class="hero"><div class="toprow">${av(userOf(me.uid)||me)}<div class="who"><small>สวัสดีครับ</small><b>${esc(me.name)}</b><span class="tag"><i></i>${team?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div>
   <button class="ib" data-act="lang" aria-label="ภาษา" style="font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button>${team?`<button class="ib" data-act="go" data-v="${isLead()?'approve':'tasks'}" aria-label="การแจ้งเตือน">${ic('bell')}${(isLead()?pa:myOpen())?`<span class="dot">${isLead()?pa:myOpen()}</span>`:''}</button>`:''}</div></header>
@@ -2629,6 +2647,66 @@ function vDash(){
   <section class="card"><h2>งานรายคน</h2>${taskRows.length?taskRows.map(([n,o,d])=>`<div class="hb"><span class="hn">${esc(n)}</span><span class="ht"><i class="g3" style="width:${o/tmx2*100}%"></i><i class="g4" style="width:${d/tmx2*100}%"></i></span><b>${o}/${d}</b></div>`).join('')+'<p class="note" style="margin:6px 0 0"><span class="lg g3"></span>ค้าง <span class="lg g4"></span>เสร็จเดือนนี้</p>':'<div class="empty">ไม่มีข้อมูล</div>'}</section>
   <section class="card"><h2>OT ย้อนหลัง 6 เดือน</h2><div class="vb">${trend.map(([l,v],i)=>`<div><b>${v?+v.toFixed(0):''}</b><span class="vt"><i style="height:${v?Math.max(4,v/tmx*100):0}%" class="${i===5?'cur':''}"></i></span><small>${l}</small></div>`).join('')}</div><p class="note" style="margin:6px 0 0">หน่วย: ชั่วโมง</p></section>`;
 }
+/* Wordle: guess the 5-letter English word. Daily word (same for everyone) or unlimited practice. */
+const WD={mode:'daily',cur:'',shake:0,anim:-1,set:null,s:null};
+const WD_EPOCH='2026-12-01';
+function needWordle(){ if(window.WORDLE) return ''; if(!needWordle.l){ needWordle.l=1; loadScript('wordle.js').then(()=>{ needWordle.l=0; if(view==='wordle') render(); }).catch(()=>{ needWordle.l=0; toast(L3('โหลดเกมไม่ได้ ลองใหม่อีกครั้ง','Could not load the game','游戏加载失败'),'err'); }); } return `<section class="card">${skel(3)}</section>`; }
+function wdLoad(){ if(WD.s) return WD.s; let s=null; try{ s=JSON.parse(ls.get('wordle-v1')||'null'); }catch(e){}
+  return WD.s=s&&s.stats?s:{rows:5,daily:null,practice:null,stats:{played:0,won:0,streak:0,best:0,dist:[0,0,0,0,0,0]}}; }
+const wdSave=()=>ls.set('wordle-v1',JSON.stringify(WD.s));
+function wdOK(w){ if(!WD.set){ const o=WORDLE.ok; WD.set=new Set(); for(let i=0;i<o.length;i+=5) WD.set.add(o.slice(i,i+5)); } return WD.set.has(w); }
+const wdNo=k=>Math.round((parse(k)-parse(WD_EPOCH))/864e5);
+const wdInfo=w=>WORDLE.ans.find(a=>a[0]===w)||[w,'',''];
+function wdGame(){ const s=wdLoad(),td=todayK();
+  if(WD.mode==='daily'){ if(!s.daily||s.daily.date!==td){ const A=WORDLE.ans,n=wdNo(td); s.daily={date:td,w:A[((n%A.length)+A.length)%A.length][0],g:[],done:false,won:false,rows:s.rows}; wdSave(); } return s.daily; }
+  if(!s.practice){ s.practice={w:deckDraw('wordle',WORDLE.ans.map(a=>a[0]),1)[0],g:[],done:false,won:false,rows:s.rows}; wdSave(); }
+  return s.practice; }
+function wdScore(g,w){ const r=Array(5).fill('b'),left={}; for(let i=0;i<5;i++){ if(g[i]===w[i]) r[i]='g'; else left[w[i]]=(left[w[i]]||0)+1; }
+  for(let i=0;i<5;i++) if(r[i]!=='g'&&left[g[i]]>0){ r[i]='y'; left[g[i]]--; } return r; }
+function wdKeys(G){ const k={},rank={g:3,y:2,b:1}; G.g.forEach(g=>wdScore(g,G.w).forEach((c,i)=>{ if((rank[c]||0)>(rank[k[g[i]]]||0)) k[g[i]]=c; })); return k; }
+function wdShare(G){ const s=G.g.map(g=>wdScore(g,G.w).map(c=>({g:'🟩',y:'🟨',b:'⬛'})[c]).join('')).join('\n');
+  return `Team XD Wordle ${G.date?'#'+(wdNo(G.date)+1)+' ':''}${G.won?G.g.length:'X'}/${G.rows}\n${s}`; }
+function vWordle(){
+  const s=WORDLE_HEAD();
+  const w=needWordle(); if(w) return s+w;
+  const G=wdGame(),R=G.rows,K=wdKeys(G),st=wdLoad();
+  const el=(Date.now()-(WD.t0||0))/1000; // a redraw (e.g. from sync) continues the animation instead of restarting it
+  const tile=(ch,cls,i,anim)=>`<span class="wt ${cls}" ${anim?`style="animation-delay:${(i*.22-el).toFixed(2)}s"`:''}>${ch?ch.toUpperCase():''}</span>`;
+  let grid='';
+  for(let r=0;r<R;r++){
+    if(r<G.g.length){ const sc=wdScore(G.g[r],G.w); grid+=`<div class="wr">${[...G.g[r]].map((ch,i)=>tile(ch,'s'+sc[i]+(r===WD.anim?' flip':''),i,r===WD.anim)).join('')}</div>`; }
+    else if(r===G.g.length&&!G.done){ grid+=`<div class="wr ${WD.shake?'shake':''}">${[0,1,2,3,4].map(i=>tile(WD.cur[i],WD.cur[i]?'tp':'',i)).join('')}</div>`; }
+    else grid+=`<div class="wr">${[0,1,2,3,4].map(i=>tile('','',i)).join('')}</div>`; }
+  const kb=['qwertyuiop','asdfghjkl','>zxcvbnm<'].map(row=>`<div class="wkr">${[...row].map(k=>k==='>'?`<button class="wk wide" data-act="wk" data-k="enter">ENTER</button>`:k==='<'?`<button class="wk wide" data-act="wk" data-k="back" aria-label="${L3('ลบ','Delete','删除')}">⌫</button>`:`<button class="wk ${K[k]?'s'+K[k]:''}" data-act="wk" data-k="${k}">${k.toUpperCase()}</button>`).join('')}</div>`).join('');
+  let res='';
+  if(G.done){ const [ww,th,rd]=wdInfo(G.w);
+    const nx=new Date(); nx.setHours(24,0,0,0); const mins=Math.max(0,Math.round((nx-new Date())/6e4));
+    res=`<section class="card wres ${WD.fresh?'fade':''}" ${WD.fresh?`style="animation-delay:${(1.2-el).toFixed(2)}s"`:''}><h2>${G.won?L3(`เก่งมาก! ทายถูกใน ${G.g.length} ครั้ง 🎉`,`Solved in ${G.g.length}! 🎉`,`${G.g.length} 次猜中！🎉`):L3('เกือบแล้ว! คำที่ถูกคือ','So close! The word was','差一点！答案是')}</h2>
+      <div class="wans"><b>${esc(ww.toUpperCase())}</b><button class="ib" data-act="say" data-t="${esc(ww)}" aria-label="${L3('ฟังเสียง','Listen','发音')}">${ic('vol')}</button></div>
+      ${th?`<p class="wmean"><span>${L3('แปลว่า','Meaning','意思')}</span> ${esc(th)}</p>`:''}${rd?`<p class="wmean"><span>${L3('คำอ่าน','Reading','读音')}</span> ${esc(rd)}</p>`:''}
+      <div class="acts">${G.date?`<button class="btn" data-act="wdMode" data-m="practice">${L3('ฝึกเล่นคำอื่นต่อ','Practise more words','继续练习')}</button>`:`<button class="btn" data-act="wdNew">${L3('เล่นคำใหม่','New word','换个新词')}</button>`}<button class="btn ghost" data-act="wdShare">${L3('แชร์ผล','Share','分享')}</button></div>
+      ${G.date?`<p class="note" style="margin-bottom:0">${L3(`คำประจำวันใหม่ในอีก ${Math.floor(mins/60)} ชม. ${mins%60} นาที`,`Next daily word in ${Math.floor(mins/60)}h ${mins%60}m`,`下一个每日单词还有 ${Math.floor(mins/60)} 小时 ${mins%60} 分`)}</p>`:''}</section>`; }
+  return s+`<section class="wwrap"><div class="wg" style="--rows:${R}">${grid}</div>${res}<div class="wkb ${G.done?'off':''}">${kb}</div>
+    <p class="wsc">${L3('ชนะ','Won','胜')} ${st.stats.won}/${st.stats.played} · ${L3('ชนะติดกัน','Streak','连胜')} ${st.stats.streak} · ${L3(`ทายได้ ${R} ครั้ง`,`${R} guesses`,`可猜 ${R} 次`)}</p></section>`;
+}
+function WORDLE_HEAD(){ const st=WD.s||wdLoad();
+  return `<header class="hero sm"><div class="toprow"><button class="ib" data-act="back" aria-label="${L3('กลับ','Back','返回')}">${ic('l')}</button><h1>Wordle</h1><button class="ib" data-act="wdHelp" aria-label="${L3('วิธีเล่น','How to play','玩法')}">?</button><button class="ib" data-act="wdStats" aria-label="${L3('สถิติ','Stats','统计')}">${ic('chart')}</button></div>
+  <div class="chips"><button class="chip ${WD.mode==='daily'?'on':''}" data-act="wdMode" data-m="daily">${L3('คำประจำวัน','Daily word','每日单词')}</button><button class="chip ${WD.mode==='practice'?'on':''}" data-act="wdMode" data-m="practice">${L3('ฝึกเล่นไม่จำกัด','Unlimited practice','无限练习')}</button><button class="chip" data-act="wdRows">${L3(`ทายได้ ${st.rows} ครั้ง ⇄`,`${st.rows} guesses ⇄`,`可猜 ${st.rows} 次 ⇄`)}</button></div></header>`; }
+function wdKey(k){
+  if(view!=='wordle'||!window.WORDLE) return; const G=wdGame(); if(G.done) return; WD.anim=-1;
+  if(/^[a-z]$/.test(k)){ if(WD.cur.length<5){ WD.cur+=k; render(); } return; }
+  if(k==='back'){ WD.cur=WD.cur.slice(0,-1); render(); return; }
+  if(k!=='enter') return;
+  const bad=m=>{ toast(m,'err'); WD.shake=1; render(); WD.shake=0; };
+  if(WD.cur.length<5) return bad(L3('ตัวอักษรยังไม่ครบ 5 ตัว','Not enough letters','字母不够 5 个'));
+  if(!wdOK(WD.cur)) return bad(L3('ไม่มีคำนี้ในพจนานุกรม','Not in the word list','词库里没有这个词'));
+  G.g.push(WD.cur); WD.anim=G.g.length-1; WD.cur=''; WD.t0=Date.now(); clearTimeout(WD.t); WD.t=setTimeout(()=>{ WD.anim=-1; WD.fresh=0; },1900); // animate this row once
+  if(G.g[G.g.length-1]===G.w||G.g.length>=G.rows){ const st=WD.s.stats; G.done=true; G.won=G.g[G.g.length-1]===G.w; st.played++;
+    if(G.won){ st.won++; st.dist[G.g.length-1]=(st.dist[G.g.length-1]||0)+1; st.streak++; st.best=Math.max(st.best,st.streak); addXP(10+(G.rows-G.g.length)*4,'Wordle'); } else st.streak=0; }
+  WD.fresh=G.done?1:0; wdSave(); render();
+}
+document.addEventListener('keydown',e=>{ if(view!=='wordle'||e.ctrlKey||e.metaKey||e.altKey||$('#sheet').classList.contains('on')) return; const t=e.target; if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+  const k=e.key==='Enter'?'enter':e.key==='Backspace'?'back':/^[a-zA-Z]$/.test(e.key)?e.key.toLowerCase():''; if(!k) return; e.preventDefault(); wdKey(k); });
 /* OT summary for leads and admins: who did OT and how many hours, by day / week / month */
 const OD={p:'week',k:null,team:'',q:''};
 const odPay=()=>M&&M.s&&M.s.cycleStart!==1&&OD.pay!==false;
@@ -2861,6 +2939,7 @@ function vFree(){
   return `<header class="hero sm"><div class="toprow"><h1>ยามว่าง</h1></div></header>
   ${xpCard(true)}${quoteDaily()}${dwCard()}
   <section class="card">
+  <button class="row" data-act="go" data-v="wordle"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-amber">${ic('grid')}</span></span><span class="t"><b>Wordle</b><small>${L3('ทายคำอังกฤษ 5 ตัวอักษร มีคำประจำวันและโหมดฝึก จบเกมดูคำแปล+คำอ่าน','Guess the 5-letter word: daily word and practice, with Thai meaning','猜5字母单词：每日单词和练习，附泰语意思')}</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="dummy"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-green">${ic('spark')}</span></span><span class="t"><b>ดัมมี่</b><small>${L3('เกมไพ่ดัมมี่ เล่นกับบอท 1–3 คน มีสเปโต หัว โง่ น็อค','Thai Dummy card game against 1–3 bots','泰式 Dummy 纸牌，和 1–3 个机器人对战')}</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="party"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-violet">${ic('users')}</span></span><span class="t"><b>เล่นกับเพื่อน</b><small>เรียง 4 · แข่งตอบศัพท์ · แข่งวาดรูป สร้างห้องแล้วส่งรหัสให้เพื่อน</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="draw"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-pink">${ic('img')}</span></span><span class="t"><b>วาดตามคำบอก</b><small>จำภาพแล้ววาดให้เหมือน แอปให้คะแนนความเหมือนเต็ม 10</small></span>${ic('r')}</button>
@@ -3946,7 +4025,7 @@ document.addEventListener('visibilitychange',()=>{
 
 /* ================= personal vs team ================= */
 const isTeam = () => !!T.me && T.me.role!=='pending';
-const PERSONAL_VIEWS = ['home','dummy','party','room','c4local','draw','quotes','quote','g2048','planner','leavetab','speed','riddle','match','zh','zhgame','zhlesson','zhstory','money','free','game','stories','story','exam','quiz','more'];
+const PERSONAL_VIEWS = ['home','wordle','dummy','party','room','c4local','draw','quotes','quote','g2048','planner','leavetab','speed','riddle','match','zh','zhgame','zhlesson','zhstory','money','free','game','stories','story','exam','quiz','more'];
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 function appBtn([a,v,l,i,c,b,sub]){
   return `<button class="app" data-act="${a}" data-v="${esc(v)}" data-k="${esc(v)}" data-type="${esc(v)}"${sub?` data-sub="${sub}"`:''}><span class="ic ${c}">${ic(i)}</span><span class="al">${l}</span>${b?`<span class="dot">${b>99?'99+':b}</span>`:''}</button>`;
@@ -4658,6 +4737,22 @@ const ACT={
   odTeam:d=>{ OD.team=d.v; render(); },
   odPay:d=>{ OD.pay=d.v==='1'; render(); },
   dmRetry:()=>{ needDummy.f=0; render(); },
+  wk:d=>wdKey(d.k),
+  wdMode:d=>{ WD.mode=d.m; WD.cur=''; WD.anim=-1; render(); scrollTo(0,0); },
+  wdNew:()=>{ const s=wdLoad(); s.practice=null; wdSave(); WD.cur=''; WD.anim=-1; render(); scrollTo(0,0); },
+  wdRows:()=>{ const s=wdLoad(); s.rows=s.rows===5?6:5; [s.daily,s.practice].forEach(G=>{ if(G&&!G.g.length&&!G.done) G.rows=s.rows; }); wdSave(); render();
+    toast(L3(`ทายได้ ${s.rows} ครั้ง${s.rows===6?' (แบบต้นฉบับ)':''} · ใช้กับเกมถัดไปถ้าเกมนี้เริ่มทายแล้ว`,`${s.rows} guesses${s.rows===6?' (original)':''} · applies from the next game if this one has started`,`可猜 ${s.rows} 次 · 若本局已开始则下局生效`)); },
+  wdShare:async()=>{ if(!window.WORDLE) return; const t=wdShare(wdGame()); try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+    try{ await navigator.clipboard.writeText(t); toast(L3('คัดลอกผลแล้ว','Result copied','结果已复制'),'ok'); }catch(e){ prompt('Wordle',t); } },
+  wdHelp:()=>{ const ex=(w,i,c)=>`<div class="wr sm">${[...w].map((ch,j)=>`<span class="wt ${j===i?'s'+c:''}">${ch}</span>`).join('')}</div>`;
+    sheet(L3('วิธีเล่น Wordle','How to play','玩法'),`<p>${L3('ทายคำภาษาอังกฤษ 5 ตัวอักษร พิมพ์คำแล้วกด ENTER สีของช่องจะบอกว่าใกล้แค่ไหน','Guess the 5-letter English word. Type a word and press ENTER; the colours show how close you are.','猜一个5个字母的英文单词，输入后按 ENTER，颜色会提示你有多接近。')}</p>
+      ${ex('WEARY',0,'g')}<p>${L3('<b>W</b> อยู่ในคำ และอยู่ถูกตำแหน่ง','<b>W</b> is in the word and in the right spot','<b>W</b> 在单词里且位置正确')}</p>
+      ${ex('PILLS',1,'y')}<p>${L3('<b>I</b> อยู่ในคำ แต่ผิดตำแหน่ง','<b>I</b> is in the word but in the wrong spot','<b>I</b> 在单词里但位置不对')}</p>
+      ${ex('VAGUE',3,'b')}<p>${L3('<b>U</b> ไม่มีในคำนี้','<b>U</b> is not in the word','单词里没有 <b>U</b>')}</p>
+      <p class="note">${L3('คำประจำวันเหมือนกันทุกคน เปลี่ยนทุกเที่ยงคืน · โหมดฝึกเล่นได้ไม่จำกัด · จบเกมแล้วดูคำแปลและคำอ่านได้','Everyone gets the same daily word, new at midnight · Practice is unlimited · See the Thai meaning and reading after each game','每日单词所有人相同，午夜更新 · 练习不限次数 · 结束后可看泰语意思和读音')}</p>`); },
+  wdStats:()=>{ const st=wdLoad().stats,mx=Math.max(1,...st.dist),R=wdLoad().rows;
+    sheet(L3('สถิติ Wordle','Wordle stats','Wordle 统计'),`<div class="wst">${[[st.played,L3('เล่น','Played','局数')],[st.played?Math.round(st.won/st.played*100):0,L3('% ชนะ','Win %','胜率%')],[st.streak,L3('ชนะติดกัน','Streak','连胜')],[st.best,L3('ติดกันสูงสุด','Best','最高连胜')]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+      <h3>${L3('ทายถูกในครั้งที่','Guess distribution','猜中次数分布')}</h3>${[...Array(Math.max(R,st.dist.findLastIndex(x=>x>0)+1))].map((_,i)=>`<div class="wdb"><span>${i+1}</span><i style="width:${Math.max(8,(st.dist[i]||0)/mx*100)}%">${st.dist[i]||0}</i></div>`).join('')}`); },
   react:d=>react(d.id,d.e),
   msg:d=>msgSheet(d.id),
   mpic:d=>{ const m=flat(T.chat).find(x=>x.id===d.id); if(m&&safeImg(m.img)){ $('#viewImg').src=m.img; $('#viewer').classList.add('on'); } },
