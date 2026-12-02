@@ -911,7 +911,7 @@ i.d1{background:radial-gradient(circle at 35% 30%,#fca5a5,#ef4444 55%,#991b1b);b
 <script src="exams.js"></script>
 <script src="config.js"></script>
 <script>
-const LEARN=window.APP_MODE==='learn'; // two apps share this file: office (default) and XD Learn (learn/)
+const LEARN=false; // language learning moved to its own project XD Learn (github.com/first115077/xdlearn)
 {
 const CFG = window.FIREBASE_CONFIG || {};
 const DEMO = !CFG.apiKey;
@@ -2715,7 +2715,7 @@ function vDash(){
   <section class="card"><h2>OT ย้อนหลัง 6 เดือน</h2><div class="vb">${trend.map(([l,v],i)=>`<div><b>${v?+v.toFixed(0):''}</b><span class="vt"><i style="height:${v?Math.max(4,v/tmx*100):0}%" class="${i===5?'cur':''}"></i></span><small>${l}</small></div>`).join('')}</div><p class="note" style="margin:6px 0 0">หน่วย: ชั่วโมง</p></section>`;
 }
 /* ===== XD Learn: language app screens, Pro unlock, admin codes ===== */
-const LEARN_URL=new URL(LEARN?'./':'learn/',location.href).href;
+const LEARN_URL='https://first115077.github.io/xdlearn/';
 function learnPromo(){ return `<section class="card promo"><span class="pemo">🇬🇧🇨🇳</span><div><b>${L3('เรียนอังกฤษ-จีนย้ายไปแอพ XD Learn','English & Chinese moved to XD Learn','英语和中文已移到 XD Learn')}</b><small>${L3('แฟลชการ์ด · HSK 1–6 · Wordle · ข้อสอบ TOEIC/IELTS · นิทาน','Flashcards · HSK 1–6 · Wordle · TOEIC/IELTS · stories','单词卡 · HSK 1–6 · Wordle · 托业/雅思 · 故事')}</small></div><button class="btn sm" data-act="openLearn">${L3('เปิด','Open','打开')}</button></section>`; }
 function proBadge(){ if(!LEARN) return ''; const p=T.pro; if(isAdmin()&&!p) return '<span class="probadge">ADMIN</span>';
   return isPro()?`<span class="probadge">PRO${p&&p.until?' · '+L3('ถึง ','until ','至 ')+sd(ymd(new Date(p.until))):''}</span>`:''; }
@@ -4253,7 +4253,7 @@ document.addEventListener('visibilitychange',()=>{
 
 /* ================= personal vs team ================= */
 const isTeam = () => !!T.me && T.me.role!=='pending';
-/* Two apps from one code: the office app (this folder) and the language app XD Learn (learn/, APP_MODE='learn') */
+/* Language learning lives in the separate XD Learn project; the office app links to it */
 const LANG_VIEWS=['flash','wordle','hskx','zh','zhgame','zhlesson','zhstory','game','stories','story','exam','quiz','match'];
 const LEARN_VIEWS=['home','more','free','codes',...LANG_VIEWS,'dummy','party','room','c4local','draw','quotes','quote','g2048','planner','riddle'];
 const isPro=()=>!LEARN||isAdmin()||!!(T.pro&&(T.pro.until===0||T.pro.until>Date.now()));

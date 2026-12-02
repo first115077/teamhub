@@ -1,4 +1,4 @@
-const CACHE = 'teamhub-v35';
+const CACHE = 'teamhub-v36';
 const CORE = ['./', './index.html', './install.html', './leisure.js', './exams.js', './riddles.js', './chinese.js', './party.js', './dummy.js', './wordle.js', './hsk.js', './logo-gamer.svg', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -6,7 +6,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('teamhub-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 // cache only the app shell, Google Fonts and the Firebase SDK files — never Firestore/Auth traffic
