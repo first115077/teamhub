@@ -24,7 +24,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef3fb,#070d1f);--card:light-dark(#fff,#101a34);--ink:light-dark(#0f1b3d,#e7edfb);--mute:light-dark(#5b6b8f,#97a6c9);--line:light-dark(#e1e8f5,#223056);--blue:light-dark(#1d4ed8,#6b97ff);--soft:light-dark(#e7eeff,#18254a);--green:light-dark(#0b8f47,#3fdc8a);--red:light-dark(#d33a3f,#ff7378);--amber:light-dark(#b45309,#fbbf24);--violet:light-dark(#6d28d9,#b49bff);--teal:light-dark(#0f766e,#2dd4bf)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;overscroll-behavior-y:none} /* no pull-to-refresh: a stray swipe down must not reload and lose a game in progress */
+html,body{margin:0;overscroll-behavior-y:none;overflow-x:clip} /* no pull-to-refresh: a stray swipe down must not reload and lose a game in progress */
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Thai",system-ui,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:560px;margin:0 auto;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 h1,h2,h3,.num{font-family:Prompt,"IBM Plex Sans Thai",sans-serif}
@@ -655,7 +655,7 @@ details.mg2[open]{border-color:color-mix(in srgb,var(--n2) 45%,transparent)}deta
 
 .rdb2{display:inline-block;margin-top:4px;font-size:11.5px;color:var(--n1);font-weight:600}.rdb2.done{color:var(--green)}.qb.rdq{display:block;height:4px;margin-top:4px;max-width:160px}
 .rdnow{text-align:right;font-size:12px;color:var(--mute);margin-bottom:6px}.rdnow b{color:var(--n1)}
-.qtc{position:relative;padding:4px 0}.qtx{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:500 18px/1.45 Georgia,"Times New Roman",serif;padding:0;cursor:pointer}
+.qtc{position:relative;padding:4px 0}.qtx{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:500 18px/1.45 Georgia,"Times New Roman",serif;padding:0;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
 .qtc.big .qtx{font-size:22px}.qm{color:var(--n2);font-size:1.2em}.qth{margin:8px 0 2px;color:var(--mute);font-size:14.5px}.qth.big{font-size:16px;color:var(--ink);margin-top:14px}
 .qby{display:block;color:var(--n1);font-style:italic;margin-top:4px}.qact{display:flex;align-items:center;gap:8px;margin-top:10px}.qact .ib.sm{font-size:17px;line-height:1;width:36px;height:36px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
 .qact .ib.sm.on{border-color:#fbbf24}.qact .lnk{margin-left:auto;font-size:13px}.qhr{border:0;border-top:1px dashed var(--line);margin:14px 0}
