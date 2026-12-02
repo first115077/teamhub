@@ -3908,7 +3908,7 @@ function drawScore(strokes,pr){
   g.lineWidth=2.2; g.lineCap=g.lineJoin='round'; g.strokeStyle='#000';
   strokes.forEach(st=>{ g.beginPath(); st.forEach(([x,y],j)=>{ const X=ox+(x-x0)*k,Y=oy+(y-y0)*k; if(j) g.lineTo(X,Y); else { g.moveTo(X,Y); g.lineTo(X+.01,Y); } }); g.stroke(); });
   const a=g.getImageData(0,0,N,N).data,D=new Uint8Array(N*N); let nd=0; for(let i=0;i<N*N;i++) if(a[i*4+3]>60){ D[i]=1; nd++; }
-  const E=bits(pr.e),B=bits(pr.b),dE=dtOf(E),dB=dtOf(B),dD=dtOf(D); let sp=0,sr=0,nb=0,ne=0;
+  const E=bits(pr.e||pr.b),B=bits(pr.b),dE=dtOf(E),dB=dtOf(B),dD=dtOf(D); let sp=0,sr=0,nb=0,ne=0;
   for(let i=0;i<N*N;i++){ if(D[i]) sp+=.5*dE[i]+.5*dB[i]; if(B[i]){ sr+=dD[i]; nb++; } if(E[i]) ne++; }
   const dist=(sp/Math.max(1,nd)+sr/Math.max(1,nb))/2,ratio=nd/Math.max(1,ne);   // shape distance (px on a 96px grid) and ink density
   const base=10*(1-(dist-2)/9),dens=ratio>4.5?Math.pow(4.5/ratio,.8):1;          // heavy scribbling is penalised
