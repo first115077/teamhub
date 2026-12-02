@@ -21,17 +21,17 @@ service cloud.firestore {
       allow create: if signedIn() && request.auth.uid == uid
                     && d().keys().hasOnly(['name', 'email', 'role', 'team', 'mode', 'createdAt'])
                     && d().role == 'pending' && d().team == ''
-                    && (!('mode' in d()) || d().mode in ['personal', 'team'])
+                    && (!('mode' in d()) || d().mode in ['personal', 'team', 'learn'])
                     && str(d().name, 40) && d().name.size() > 0;
       allow update: if (isAdmin()
                         && d().role in ['pending', 'staff', 'lead', 'admin']
-                        && (!('mode' in d()) || d().mode in ['personal', 'team'])
+                        && (!('mode' in d()) || d().mode in ['personal', 'team', 'learn'])
                         && str(d().team, 40) && d().team != 'all'
                         && str(d().name, 40) && d().name.size() > 0
                         && (!('pic' in d()) || isImg(d().pic, 80000)))
                     || (signedIn() && request.auth.uid == uid && onlyChanges(['name', 'mode', 'pic'])
                         && str(d().name, 40) && d().name.size() > 0
-                        && (!('mode' in d()) || d().mode in ['personal', 'team'])
+                        && (!('mode' in d()) || d().mode in ['personal', 'team', 'learn'])
                         && (!('pic' in d()) || isImg(d().pic, 80000)));
       allow delete: if isAdmin();
     }
@@ -308,6 +308,37 @@ service cloud.firestore {
     match /money/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
       allow write: if signedIn() && request.auth.uid == uid && str(d().json, 900000);
+    }
+
+    // XD Learn: unlock codes made by the admin, Pro status per user, public price settings
+    function codePath(c) { return /databases/$(database)/documents/codes/$(c); }
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow list, delete: if isAdmin();
+      allow create: if isAdmin() && d().keys().hasOnly(['used', 'days', 'note', 'createdAt'])
+                    && d().used == false && d().days is int && d().days >= 0 && d().days <= 3660 && str(d().note, 60);
+      // a signed-in user claims an unused code in the same batch that writes their Pro record
+      allow update: if signedIn() && resource.data.used == false
+                    && onlyChanges(['used', 'by', 'at']) && d().used == true && d().by == request.auth.uid
+                    && existsAfter(/databases/$(database)/documents/pro/$(request.auth.uid))
+                    && getAfter(/databases/$(database)/documents/pro/$(request.auth.uid)).data.code == code;
+    }
+    match /pro/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list, delete: if isAdmin();
+      allow create, update: if signedIn() && request.auth.uid == uid
+                    && d().keys().hasOnly(['code', 'at', 'until']) && d().code is string && d().until is int
+                    && exists(codePath(d().code)) && get(codePath(d().code)).data.used == false
+                    && getAfter(codePath(d().code)).data.by == uid
+                    && ((d().until == 0 && (get(codePath(d().code)).data.days == 0 || (resource != null && resource.data.until == 0)))
+                        || (d().until > 0 && get(codePath(d().code)).data.days > 0
+                            && (d().until <= request.time.toMillis() + get(codePath(d().code)).data.days * 86400000 + 600000
+                                || (resource != null && d().until <= resource.data.until + get(codePath(d().code)).data.days * 86400000 + 600000))));
+    }
+    match /lconf/{id} {
+      allow read: if true;
+      allow write: if isAdmin() && d().keys().hasOnly(['price', 'term', 'pp', 'line', 'at'])
+                   && d().price is number && str(d().term, 30) && str(d().pp, 13) && str(d().line, 120);
     }
   }
 }

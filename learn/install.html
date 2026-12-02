@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07060f">
+<title>ติดตั้ง Team XD · Android และ iPhone</title>
+<meta name="description" content="ติดตั้งแอป Team XD ลงมือถือ Android และ iPhone ฟรี">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07060f;--card:#12111f;--ink:#eeedff;--mute:#9895bd;--line:#25233f;--n1:#22d3ee;--n2:#a855f7;--n3:#ec4899;--soft:#1b1a31}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:radial-gradient(700px 420px at 80% -10%,rgba(168,85,247,.22),transparent 60%),radial-gradient(600px 380px at -10% 30%,rgba(34,211,238,.1),transparent 60%);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif}
+.hero{text-align:center;padding:calc(26px + env(safe-area-inset-top)) 20px 96px;position:relative;overflow:hidden;background:#0a0918 linear-gradient(125deg,rgba(34,211,238,.2),rgba(124,58,237,.35) 45%,rgba(236,72,153,.2))}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(34,211,238,.14) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(34,211,238,.14) 1px,transparent 1px) 0 0/26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--n1),var(--n2),var(--n3),transparent);box-shadow:0 0 14px rgba(168,85,247,.9)}
+.logo{position:relative;width:118px;height:118px;border-radius:50%;box-shadow:0 0 0 3px rgba(34,211,238,.6),0 0 40px rgba(168,85,247,.8);background:#1d4ed8}
+h1{position:relative;font:700 36px/1.1 "Chakra Petch",sans-serif;margin:14px 0 6px;letter-spacing:1px}
+h1 span{background:linear-gradient(90deg,var(--n1),var(--n2),var(--n3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{position:relative;margin:0;color:#d8d4ff}
+.wrap{max-width:520px;margin:-70px auto 0;padding:0 14px 40px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:12px;box-shadow:0 14px 34px -18px rgba(10,5,40,.8)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:16px;border:0;background:linear-gradient(135deg,#0891b2,#7c3aed);color:#fff;font:600 18px "IBM Plex Sans Thai",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 22px -10px rgba(124,58,237,.9)}
+.btn.ghost{background:rgba(168,85,247,.12);color:var(--n1);border:1px solid rgba(168,85,247,.38);font-size:16px;min-height:48px;margin-top:10px;box-shadow:none}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--n1);outline-offset:2px}
+h2{font:600 19px "IBM Plex Sans Thai",sans-serif;margin:0 0 10px}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:var(--soft);margin-bottom:16px}
+.tab{min-height:46px;border-radius:12px;border:0;background:none;color:var(--mute);font:600 16px "IBM Plex Sans Thai",sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,#0891b2,#7c3aed);color:#fff;box-shadow:0 0 16px -4px rgba(34,211,238,.7)}
+.tab svg{width:20px;height:20px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 16px "Chakra Petch",sans-serif;color:#fff;background:linear-gradient(135deg,#0891b2,#7c3aed);box-shadow:0 0 14px -2px rgba(34,211,238,.7)}
+.steps b{color:#fff}
+.ui{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 12px;border-radius:12px;background:#f2f2f7;color:#007aff;font:500 15px -apple-system,"IBM Plex Sans Thai",sans-serif}
+.ui.dark{background:#1c1c1e;color:#fff}.ui svg{width:22px;height:22px;flex:none}
+.ui.and{background:#202124;color:#e8eaed;font-family:Roboto,"IBM Plex Sans Thai",sans-serif}
+.tip{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.35);font-size:14px}
+.tip b{color:var(--n3)}
+.qr{width:200px;height:200px;margin:4px auto 10px;background:#fff;border-radius:14px;padding:8px;box-shadow:0 0 30px -6px rgba(168,85,247,.8)}
+.qr svg path{fill:#0f1b3d}
+.url{font-size:14px;color:var(--mute);text-align:center;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.ok{border-color:rgba(52,211,153,.5);box-shadow:0 0 24px -10px #34d399}
+.warn{border-color:rgba(236,72,153,.55);box-shadow:0 0 24px -10px var(--n3)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none;font-size:14px}
+.feat li{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="logo-gamer.svg" alt="">
+  <h1>Team <span>XD</span></h1>
+  <p>สั่งงาน ลางาน OT แชททีม เงินเดือน เกมและภาษา</p>
+</header>
+<main class="wrap">
+  <section class="card ok" id="done" hidden>
+    <h2>ติดตั้งแล้ว ✓</h2>
+    <p style="margin:0">ไอคอน Team XD อยู่บนหน้าจอหลักของคุณแล้ว</p>
+    <a class="btn" href="./index.html" style="margin-top:14px">เปิดแอป</a>
+  </section>
+
+  <section class="card warn" id="inapp" hidden>
+    <h2 id="inappT">เปิดในเบราว์เซอร์ก่อน</h2>
+    <p style="margin:0" id="inappP">แอปแชท (LINE, Facebook, Messenger, Instagram) ติดตั้งแอปให้ไม่ได้</p>
+    <a class="btn" id="toBrowser" href="#" style="margin-top:14px">เปิดใน Chrome</a>
+    <button class="btn ghost" id="copy2">คัดลอกลิงก์ไปวางในเบราว์เซอร์</button>
+    <p class="note" id="inappN">ถ้ากดแล้วไม่ไป: แตะ ⋮ หรือ ⋯ มุมขวาบน แล้วเลือก "เปิดในเบราว์เซอร์"</p>
+  </section>
+
+  <section class="card" id="main">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tA" aria-controls="android"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.2 9h9.6c.4 0 .7.3.7.7v6.7c0 .5-.4 1-1 1h-.8v2.4a1.1 1.1 0 0 1-2.2 0v-2.4h-3v2.4a1.1 1.1 0 0 1-2.2 0v-2.4h-.8a1 1 0 0 1-1-1V9.7c0-.4.3-.7.7-.7zM4.6 9.2a1.1 1.1 0 0 1 1.1 1.1v4.4a1.1 1.1 0 0 1-2.2 0v-4.4a1.1 1.1 0 0 1 1.1-1.1zm14.8 0a1.1 1.1 0 0 1 1.1 1.1v4.4a1.1 1.1 0 0 1-2.2 0v-4.4a1.1 1.1 0 0 1 1.1-1.1zM8.3 3.3l-1-1.6.5-.3 1 1.7A6.4 6.4 0 0 1 12 2.4c1.1 0 2.2.3 3.2.7l1-1.7.5.3-1 1.6A5.4 5.4 0 0 1 17.5 8h-11a5.4 5.4 0 0 1 1.8-4.7zM9.7 5.6a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2zm4.6 0a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2z"/></svg>Android</button>
+      <button class="tab" role="tab" id="tI" aria-controls="ios"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.6 4.6 0 0 0-3.6-1.9c-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.2-.9a4.8 4.8 0 0 0-4 2.5c-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8 2.1-1.2 2.9-2.4c.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-1-2.4-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>iPhone / iPad</button>
+    </div>
+
+    <button class="btn" id="install" hidden>ติดตั้งแอปเลย</button>
+
+    <div id="android" role="tabpanel">
+      <ol class="steps">
+        <li><div>เปิดหน้านี้ด้วย <b>Chrome</b><div class="note" style="margin-top:2px">ถ้าเปิดจาก LINE หรือ Facebook ให้กดเปิดใน Chrome ก่อน</div></div></li>
+        <li><div>แตะปุ่ม <b>⋮</b> มุมขวาบน<div><span class="ui and"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>เมนู</span></div></div></li>
+        <li><div>เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b><div><span class="ui and"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v7m-3-3 3 3 3-3"/></svg>ติดตั้งแอป</span></div></div></li>
+        <li><div>กด <b>ติดตั้ง</b> แล้วเปิดแอปจากไอคอน <b>Team XD</b> บนหน้าจอ</div></li>
+      </ol>
+    </div>
+
+    <div id="ios" role="tabpanel" hidden>
+      <ol class="steps">
+        <li><div>เปิดหน้านี้ด้วย <b>Safari</b> (เข็มทิศสีฟ้า)<div class="note" style="margin-top:2px">iPhone ติดตั้งผ่าน Safari ได้ชัวร์ที่สุด ถ้าเปิดจาก LINE หรือ Facebook ให้กด ⋯ แล้วเลือก "เปิดใน Safari"</div></div></li>
+        <li><div>แตะปุ่ม <b>แชร์</b> ที่แถบล่างของ Safari (บน iPad อยู่มุมขวาบน)<div><span class="ui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>แชร์</span></div></div></li>
+        <li><div>เลื่อนลงแล้วแตะ <b>เพิ่มไปยังหน้าจอโฮม</b><div class="note" style="margin-top:2px">ถ้าไม่เห็น ให้แตะ "แก้ไขการทำงาน" ด้านล่างสุด แล้วเพิ่มเมนูนี้</div><div><span class="ui dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>เพิ่มไปยังหน้าจอโฮม</span></div></div></li>
+        <li><div>เปิดสวิตช์ <b>เปิดเป็นเว็บแอป</b> ถ้ามี (iOS 26 ขึ้นไป) แล้วกด <b>เพิ่ม</b> มุมขวาบน</div></li>
+        <li><div>เปิดแอปจากไอคอน <b>Team XD</b> บนหน้าจอโฮมทุกครั้ง (ไม่ใช่จาก Safari)</div></li>
+      </ol>
+      <div class="tip"><b>การแจ้งเตือนบน iPhone:</b> ต้องเป็น iOS 16.4 ขึ้นไป และต้องเปิดแอปจากไอคอนบนหน้าจอโฮมก่อน แล้วไปที่ "เพิ่มเติม" → "แจ้งเตือนในมือถือ" แล้วกด "อนุญาต"</div>
+    </div>
+    <a class="btn ghost" href="./index.html">ใช้งานผ่านเว็บแทน</a>
+  </section>
+
+  <section class="card">
+    <h2>ในแอปมีอะไรบ้าง</h2>
+    <ul class="feat">
+      <li>📋 สั่งงาน ส่งงานพร้อมรูป</li><li>🗓️ ลางาน ขอ OT อนุมัติออนไลน์</li>
+      <li>💬 แชทและประกาศของทีม</li><li>💰 คำนวณเงินเดือน OT จดรายรับรายจ่าย</li>
+      <li>🎮 เกมทายคำ ปริศนา จับคู่คำ</li><li>🇨🇳 ฝึกพูดภาษาจีน อังกฤษ</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>แชร์ให้เพื่อนในทีม</h2>
+    <div class="qr"><svg width="100%" height="100%" role="img" aria-label="QR code" version="1.1" viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM13,2H14V3H13zM14,2H15V3H14zM15,2H16V3H15zM19,2H20V3H19zM20,2H21V3H20zM21,2H22V3H21zM22,2H23V3H22zM24,2H25V3H24zM25,2H26V3H25zM26,2H27V3H26zM28,2H29V3H28zM29,2H30V3H29zM30,2H31V3H30zM31,2H32V3H31zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM2,3H3V4H2zM8,3H9V4H8zM11,3H12V4H11zM15,3H16V4H15zM16,3H17V4H16zM17,3H18V4H17zM18,3H19V4H18zM19,3H20V4H19zM22,3H23V4H22zM23,3H24V4H23zM24,3H25V4H24zM26,3H27V4H26zM28,3H29V4H28zM34,3H35V4H34zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM11,4H12V5H11zM12,4H13V5H12zM13,4H14V5H13zM14,4H15V5H14zM15,4H16V5H15zM18,4H19V5H18zM19,4H20V5H19zM20,4H21V5H20zM21,4H22V5H21zM22,4H23V5H22zM23,4H24V5H23zM28,4H29V5H28zM30,4H31V5H30zM31,4H32V5H31zM32,4H33V5H32zM34,4H35V5H34zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM11,5H12V6H11zM13,5H14V6H13zM14,5H15V6H14zM16,5H17V6H16zM18,5H19V6H18zM22,5H23V6H22zM26,5H27V6H26zM28,5H29V6H28zM30,5H31V6H30zM31,5H32V6H31zM32,5H33V6H32zM34,5H35V6H34zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM11,6H12V7H11zM12,6H13V7H12zM14,6H15V7H14zM15,6H16V7H15zM17,6H18V7H17zM19,6H20V7H19zM20,6H21V7H20zM23,6H24V7H23zM25,6H26V7H25zM28,6H29V7H28zM30,6H31V7H30zM31,6H32V7H31zM32,6H33V7H32zM34,6H35V7H34zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM11,7H12V8H11zM13,7H14V8H13zM14,7H15V8H14zM15,7H16V8H15zM16,7H17V8H16zM17,7H18V8H17zM18,7H19V8H18zM20,7H21V8H20zM22,7H23V8H22zM23,7H24V8H23zM26,7H27V8H26zM28,7H29V8H28zM34,7H35V8H34zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM29,8H30V9H29zM30,8H31V9H30zM31,8H32V9H31zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM10,9H11V10H10zM11,9H12V10H11zM16,9H17V10H16zM17,9H18V10H17zM23,9H24V10H23zM24,9H25V10H24zM2,10H3V11H2zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM11,10H12V11H11zM12,10H13V11H12zM13,10H14V11H13zM15,10H16V11H15zM16,10H17V11H16zM17,10H18V11H17zM19,10H20V11H19zM25,10H26V11H25zM28,10H29V11H28zM29,10H30V11H29zM30,10H31V11H30zM31,10H32V11H31zM32,10H33V11H32zM3,11H4V12H3zM4,11H5V12H4zM5,11H6V12H5zM6,11H7V12H6zM7,11H8V12H7zM10,11H11V12H10zM13,11H14V12H13zM16,11H17V12H16zM18,11H19V12H18zM21,11H22V12H21zM22,11H23V12H22zM24,11H25V12H24zM25,11H26V12H25zM28,11H29V12H28zM29,11H30V12H29zM31,11H32V12H31zM32,11H33V12H32zM34,11H35V12H34zM4,12H5V13H4zM6,12H7V13H6zM8,12H9V13H8zM10,12H11V13H10zM11,12H12V13H11zM13,12H14V13H13zM17,12H18V13H17zM18,12H19V13H18zM20,12H21V13H20zM24,12H25V13H24zM28,12H29V13H28zM30,12H31V13H30zM32,12H33V13H32zM33,12H34V13H33zM5,13H6V14H5zM6,13H7V14H6zM9,13H10V14H9zM13,13H14V14H13zM16,13H17V14H16zM17,13H18V14H17zM21,13H22V14H21zM22,13H23V14H22zM23,13H24V14H23zM25,13H26V14H25zM26,13H27V14H26zM27,13H28V14H27zM30,13H31V14H30zM31,13H32V14H31zM32,13H33V14H32zM33,13H34V14H33zM3,14H4V15H3zM4,14H5V15H4zM5,14H6V15H5zM6,14H7V15H6zM8,14H9V15H8zM20,14H21V15H20zM21,14H22V15H21zM24,14H25V15H24zM26,14H27V15H26zM27,14H28V15H27zM29,14H30V15H29zM30,14H31V15H30zM31,14H32V15H31zM5,15H6V16H5zM7,15H8V16H7zM9,15H10V16H9zM10,15H11V16H10zM11,15H12V16H11zM12,15H13V16H12zM13,15H14V16H13zM15,15H16V16H15zM16,15H17V16H16zM17,15H18V16H17zM18,15H19V16H18zM22,15H23V16H22zM23,15H24V16H23zM25,15H26V16H25zM28,15H29V16H28zM31,15H32V16H31zM33,15H34V16H33zM34,15H35V16H34zM3,16H4V17H3zM7,16H8V17H7zM8,16H9V17H8zM9,16H10V17H9zM11,16H12V17H11zM14,16H15V17H14zM21,16H22V17H21zM23,16H24V17H23zM27,16H28V17H27zM28,16H29V17H28zM30,16H31V17H30zM31,16H32V17H31zM32,16H33V17H32zM33,16H34V17H33zM4,17H5V18H4zM5,17H6V18H5zM9,17H10V18H9zM12,17H13V18H12zM13,17H14V18H13zM14,17H15V18H14zM15,17H16V18H15zM16,17H17V18H16zM18,17H19V18H18zM20,17H21V18H20zM21,17H22V18H21zM22,17H23V18H22zM23,17H24V18H23zM24,17H25V18H24zM26,17H27V18H26zM27,17H28V18H27zM28,17H29V18H28zM30,17H31V18H30zM31,17H32V18H31zM32,17H33V18H32zM2,18H3V19H2zM3,18H4V19H3zM4,18H5V19H4zM6,18H7V19H6zM7,18H8V19H7zM8,18H9V19H8zM10,18H11V19H10zM11,18H12V19H11zM13,18H14V19H13zM14,18H15V19H14zM15,18H16V19H15zM19,18H20V19H19zM21,18H22V19H21zM27,18H28V19H27zM29,18H30V19H29zM30,18H31V19H30zM34,18H35V19H34zM3,19H4V20H3zM5,19H6V20H5zM7,19H8V20H7zM11,19H12V20H11zM12,19H13V20H12zM18,19H19V20H18zM19,19H20V20H19zM20,19H21V20H20zM21,19H22V20H21zM24,19H25V20H24zM25,19H26V20H25zM28,19H29V20H28zM29,19H30V20H29zM31,19H32V20H31zM32,19H33V20H32zM34,19H35V20H34zM8,20H9V21H8zM10,20H11V21H10zM11,20H12V21H11zM12,20H13V21H12zM14,20H15V21H14zM15,20H16V21H15zM17,20H18V21H17zM19,20H20V21H19zM22,20H23V21H22zM23,20H24V21H23zM26,20H27V21H26zM27,20H28V21H27zM28,20H29V21H28zM29,20H30V21H29zM30,20H31V21H30zM32,20H33V21H32zM33,20H34V21H33zM2,21H3V22H2zM3,21H4V22H3zM4,21H5V22H4zM5,21H6V22H5zM6,21H7V22H6zM9,21H10V22H9zM11,21H12V22H11zM12,21H13V22H12zM15,21H16V22H15zM18,21H19V22H18zM19,21H20V22H19zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM25,21H26V22H25zM26,21H27V22H26zM28,21H29V22H28zM29,21H30V22H29zM30,21H31V22H30zM31,21H32V22H31zM32,21H33V22H32zM33,21H34V22H33zM4,22H5V23H4zM7,22H8V23H7zM8,22H9V23H8zM14,22H15V23H14zM15,22H16V23H15zM18,22H19V23H18zM24,22H25V23H24zM26,22H27V23H26zM27,22H28V23H27zM29,22H30V23H29zM30,22H31V23H30zM31,22H32V23H31zM33,22H34V23H33zM2,23H3V24H2zM3,23H4V24H3zM6,23H7V24H6zM7,23H8V24H7zM9,23H10V24H9zM10,23H11V24H10zM13,23H14V24H13zM15,23H16V24H15zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM23,23H24V24H23zM24,23H25V24H24zM25,23H26V24H25zM27,23H28V24H27zM28,23H29V24H28zM29,23H30V24H29zM34,23H35V24H34zM2,24H3V25H2zM6,24H7V25H6zM8,24H9V25H8zM9,24H10V25H9zM10,24H11V25H10zM12,24H13V25H12zM13,24H14V25H13zM14,24H15V25H14zM15,24H16V25H15zM17,24H18V25H17zM18,24H19V25H18zM20,24H21V25H20zM23,24H24V25H23zM24,24H25V25H24zM26,24H27V25H26zM27,24H28V25H27zM29,24H30V25H29zM30,24H31V25H30zM32,24H33V25H32zM33,24H34V25H33zM2,25H3V26H2zM5,25H6V26H5zM6,25H7V26H6zM10,25H11V26H10zM11,25H12V26H11zM13,25H14V26H13zM15,25H16V26H15zM16,25H17V26H16zM17,25H18V26H17zM20,25H21V26H20zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM28,25H29V26H28zM29,25H30V26H29zM31,25H32V26H31zM32,25H33V26H32zM34,25H35V26H34zM2,26H3V27H2zM4,26H5V27H4zM5,26H6V27H5zM7,26H8V27H7zM8,26H9V27H8zM12,26H13V27H12zM13,26H14V27H13zM15,26H16V27H15zM17,26H18V27H17zM19,26H20V27H19zM21,26H22V27H21zM22,26H23V27H22zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM29,26H30V27H29zM30,26H31V27H30zM31,26H32V27H31zM10,27H11V28H10zM11,27H12V28H11zM12,27H13V28H12zM13,27H14V28H13zM15,27H16V28H15zM16,27H17V28H16zM21,27H22V28H21zM23,27H24V28H23zM24,27H25V28H24zM25,27H26V28H25zM26,27H27V28H26zM30,27H31V28H30zM32,27H33V28H32zM34,27H35V28H34zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM5,28H6V29H5zM6,28H7V29H6zM7,28H8V29H7zM8,28H9V29H8zM12,28H13V29H12zM13,28H14V29H13zM14,28H15V29H14zM16,28H17V29H16zM17,28H18V29H17zM20,28H21V29H20zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM25,28H26V29H25zM26,28H27V29H26zM28,28H29V29H28zM30,28H31V29H30zM32,28H33V29H32zM33,28H34V29H33zM2,29H3V30H2zM8,29H9V30H8zM10,29H11V30H10zM11,29H12V30H11zM15,29H16V30H15zM16,29H17V30H16zM21,29H22V30H21zM22,29H23V30H22zM23,29H24V30H23zM25,29H26V30H25zM26,29H27V30H26zM30,29H31V30H30zM31,29H32V30H31zM32,29H33V30H32zM2,30H3V31H2zM4,30H5V31H4zM5,30H6V31H5zM6,30H7V31H6zM8,30H9V31H8zM10,30H11V31H10zM12,30H13V31H12zM13,30H14V31H13zM15,30H16V31H15zM17,30H18V31H17zM20,30H21V31H20zM24,30H25V31H24zM26,30H27V31H26zM27,30H28V31H27zM28,30H29V31H28zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM33,30H34V31H33zM2,31H3V32H2zM4,31H5V32H4zM5,31H6V32H5zM6,31H7V32H6zM8,31H9V32H8zM10,31H11V32H10zM12,31H13V32H12zM13,31H14V32H13zM16,31H17V32H16zM17,31H18V32H17zM18,31H19V32H18zM21,31H22V32H21zM22,31H23V32H22zM23,31H24V32H23zM25,31H26V32H25zM26,31H27V32H26zM27,31H28V32H27zM30,31H31V32H30zM31,31H32V32H31zM32,31H33V32H32zM33,31H34V32H33zM34,31H35V32H34zM2,32H3V33H2zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM8,32H9V33H8zM10,32H11V33H10zM11,32H12V33H11zM12,32H13V33H12zM14,32H15V33H14zM15,32H16V33H15zM22,32H23V33H22zM23,32H24V33H23zM28,32H29V33H28zM29,32H30V33H29zM31,32H32V33H31zM32,32H33V33H32zM2,33H3V34H2zM8,33H9V34H8zM12,33H13V34H12zM15,33H16V34H15zM18,33H19V34H18zM22,33H23V34H22zM23,33H24V34H23zM25,33H26V34H25zM30,33H31V34H30zM31,33H32V34H31zM32,33H33V34H32zM2,34H3V35H2zM3,34H4V35H3zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM7,34H8V35H7zM8,34H9V35H8zM10,34H11V35H10zM13,34H14V35H13zM15,34H16V35H15zM19,34H20V35H19zM21,34H22V35H21zM22,34H23V35H22zM25,34H26V35H25zM26,34H27V35H26zM27,34H28V35H27zM28,34H29V35H28zM29,34H30V35H29zM33,34H34V35H33z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div>
+    <p class="url">first115077.github.io/teamhub/install.html</p>
+    <button class="btn ghost" id="copy">คัดลอกลิงก์</button>
+    <button class="btn ghost" id="share" hidden>แชร์ลิงก์</button>
+    <p class="note">ใช้ได้ทั้ง Android และ iPhone ฟรี ติดตั้งแล้วสมัครด้วย Google หรืออีเมล ใช้ส่วนตัวได้ทันที ถ้าจะเข้าทีมให้กด "ขอเข้าทีม" แล้วรอแอดมินอนุมัติ</p>
+  </section>
+</main>
+<script>
+{
+  const $=s=>document.querySelector(s), ua=navigator.userAgent;
+  const url=location.origin+location.pathname;
+  const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const inApp=/Line\/|FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger|TikTok/i.test(ua);
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  let deferred=null;
+  const show=t=>{ const i=t==='ios'; $('#ios').hidden=!i; $('#android').hidden=i; $('#tI').classList.toggle('on',i); $('#tA').classList.toggle('on',!i);
+    $('#tI').setAttribute('aria-selected',i); $('#tA').setAttribute('aria-selected',!i); $('#install').hidden=i||!deferred; };
+  $('#tA').onclick=()=>show('android'); $('#tI').onclick=()=>show('ios');
+  show(isIOS?'ios':'android');
+  if(standalone){ $('#done').hidden=false; $('#main').hidden=true; }
+  if(inApp){ $('#inapp').hidden=false;
+    if(isIOS){ $('#inappT').textContent='เปิดใน Safari ก่อน'; $('#inappP').textContent='iPhone ต้องติดตั้งผ่าน Safari แอปแชท (LINE, Facebook, Messenger, Instagram) ติดตั้งให้ไม่ได้';
+      $('#toBrowser').hidden=true; $('#inappN').textContent='แตะ ⋯ หรือปุ่มแชร์ แล้วเลือก "เปิดใน Safari" หรือกดคัดลอกลิงก์ แล้วไปวางในช่องที่อยู่ของ Safari'; }
+    else $('#toBrowser').href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'; }
+  addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; if(!$('#android').hidden) $('#install').hidden=false; });
+  $('#install').addEventListener('click',async()=>{ if(!deferred) return; deferred.prompt(); const r=await deferred.userChoice; deferred=null; $('#install').hidden=true; if(r.outcome==='accepted'){ $('#done').hidden=false; $('#main').hidden=true; } });
+  addEventListener('appinstalled',()=>{ $('#done').hidden=false; $('#main').hidden=true; });
+  const copy=b=>()=>{ (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{ b.textContent='คัดลอกแล้ว ✓'; },()=>{ b.textContent=url; }); };
+  $('#copy').addEventListener('click',copy($('#copy'))); $('#copy2').addEventListener('click',copy($('#copy2')));
+  if(navigator.share){ $('#share').hidden=false; $('#share').onclick=()=>navigator.share({title:'Team XD',text:'ติดตั้งแอป Team XD ลงมือถือ (Android / iPhone)',url}).catch(()=>{}); }
+  try{ if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+}
+</script>
+</body>
+</html>
