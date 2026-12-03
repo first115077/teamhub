@@ -3894,6 +3894,27 @@ const DW={mode:'solo',ids:[],i:0,phase:'idle',strokes:[],cur:null,t0:0,tm:null,r
 const DRAW_MS=20000,MEMO_MS=3000;
 const prName=p=>LANG==='th'?p.th:LANG==='en'?p.en:p.zh;
 const prOf=id=>PARTY.prompts.find(p=>p.i===id);
+// Inner details of each picture (strong colour boundaries inside the outline), found by drawing the picture once:
+// without them, tracing only the outer shape scored full marks
+const DK={};
+function dkLoad(pr){ if(!pr||DK[pr.i]!==undefined||!PARTY.icons[pr.i]) return; DK[pr.i]=null; const S=384,img=new Image();
+  img.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=c.height=S; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(img,0,0,S,S); DK[pr.i]=dkFrom(g.getImageData(0,0,S,S).data,S); }catch(e){} };
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="${S}" height="${S}">${PARTY.icons[pr.i]}</svg>`); }
+function dkFrom(px,S){ const N=96; let x0=S,x1=0,y0=S,y1=0;
+  for(let y=0;y<S;y++) for(let x=0;x<S;x++) if(px[(y*S+x)*4+3]>100){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  if(x1<x0) return null;
+  const bw=x1-x0+1,bh=y1-y0+1,sc=88/Math.max(bw,bh),tw=Math.round(bw*sc),th=Math.round(bh*sc),ox=Math.round((N-tw)/2),oy=Math.round((N-th)/2),A=new Uint8Array(N*N),C=new Float32Array(N*N*3);
+  for(let y=0;y<th;y++) for(let x=0;x<tw;x++){ const sx=x0+Math.min(bw-1,Math.floor((x+.5)/sc)),sy=y0+Math.min(bh-1,Math.floor((y+.5)/sc)),j=(sy*S+sx)*4,i=(oy+y)*N+ox+x; A[i]=px[j+3]>100?1:0; C[i*3]=px[j]; C[i*3+1]=px[j+1]; C[i*3+2]=px[j+2]; }
+  const a=(x,y)=>x<0||y<0||x>=N||y>=N?0:A[y*N+x],E=new Uint8Array(N*N);
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(a(x,y)&&(!a(x-1,y)||!a(x+1,y)||!a(x,y-1)||!a(x,y+1))) E[y*N+x]=1;
+  const near=i=>{ const x=i%N,y=i/N|0; for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++){ const X=x+dx,Y=y+dy; if(X>=0&&Y>=0&&X<N&&Y<N&&E[Y*N+X]) return true; } return false; };
+  const df=(i,j)=>Math.abs(C[i*3]-C[j*3])+Math.abs(C[i*3+1]-C[j*3+1])+Math.abs(C[i*3+2]-C[j*3+2]),K=new Uint8Array(N*N);
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++){ const i=y*N+x; if(!A[i]) continue; if(((x<N-1&&A[i+1]&&df(i,i+1)>110)||(y<N-1&&A[i+N]&&df(i,i+N)>110))&&!near(i)) K[i]=1; }
+  const seen=new Uint8Array(N*N);   // drop specks: keep pieces of 10+ pixels
+  for(let i=0;i<N*N;i++) if(K[i]&&!seen[i]){ const st=[i],cp=[]; seen[i]=1;
+    while(st.length){ const c=st.pop(); cp.push(c); const x=c%N,y=c/N|0; for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const X=x+dx,Y=y+dy,j=Y*N+X; if(X>=0&&Y>=0&&X<N&&Y<N&&K[j]&&!seen[j]){ seen[j]=1; st.push(j); } } }
+    if(cp.length<10) cp.forEach(c=>K[c]=0); }
+  return K; }
 const pIcon=id=>`<svg viewBox="0 0 32 32" aria-hidden="true">${PARTY.icons[id]||''}</svg>`;
 function bits(b64){ if(!bits.c) bits.c={}; if(bits.c[b64]) return bits.c[b64]; const s=atob(b64),N=96,a=new Uint8Array(N*N); for(let i=0;i<N*N;i++) a[i]=(s.charCodeAt(i>>3)>>(i&7))&1; return bits.c[b64]=a; }
 function dtOf(src){ const N=96,INF=1e9,d=new Float32Array(N*N); for(let i=0;i<N*N;i++) d[i]=src[i]?0:INF;
@@ -3908,16 +3929,19 @@ function drawScore(strokes,pr){
   g.lineWidth=2.2; g.lineCap=g.lineJoin='round'; g.strokeStyle='#000';
   strokes.forEach(st=>{ g.beginPath(); st.forEach(([x,y],j)=>{ const X=ox+(x-x0)*k,Y=oy+(y-y0)*k; if(j) g.lineTo(X,Y); else { g.moveTo(X,Y); g.lineTo(X+.01,Y); } }); g.stroke(); });
   const a=g.getImageData(0,0,N,N).data,D=new Uint8Array(N*N); let nd=0; for(let i=0;i<N*N;i++) if(a[i*4+3]>60){ D[i]=1; nd++; }
-  const E=bits(pr.e||pr.b),B=bits(pr.b),dE=dtOf(E),dB=dtOf(B),dD=dtOf(D); let sp=0,sr=0,nb=0,ne=0;
-  for(let i=0;i<N*N;i++){ if(D[i]) sp+=.5*dE[i]+.5*dB[i]; if(B[i]){ sr+=dD[i]; nb++; } if(E[i]) ne++; }
-  const dist=(sp/Math.max(1,nd)+sr/Math.max(1,nb))/2,ratio=nd/Math.max(1,ne);   // shape distance (px on a 96px grid) and ink density
-  const base=10*(1-(dist-2)/9),dens=ratio>4.5?Math.pow(4.5/ratio,.8):1;          // heavy scribbling is penalised
-  return Math.round(Math.max(0,Math.min(10,base*dens))*10)/10;
+  const E=bits(pr.e||pr.b),B=bits(pr.b),dE=dtOf(E),dB=dtOf(B),dD=dtOf(D),K=DK[pr.i]; let nk=0; if(K) for(let i=0;i<N*N;i++) nk+=K[i];
+  const useK=nk>=40,dK=useK?dtOf(K):null; let sp=0,sr=0,nb=0,ne=0,sk=0;
+  for(let i=0;i<N*N;i++){ if(D[i]){ const o=.5*dE[i]+.5*dB[i]; sp+=useK?Math.min(o,dK[i]):o; } if(B[i]){ sr+=dD[i]; nb++; } if(E[i]) ne++; if(useK&&K[i]) sk+=Math.min(dD[i],14); }
+  const dist=(sp/Math.max(1,nd)+sr/Math.max(1,nb))/2,ratio=nd/Math.max(1,ne+(useK?nk:0));   // shape distance (px on a 96px grid) and ink density
+  const base=Math.min(10,10*(1-(dist-2)/9)),dens=ratio>4.5?Math.pow(4.5/ratio,.8):1;          // heavy scribbling is penalised
+  // the inside counts too: the pictures' inner lines must be drawn, not just the outer shape
+  const wk=useK?Math.min(.5,nk/(nk+nb)):0,rk=useK?sk/nk:0,det=useK?Math.max(.25,Math.min(1,1-(rk-3)/8)):1;
+  return Math.round(Math.max(0,Math.min(10,base*dens*((1-wk)+wk*det)))*10)/10;
 }
 function drawThumb(strokes){ const S=120,c=document.createElement('canvas'); c.width=c.height=S; const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,S,S); g.lineWidth=3; g.lineCap=g.lineJoin='round'; g.strokeStyle='#4c1d95';
   strokes.forEach(st=>{ g.beginPath(); st.forEach(([x,y],j)=>{ if(j) g.lineTo(x*S,y*S); else g.moveTo(x*S,y*S); }); g.stroke(); }); return c.toDataURL('image/jpeg',.6); }
 function drawStart(mode,ids){ Object.assign(DW,{mode,ids,i:0,res:[],strokes:[],cur:null}); drawPrompt(); }
-function drawPrompt(){ DW.phase='memo'; DW.strokes=[]; DW.t0=Date.now(); clearInterval(DW.tm);
+function drawPrompt(){ dkLoad(prOf(DW.ids[DW.i])); DW.phase='memo'; DW.strokes=[]; DW.t0=Date.now(); clearInterval(DW.tm);
   DW.tm=setInterval(()=>{ const el=Date.now()-DW.t0;
     if(DW.phase==='memo'){ const n=$('#dwMemo'); if(n) n.textContent=Math.max(1,Math.ceil((MEMO_MS-el)/1000)); if(el>=MEMO_MS){ DW.phase='draw'; DW.t0=Date.now(); render(); } }
     else if(DW.phase==='draw'){ const left=Math.max(0,DRAW_MS-el),b=$('#dwBar'),n=$('#dwNum'); if(b) b.style.width=left/DRAW_MS*100+'%'; if(n) n.textContent=Math.ceil(left/1000); if(left<=0) drawSubmit(); }
