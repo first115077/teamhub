@@ -2400,7 +2400,7 @@ function vHome(){
   const teamApps=[['go','repair','แจ้งซ่อม','wrench','c-red',T.repairs.filter(r=>r.status==='open').length],['go','tasks','ส่งงาน/มอบหมาย','clip','c-indigo',myOpen()],['go','ot','ขอ OT','clock','c-amber',0],['go','leave','ยื่นลา','plane','c-violet',0],['go','chat','แชท','chat','c-blue',unread()],['go','team','ตารางกะ','cal','c-teal',swW],['go','posts','ประกาศ','mega','c-red',0]];
   if(isLead()) teamApps.push(['go','approve','อนุมัติ','check','c-green',pa],['go','otdash','สรุป OT ทีม','clock','c-amber',0],['go','dash','แดชบอร์ด','chart','c-indigo',0]);
   if(isAdmin()) teamApps.push(['go','members','สมาชิก','users','c-slate',pendU]);
-  const learn=[['openLearn','','เรียนอังกฤษ-จีน','book','c-blue',0],['go','dummy','ดัมมี่','spark','c-green',0],['go','party','เล่นกับเพื่อน','users','c-violet',0],['go','draw','วาดตามคำบอก','img','c-pink',0],['go','g2048','2048','grid','c-amber',0],['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','quotes','คำคม','spark','c-pink',0],['go','speed','เทสเน็ต','gauge','c-teal',0]];
+  const learn=[['go','dummy','ดัมมี่','spark','c-green',0],['go','party','เล่นกับเพื่อน','users','c-violet',0],['go','draw','วาดตามคำบอก','img','c-pink',0],['go','g2048','2048','grid','c-amber',0],['go','riddle','ทายปริศนา','bulb','c-pink',0],['go','quotes','คำคม','spark','c-pink',0],['go','speed','เทสเน็ต','gauge','c-teal',0]];
   const p=team?posts()[0]:null, mine=T.tasks.filter(t=>t.assignee===me.uid&&t.status!=='done').sort((a,b)=>String(a.due).localeCompare(String(b.due)));
   return `<header class="hero"><div class="toprow">${av(userOf(me.uid)||me)}<div class="who"><small>สวัสดีครับ</small><b>${esc(me.name)}</b><span class="tag"><i></i>${team?ROLE[me.role]:'ใช้ส่วนตัว'}${me.team?' · '+esc(me.team):''}</span></div>
   <button class="ib" data-act="lang" aria-label="ภาษา" style="font:600 14px Prompt">${({th:'TH',en:'EN',zh:'中'})[LANG]}</button>${team?`<button class="ib" data-act="go" data-v="${isLead()?'approve':'tasks'}" aria-label="การแจ้งเตือน">${ic('bell')}${(isLead()?pa:myOpen())?`<span class="dot">${isLead()?pa:myOpen()}</span>`:''}</button>`:''}</div></header>
@@ -3154,7 +3154,7 @@ const LEISURE=[
 ];
 function vFree(){
   return `<header class="hero sm"><div class="toprow"><h1>${LEARN?L3('เกม & พักผ่อน','Games','游戏'):'ยามว่าง'}</h1></div></header>
-  ${xpCard(true)}${quoteDaily()}${LEARN?'':learnPromo()}
+  ${xpCard(true)}${quoteDaily()}
   <section class="card">
   <button class="row" data-act="go" data-v="dummy"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-green">${ic('spark')}</span></span><span class="t"><b>ดัมมี่</b><small>${L3('เกมไพ่ดัมมี่ เล่นกับบอท 1–3 คน มีสเปโต หัว โง่ น็อค','Thai Dummy card game against 1–3 bots','泰式 Dummy 纸牌，和 1–3 个机器人对战')}</small></span>${ic('r')}</button>
   <button class="row" data-act="go" data-v="party"><span class="tile" style="min-height:0;padding:0;border:0;box-shadow:none;background:none"><span class="ic c-violet">${ic('users')}</span></span><span class="t"><b>เล่นกับเพื่อน</b><small>เรียง 4 · แข่งตอบศัพท์ · แข่งวาดรูป สร้างห้องแล้วส่งรหัสให้เพื่อน</small></span>${ic('r')}</button>
