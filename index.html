@@ -4676,7 +4676,7 @@ function mTx(r){
 }
 function daySheet(k){
   const s=M.s,w=M.work[k]||{type:'work',ot15:'',ot3:'',holH:'',extra:'',note:''};
-  sheet('ลงงาน '+sd(k),`<form id="f"><label class="f">สถานะวันนี้</label>${radios('type',[['work','ทำงาน'],['hol','ทำงานวันหยุด'],['leave','ลา (ได้เงิน)'],['unpaid','ลา/ขาด (หักเงิน)'],['off','วันหยุด']],w.type)}
+  sheet('ลงงาน '+sd(k),`<form id="f" novalidate><label class="f">สถานะวันนี้</label>${radios('type',[['work','ทำงาน'],['hol','ทำงานวันหยุด'],['leave','ลา (ได้เงิน)'],['unpaid','ลา/ขาด (หักเงิน)'],['off','วันหยุด']],w.type)}
   <div class="two"><div><label class="f" for="d1">OT วันปกติ ×${s.wd} (ชม.)</label><input id="d1" name="ot15" type="number" inputmode="decimal" step="0.5" min="0" value="${esc(w.ot15||'')}"></div>
   <div><label class="f" for="d2">ชม.ทำงานวันหยุด</label><input id="d2" name="holH" type="number" inputmode="decimal" step="0.5" min="0" placeholder="${s.hours}" value="${esc(w.holH||'')}"></div>
   <div><label class="f" for="d3">OT วันหยุด ×${s.holOT} (ชม.)</label><input id="d3" name="ot3" type="number" inputmode="decimal" step="0.5" min="0" value="${esc(w.ot3||'')}"></div>
@@ -4684,10 +4684,11 @@ function daySheet(k){
   <label class="f" for="d5">หมายเหตุ</label><input id="d5" name="note" maxlength="120" value="${esc(w.note)}">
   <p class="note">เงินเพิ่มของวันนี้ (ไม่รวมเงินเดือนฐาน)</p><div class="prev" id="dp"></div>
   <div class="acts">${M.work[k]?`<button class="btn ghost" type="button" data-act="dayDel" data-k="${k}">ล้างวันนี้</button>`:''}<button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
-    const f=el.querySelector('#f'),get=()=>{ const v=Object.fromEntries(new FormData(f)); return {type:v.type,ot15:num(v.ot15),ot3:num(v.ot3),holH:num(v.holH),extra:num(v.extra),note:v.note.trim()}; };
-    const p=()=>{ const v=get(); el.querySelector('#dp').textContent=(v.type==='unpaid'&&s.payType==='monthly'?'−'+money(s.salary/s.divisor):'+'+money(dayPay(v)))+' ฿'; };
-    f.oninput=p; p();
-    f.onsubmit=e=>{ e.preventDefault(); M.work[k]=get(); mSave(); closeSheet(); toast('บันทึก '+sd(k)+' แล้ว'); };
+    const pos=x=>Math.max(0,num(x)||0);
+    const f=el.querySelector('#f'),get=()=>{ const v=Object.fromEntries(new FormData(f)); return {type:['work','hol','leave','unpaid','off'].includes(v.type)?v.type:'work',ot15:pos(v.ot15),ot3:pos(v.ot3),holH:pos(v.holH),extra:pos(v.extra),note:String(v.note||'').trim().slice(0,120)}; };
+    const p=()=>{ const v=get(),n=dayPay(v)-(v.type==='unpaid'&&s.payType==='monthly'?s.salary/s.divisor:0); el.querySelector('#dp').textContent=(n<0?'−':'+')+money(Math.abs(n))+' ฿'; };
+    f.oninput=p; f.onchange=p; p();
+    f.onsubmit=e=>{ e.preventDefault(); let ok=true; try{ M.work[k]=get(); mSave(); }catch(err){ ok=false; console.warn(err); } closeSheet(); toast(ok?'บันทึก '+sd(k)+' แล้ว':L3('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง','Could not save, please try again','保存失败，请重试'),ok?'ok':'err'); };
   });
 }
 function txSheet(type,id,pre){
@@ -4974,7 +4975,7 @@ const ACT={
   day:d=>gate(()=>daySheet(d.k)),
   adj:()=>gate(adjSheet),
   adjDel:()=>{ const k=ymd(range(cyc).start); if(M.adj) delete M.adj[k]; mSave(); closeSheet(); toast('ล้างแล้ว'); },
-  dayDel:d=>{ delete M.work[d.k]; mSave(); closeSheet(); toast('ล้างแล้ว'); },
+  dayDel:d=>{ try{ delete M.work[d.k]; mSave(); }catch(e){ console.warn(e); } closeSheet(); toast('ล้างแล้ว'); },
   tx:d=>gate(()=>txSheet(d.type,d.id)),
   qkGo:d=>gate(()=>{ const l=qkLast('out',d.n); txSheet('out',null,{note:d.n,cat:(l&&l.cat)||d.c,amount:l?String(l.amount):'',date:W.day||todayK()}); }),
   mset:()=>gate(mSettings), backup:()=>gate(backupSheet), install:installSheet, profile:profileSheet,
@@ -5094,6 +5095,7 @@ document.addEventListener('keydown',e=>{ if(e.target.id==='qIn'&&e.key==='Enter'
 $('#msgPic').addEventListener('change',e=>{ const f=e.target.files[0]; e.target.value=''; sendPhoto(f); });
 document.addEventListener('keydown',e=>{ if(view==='game'&&!$('#sheet').classList.contains('on')&&/^[a-z]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey) gGuess(e.key.toLowerCase()); });
 $('#msgIn').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); sendMsg(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#sheet').classList.contains('on')&&!($('#pinbox')&&$('#pinbox').classList.contains('on'))) closeSheet(); });
 addEventListener('popstate',e=>{ if($('#sheet').classList.contains('on')){ closeSheet(); return; } view=(e.state&&e.state.v)||'home'; render(); });
 addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; rr(); });
 function standaloneMode(){ return matchMedia('(display-mode: standalone)').matches||navigator.standalone; }
