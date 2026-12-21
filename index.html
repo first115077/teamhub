@@ -1274,7 +1274,7 @@ const D = {
 'ปีก่อน':['Previous year','上一年'],
 'รออนุมัติอีก':['Pending:','待批准：'],
 'ยังไม่นับในตาราง':['not counted yet','尚未计入'],
-'มาจากปุ่ม "ลงงาน/วันลา" ในปฏิทินงาน':['From "Work days / leave" in the work calendar','来自工作日历中的“出勤/请假”'],
+'มาจากปุ่ม "ลงงาน/วันลา/OT" ในปฏิทินงาน':['From "Work days / leave / OT" in the work calendar','来自工作日历中的“出勤/请假/加班”'],
 'จากสมุดลงงานของฉัน':['From my work diary','来自我的出勤记录'],
 'ปลดล็อก':['Unlock','解锁'],
 'ข้อมูลสมุดส่วนตัวล็อกด้วย PIN':['Your diary is locked with a PIN','个人记录已用 PIN 锁定'],
@@ -1736,7 +1736,7 @@ const D = {
 'รายรับ-รายจ่าย':['Income & expenses','收支'],
 'จดด่วน':['Quick add','快速记账'],
 'เงินเดือน & OT':['Pay & OT','工资与加班'],
-'ลงงาน/วันลา':['Work days / leave','出勤/请假'],
+'ลงงาน/วันลา/OT':['Work days / leave / OT','出勤/请假/加班'],
 'ส่งงาน/มอบหมาย':['Tasks','任务'],
 'เกมทายคำ':['Word game','猜词游戏'],
 'ข้อสอบอังกฤษ':['English tests','英语测验'],
@@ -2396,7 +2396,7 @@ function vHome(){
   if(LEARN) return vLearnHome();
   const me=T.me,team=isTeam(),pa=pendingAppr().length,pendU=T.users.filter(u=>u.role==='pending'&&u.mode!=='personal'&&u.mode!=='learn').length;
   const swW=T.swaps.filter(s=>(s.status==='wait'&&s.to===me.uid)||(s.status==='agreed'&&isLead()&&s.from!==me.uid)).length;
-  const personal=[['go','planner','แพลนเนอร์','check','c-indigo',plLeft(todayK())],['go','money','รายรับ-รายจ่าย','wallet','c-green',0,'wallet'],['quick','','จดด่วน','mic','c-amber',0],['go','money','เงินเดือน & OT','chart','c-teal',0,'sum'],['day',todayK(),'ลงงาน/วันลา','cal','c-slate',0],['go','leavetab','ตารางวันลา','plane','c-violet',0]];
+  const personal=[['go','money','เงินเดือน & OT','chart','c-teal',0,'sum'],['day',todayK(),'ลงงาน/วันลา/OT','cal','c-slate',0],['go','planner','แพลนเนอร์','check','c-indigo',plLeft(todayK())],['go','money','รายรับ-รายจ่าย','wallet','c-green',0,'wallet'],['quick','','จดด่วน','mic','c-amber',0],['go','leavetab','ตารางวันลา','plane','c-violet',0]];
   const teamApps=[['go','repair','แจ้งซ่อม','wrench','c-red',T.repairs.filter(r=>r.status==='open').length],['go','tasks','ส่งงาน/มอบหมาย','clip','c-indigo',myOpen()],['go','ot','ขอ OT','clock','c-amber',0],['go','leave','ยื่นลา','plane','c-violet',0],['go','chat','แชท','chat','c-blue',unread()],['go','team','ตารางกะ','cal','c-teal',swW],['go','posts','ประกาศ','mega','c-red',0]];
   if(isLead()) teamApps.push(['go','approve','อนุมัติ','check','c-green',pa],['go','otdash','สรุป OT ทีม','clock','c-amber',0],['go','dash','แดชบอร์ด','chart','c-indigo',0]);
   if(isAdmin()) teamApps.push(['go','members','สมาชิก','users','c-slate',pendU]);
@@ -3060,7 +3060,7 @@ function vLeaveTab(){
   } else {
     const K=[['leave','ลา (ได้เงิน)'],['unpaid','ลา/ขาด (หักเงิน)'],['hol','ทำงานวันหยุด']];
     const rows=MON.th.map((_,i)=>{ const p=`${y}-${String(i+1).padStart(2,'0')}-`; return {h:mon(i),v:K.map(([k])=>Object.entries(M.work||{}).filter(([d,w])=>d.startsWith(p)&&w&&w.type===k).length)}; });
-    body+=`<section class="card"><h2>จากสมุดลงงานของฉัน</h2>${ltGrid(K.map(x=>x[1]),rows,'เดือน')}<p class="note">มาจากปุ่ม "ลงงาน/วันลา" ในปฏิทินงาน</p></section>`;
+    body+=`<section class="card"><h2>จากสมุดลงงานของฉัน</h2>${ltGrid(K.map(x=>x[1]),rows,'เดือน')}<p class="note">มาจากปุ่ม "ลงงาน/วันลา/OT" ในปฏิทินงาน</p></section>`;
   }
   return head('ตารางวันลา',yb+seg)+body;
 }
@@ -4519,7 +4519,7 @@ function vMoney(){
   const r=calc(cyc);
   const top=`<header class="hero sm"><div class="toprow"><h1>เงินของฉัน</h1><button class="ib" data-act="mset" aria-label="ตั้งค่าเงินเดือน">${ic('gear')}</button></div>
   ${msub==='wallet'||msub==='tx'||msub==='plan'?'':`<div class="cyc"><button data-act="cyc" data-n="-1" aria-label="รอบก่อน">${ic('l')}</button><span>${esc(cycLabel(cyc))}</span><button data-act="cyc" data-n="1" aria-label="รอบถัดไป">${ic('r')}</button></div>`}
-  <div class="chips">${[['wallet','รายรับ-รายจ่าย'],['plan','งบ & เป้าออม'],['sum','เงินเดือน/สลิป'],['cal','ปฏิทินงาน']].map(([v,l])=>`<button class="chip ${msub===v?'on':''}" data-act="msub" data-v="${v}">${l}</button>`).join('')}</div></header>`;
+  <div class="chips">${[['wallet','รายรับ-รายจ่าย'],['sum','เงินเดือน/สลิป'],['cal','ปฏิทินงาน'],['plan','งบ & เป้าออม']].map(([v,l])=>`<button class="chip ${msub===v?'on':''}" data-act="msub" data-v="${v}">${l}</button>`).join('')}</div></header>`;
   const sample=M.sample?`<div class="banner">มีข้อมูลตัวอย่างอยู่ <button class="lnk" data-act="arm" data-go="mClear">ล้างข้อมูลตัวอย่าง</button></div>`:'';
   if(msub==='cal') return top+sample+otCard(r,1)+adjCard(r)+mCal(r);
   if(msub==='plan') return top+sample+vPlan();
