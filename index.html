@@ -284,6 +284,7 @@ table.shift{border-collapse:separate;border-spacing:3px;width:100%;min-width:330
 .qbtn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .qbtn button,.qbtn label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:14px;background:var(--soft);font-weight:600;font-size:14px;color:var(--ink);position:relative;overflow:hidden;cursor:pointer}
 .qbtn span{font:700 20px Prompt,sans-serif}
+input[hidden]{display:none!important}
 .qkw{margin-top:12px}.qkh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:6px}.qkh .lnk[hidden]{display:none}
 .qks,.qkrow{display:flex;flex-wrap:wrap;gap:8px}.qkrow{margin-top:12px;align-items:center}.qkrow>span{width:100%;font-size:12px;color:var(--mute)}
 .qk{min-height:42px;padding:0 15px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:600;font-size:15px;border:1.5px solid transparent;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
@@ -1109,6 +1110,10 @@ const D = {
 'เข้าสู่ระบบ':['Sign in','登录'],
 'แนบรูปเพิ่ม':['Add photos','添加图片'],
 'กรุณาใส่ทีม':['Please enter a team','请输入团队'],
+'กรุณาเลือกทีม':['Please choose a team','请选择团队'],
+'ทีม / แผนก':['Team / department','团队/部门'],
+'+ ทีมใหม่':['+ New team','+ 新团队'],
+'ชื่อทีมใหม่ เช่น ซ่อมบำรุง':['New team name, e.g. Maintenance','新团队名称，例如：维修部'],
 'เพิ่มรายรับ':['Add income','添加收入'],
 'เงินเดือน ฿':['Salary ฿','月薪 ฿'],
 'อนุมัติแล้ว':['Approved','已批准'],
@@ -4503,12 +4508,15 @@ function vMembers(){
 function memberSheet(id){
   const u=T.users.find(x=>x.id===id); if(!u) return;
   sheet(esc(u.name),`<p class="note" style="margin-top:0">${esc(u.email)}</p><form id="f"><label class="f" for="mn">ชื่อที่แสดง</label><input id="mn" name="name" required maxlength="40" value="${esc(u.name)}"><label class="f">บทบาท</label>${radios('role',[['pending','รออนุมัติ'],['staff','พนักงาน'],['lead','หัวหน้า'],['admin','แอดมิน']],u.role)}
-  <label class="f" for="mt">ทีม</label><input id="mt" name="team" list="tl" maxlength="40" value="${esc(u.team)}" placeholder="เช่น ซ่อมบำรุง"><datalist id="tl">${teams().map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
+  <label class="f">ทีม / แผนก</label>${(()=>{ const tl=[...new Set([...teams(),u.team].filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'th'));
+    return `<div class="seg" id="tpick">${tl.map(t=>`<label><input type="radio" name="tpick" value="${esc(t)}" ${t===u.team?'checked':''}><span>${esc(t)}</span></label>`).join('')}<label><input type="radio" name="tpick" value="__new" ${tl.length?'':'checked'}><span>+ ทีมใหม่</span></label></div>
+    <input id="mt" name="team" maxlength="40" placeholder="ชื่อทีมใหม่ เช่น ซ่อมบำรุง" style="margin-top:10px" ${tl.length?'hidden':''}>`; })()}
   <p class="note">หัวหน้าเห็นและอนุมัติได้เฉพาะคนในทีมเดียวกัน · ห้ามตั้งชื่อทีมว่า all</p>
   <div class="acts"><button class="btn" type="submit">บันทึก</button></div></form>`,el=>{
-    el.querySelector('#f').onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(e.target)); const team=v.team.trim();
+    const mt=el.querySelector('#mt'); el.querySelectorAll('input[name=tpick]').forEach(r=>r.onchange=()=>{ mt.hidden=r.value!=='__new'||!r.checked; if(!mt.hidden) mt.focus(); });
+    el.querySelector('#f').onsubmit=e=>{ e.preventDefault(); const v=Object.fromEntries(new FormData(e.target)); const team=(v.tpick==='__new'?String(v.team||''):String(v.tpick||'')).trim();
       if(team.toLowerCase()==='all'){ toast('ตั้งชื่อทีมว่า all ไม่ได้'); return; }
-      if(v.role!=='pending'&&!team){ toast('กรุณาใส่ทีม'); return; }
+      if(v.role!=='pending'&&!team){ toast('กรุณาเลือกทีม'); return; }
       const name=v.name.trim(); if(!name){ toast('กรุณาใส่ชื่อ'); return; }
       run(api.upd('users',u.id,{name,role:v.role,team})).then(ok=>{ if(ok){ closeSheet(); toast('บันทึกแล้ว'); } }); };
   });
