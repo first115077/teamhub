@@ -1980,7 +1980,7 @@ const fmtDM = d => LANG==='zh' ? `${d.getMonth()+1}月${d.getDate()}日` : d.get
 
 /* ---------- personal money & OT ---------- */
 const MKEY = 'teamhub-money';
-const DEF = {payType:'monthly',salary:15000,dailyWage:400,hours:8,divisor:30,wd:1.5,hol:1,holOT:3,dailyAllow:0,mealDay:0,mealOT:0,travel:0,travelMode:'day',diligence:0,dilCut:true,otherFixed:0,sso:true,ssoRate:5,ssoCap:875,cycleStart:1};
+const DEF = {payType:'monthly',salary:15000,dailyWage:400,hours:8,divisor:30,wd:1.5,hol:1,holOT:3,dailyAllow:0,mealDay:0,mealOT:0,travel:0,travelMode:'day',diligence:0,dilCut:true,otherFixed:0,sso:true,ssoRate:5,ssoCap:875,cycleStart:21};
 let M;
 let mUid='';
 const mKey = () => MKEY+(mUid?':'+mUid:'');
@@ -1988,6 +1988,7 @@ function mLoad(raw){
   let d = null;
   try{ d = JSON.parse(raw || ls.get(mKey())); }catch(e){}
   if(!d || !d.s) d = {s:{...DEF},work:{},tx:[],imp:[],at:0,fresh:true};
+  if(!d.fresh&&d.s.cycleStart==null) d.s.cycleStart=1; // saved before this default existed: keep month-end
   d.s = {...DEF,...d.s}; if(d.s.dailyAllow&&!d.s.mealDay){ d.s.mealDay=d.s.dailyAllow; d.s.dailyAllow=0; } d.adj=d.adj||{}; d.budget=d.budget||{}; d.goals=d.goals||[]; d.work = d.work||{}; d.tx = d.tx||[]; d.imp = d.imp||[]; M = d;
 }
 function mSave(){ M.at = Date.now(); delete M.fresh; const j = JSON.stringify(M); ls.set(mKey(),j); api && api.saveMoney && api.saveMoney(j); rr(); }
